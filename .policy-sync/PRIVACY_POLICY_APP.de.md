@@ -33,7 +33,7 @@ Je nachdem, was Sie in der App ausfüllen, kann dies u. a. umfassen:
 
 - in der App angezeigter Name/Alias (falls angegeben)
 - Sprache, Zeitzone
-- (optional) Daten zu Sprachpräferenzen und/oder Sprachvarianten in der App, einschließlich der Auswahl `user_gender` / `ex_gender` (zur Personalisierung sprachlicher Inhalte)
+- (optional) Ihr Geschlecht (`user_gender`: `man`, `woman`, `non_binary` oder `not_given`, wenn Sie die Frage überspringen) und das Geschlecht Ihres Ex (`ex_gender`). Beide Angaben werden in Ihrem Konto gespeichert, um die Formulierungen in der App zu personalisieren. Ab Version 1.1.1 wird `user_gender`, einschließlich `not_given`, zusätzlich als Personeneigenschaft an PostHog gesendet (siehe 2.7). `ex_gender` dient nur der Personalisierung der Formulierungen. Es wird weder an PostHog noch an eine andere Analytik gesendet.
 
 **Wo wir speichern**: serverseitig (Profil und Einstellungen) sowie teilweise lokal (Cache von Einstellungen/Zuständen).
 
@@ -41,7 +41,7 @@ Je nachdem, was Sie in der App ausfüllen, kann dies u. a. umfassen:
 
 - Punkte, Streaks, Aktivitätsdaten und abgeschlossene Tage
 - abgeschlossene Challenges
-- Information, ob das Quiz abgeschlossen wurde, sowie Ergebnis/Typ (z. B. Persönlichkeitstyp und Ergebnisbestandteile)
+- Information, ob das Quiz abgeschlossen wurde, sowie Ergebnis/Typ (z. B. Persönlichkeitstyp und Ergebnisbestandteile) `personality_type` ist außerdem eine Personeneigenschaft auf Ihrem PostHog-Profil (siehe 2.7).
 
 **Wo wir speichern**: serverseitig (Fortschritt und Quizergebnis) sowie teilweise lokal (Cache von Fortschritt/Ergebnis).
 
@@ -96,9 +96,16 @@ Wir erstellen in der App **kein** „Fitness-Dashboard“ und speichern im Rahme
 
 Die App kann Analysedaten zur App-Nutzung erfassen (z. B. Events, Event-Eigenschaften, App-Version, Plattform, Sprache, Tage seit Installation), um das Produkt weiterzuentwickeln und die App zu verbessern. Dafür nutzen wir PostHog (Details unten).
 
+Ab Version 1.1.1 führt PostHog zusätzlich ein Profil von Ihnen. Es ist mit einer pseudonymen Gerätekennung verknüpft und, wenn Sie angemeldet sind, mit Ihrer Nutzerkennung. Die App setzt auf diesem Profil die folgenden Personeneigenschaften und hängt sie nicht an einzelne Events:
+
+- `user_gender` (`man`, `woman`, `non_binary` oder `not_given`, wenn Sie die Frage überspringen). Wir nutzen diese Angabe, um in groben Zügen zu verstehen, wie sich die Nutzergruppe zusammensetzt, für Entscheidungen zu Produkt und Inhalten. Wir nutzen sie nicht, um Ihnen eine andere Unterstützung zu geben als anderen Personen.
+- `personality_type` (das Quiz-Ergebnis)
+
+`ex_gender` ist keine PostHog-Personeneigenschaft.
+
 Wir können **nicht-identifizierende Nutzungssignale** als Event-Eigenschaften in der Analytik verwenden (z. B. das ausgewählte tägliche Emotionslabel wie „sad“ oder „anxious“). Wir senden **keine Tagebuchtexte** oder andere von Ihnen eingegebene Freitexte an die Analytik.
 
-Nach dem Löschen des Kontos kann die App ein einziges anonymes Analyse-Event (PostHog) senden, mit dem von Ihnen gewählten Löschgrund, der App-Version und der Sprache der Oberfläche. Es enthält keine Nutzerkennung, keine E-Mail-Adresse und keine Gerätekennung und erstellt kein Profil von Ihnen. Die Frage ist optional (ein Tippen, kein Textfeld).
+Nach dem Löschen des Kontos kann die App ein einziges anonymes PostHog-Event (`account_delete_reason`) senden. Es enthält nur die von Ihnen gewählte Grund-Kennung, die App-Version und die Sprache der Oberfläche. Es enthält keine Nutzerkennung, keine E-Mail-Adresse und keine Gerätekennung. Es verwendet eine zufällige Einmal-Kennung und erstellt kein Personenprofil. Die Frage ist optional (ein Tippen, kein Textfeld). Die App setzt die Analytik auf dem Gerät zurück. Sie löscht das bereits gespeicherte PostHog-Personenprofil nicht (siehe Abschnitt 7).
 
 **Wo wir verarbeiten**: beim Analytik-Anbieter (PostHog).
 
@@ -134,10 +141,9 @@ Je nach Zweck verarbeiten wir Daten auf Grundlage von:
   - Benachrichtigungen, sofern sie sich aus den Einstellungen und dem Betrieb der App ergeben (die Aktivierung von Benachrichtigungen auf dem Gerät ist freiwillig)
 - **Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse des Verantwortlichen)**:
   - Gewährleistung der Sicherheit, Verhinderung von Missbrauch, Fehlerdiagnose (einschließlich Absturzberichten in Sentry), Betrieb der Infrastruktur sowie Geltendmachung/Abwehr von Ansprüchen
-  - grundlegende Analyse der App-Funktionsweise im erforderlichen Umfang zur Aufrechterhaltung und Verbesserung (sofern in einer bestimmten Konfiguration keine Einwilligung erforderlich ist)
+  - Produktanalyse zur Pflege und Verbesserung der App, einschließlich der PostHog-Personeneigenschaften `user_gender` und `personality_type` (siehe 2.7). Unser berechtigtes Interesse ist, die Zusammensetzung der Nutzergruppe in groben Zügen zu verstehen, für Entscheidungen zu Produkt und Inhalten, und zu verstehen, wie die App genutzt wird. Wir verwenden `user_gender` nicht, um einzelnen Personen eine andere Unterstützung zu geben. Sie können dieser Verarbeitung jederzeit aus Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben, indem Sie den Verantwortlichen kontaktieren (siehe 8.1).
 - **Art. 6 Abs. 1 lit. a DSGVO (Einwilligung)**:
   - Marketing/Newsletter (falls aktiviert) – ausschließlich nach Ihrem freiwilligen Opt-in
-  - Produktanalyse (falls in einer bestimmten Konfiguration eine Einwilligung erforderlich ist, z. B. aufgrund des Datenumfangs oder einer Übermittlung außerhalb des EWR)
 
 Sofern die Verarbeitung auf einer Einwilligung beruht, können Sie diese jederzeit widerrufen, ohne dass dies die Rechtmäßigkeit der Verarbeitung bis zum Widerruf berührt.
 
@@ -176,7 +182,7 @@ Je nach genutzten Funktionen können Daten von folgenden Anbietern verarbeitet w
 
 ### 5.2 PostHog (Produktanalyse)
 
-- PostHog verarbeitet Analysedaten zu Events sowie Event-Eigenschaften.
+- PostHog verarbeitet Analysedaten zu Events sowie Event-Eigenschaften. Ab Version 1.1.1 speichert PostHog zusätzlich Personeneigenschaften (`user_gender`, `personality_type`) auf einem Profil, das mit einer pseudonymen Gerätekennung und, wenn Sie angemeldet sind, mit Ihrer Nutzerkennung verknüpft ist. Diese Eigenschaften werden nicht an einzelne Events gehängt. `ex_gender` wird nicht an PostHog gesendet. Das Event `account_delete_reason` in Abschnitt 2.7 ist davon getrennt: Es verwendet eine zufällige Einmal-Kennung und erstellt kein Personenprofil. Das Löschen des Kontos löscht das bereits gespeicherte Personenprofil nicht (siehe Abschnitt 7).
 - In der aktuellen App-Konfiguration ist die Analytik-Ingestion auf den EU-Endpoint `https://eu.i.posthog.com` eingestellt. Je nach Anbieter-Konfiguration kann die Analytik-Verarbeitung dennoch Übermittlungen außerhalb des EWR beinhalten.
 
 ### 5.2A Sentry (Absturzberichte)
@@ -218,6 +224,7 @@ Auf Basis der eingesetzten Technologien:
 Wir speichern Daten:
 
 - **Konto- und Profildaten**: für die Dauer der Kontoführung und anschließend bis zur Löschung des Kontos oder bis zur wirksamen Umsetzung eines Löschverlangens (vorbehaltlich gesetzlicher Ausnahmen)
+- **PostHog-Personenprofil** (`user_gender`, `personality_type`, die pseudonyme Gerätekennung und, falls Sie angemeldet waren, die Nutzerkennung): Das Löschen des Kontos löscht dieses Profil nicht. Die App setzt lediglich die Analytik auf dem Gerät zurück. Sie können den Verantwortlichen per E-Mail bitten, das PostHog-Profil zu löschen (siehe 8.1).
 - **Fortschritts- und Ergebnisdaten in der App**: für die Dauer der Kontoführung oder bis zur Löschung des Kontos
 - **Benachrichtigungen**: Push-Token und Präferenzen – bis zur Deaktivierung der Benachrichtigungen, bis zum Widerruf der Benachrichtigungsberechtigung im Betriebssystem oder bis zur Löschung des Kontos
 - **Marketingdaten (falls aktiviert und bei erteilter Einwilligung)**: bis zum Widerruf der Einwilligung oder Abmeldung von Marketingkommunikation bzw. bis die Daten für den Zweck, zu dem sie erhoben wurden, nicht mehr erforderlich sind
@@ -250,7 +257,7 @@ Zur schnelleren Bearbeitung beschreiben Sie bitte, welches Recht Sie geltend mac
 
 ## 8A. Profiling und automatisierte Entscheidungsfindung (Art. 22 DSGVO)
 
-Die App kann Nutzungsdaten sowie Quizergebnisse zur **Personalisierung von Inhalten und Empfehlungen** verwenden (z. B. Anpassung der Inhalte an Persönlichkeitstyp oder Fortschritt).
+Die App kann Nutzungsdaten sowie Quizergebnisse zur **Personalisierung von Inhalten und Empfehlungen** verwenden (z. B. Anpassung der Inhalte an Persönlichkeitstyp oder Fortschritt). `personality_type` wird außerdem als Personeneigenschaft bei PostHog für die Produktanalyse gespeichert (siehe 2.7).
 
 Der Verantwortliche trifft **keine** Entscheidungen Ihnen gegenüber, die ausschließlich auf automatisierter Verarbeitung beruhen und Ihnen gegenüber rechtliche Wirkung entfalten oder Sie in ähnlicher Weise erheblich beeinträchtigen würden (im Sinne von Art. 22 DSGVO).
 
@@ -272,11 +279,11 @@ Bei Übermittlungen außerhalb des EWR kommen von den Anbietern bereitgestellte 
 ## 9A. Ist die Bereitstellung von Daten verpflichtend
 
 - **Kontodaten (E-Mail, Login-Daten)**: erforderlich zur Erstellung und zum Betrieb eines Kontos in der App.
-- **Profildaten (z. B. Alias, `user_gender`, `ex_gender`)**: grundsätzlich freiwillig; fehlende Angaben können die Personalisierung einschränken.
+- **Profildaten (z. B. Alias, `user_gender`, `ex_gender`)**: grundsätzlich freiwillig; fehlende Angaben können die sprachliche Personalisierung einschränken. Ab Version 1.1.1 wird `user_gender` (einschließlich `not_given`, wenn Sie die Frage überspringen) außerdem an Ihr PostHog-Profil gesendet (siehe 2.7). `ex_gender` wird im Konto gespeichert, um Formulierungen zu personalisieren, und wird nicht an die Analytik gesendet.
 - **Benachrichtigungen**: freiwillig; fehlende Zustimmung im Betriebssystem bedeutet keine Push-Benachrichtigungen.
 - **Schritte-/Bewegungsdaten (Anerkennung eines Spaziergangs)**: freiwillig; die Funktion wirkt nur nach Aktivierung in der App und Erteilung der Berechtigung im Betriebssystem. Sie können sie jederzeit deaktivieren.
 - **Kamera, Mikrofon und Fotos (Fotos und Sprachaufnahmen im Tagebuch)**: freiwillig; der Zugriff ist optional und erfordert die Berechtigung im Betriebssystem. Fotos und Aufnahmen befinden sich nur auf dem Gerät und können nicht wiederhergestellt werden, wenn Sie Ihr Telefon verlieren oder zurücksetzen.
-- **Analytik**: Die App bietet derzeit keinen Schalter für die Analytik. Sie können Ihr Widerspruchs- oder Löschungsrecht ausüben, indem Sie den Verantwortlichen kontaktieren (siehe 8.1).
+- **Analytik**: Die App hat keinen Einwilligungsbildschirm für die Analytik und keinen Schalter zum Abwählen der Analytik. Die Produktanalyse, einschließlich der Personeneigenschaft `user_gender`, stützt sich auf berechtigte Interessen (siehe 3A). Sie können Widerspruch einlegen oder die Löschung des PostHog-Personenprofils verlangen, indem Sie den Verantwortlichen kontaktieren (siehe 8.1).
 
 ---
 

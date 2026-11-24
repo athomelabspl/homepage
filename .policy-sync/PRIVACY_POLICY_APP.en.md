@@ -33,7 +33,7 @@ Depending on what you fill in within the app, this may include, among others:
 
 - display name/alias in the app (if provided)
 - language, time zone
-- (optional) data relating to language preferences and/or language variants in the app, including the choice of `user_gender` / `ex_gender` (used to personalize language content)
+- (optional) your gender (`user_gender`: `man`, `woman`, `non_binary`, or `not_given` when you skip the question) and your ex’s gender (`ex_gender`). Both are stored in your account to personalize the app’s wording. From version 1.1.1, `user_gender`, including `not_given`, is also sent to PostHog as a person property (see 2.7). `ex_gender` is used only to personalize wording. It is never sent to PostHog or to any other analytics.
 
 **Where we store it**: on the server side (profile and settings) and partly locally (settings/state cache).
 
@@ -41,7 +41,7 @@ Depending on what you fill in within the app, this may include, among others:
 
 - points, streaks, activity dates and completed days
 - completed challenges
-- whether the quiz was completed and the result/type itself (e.g., personality type and component scores)
+- whether the quiz was completed and the result/type itself (e.g., personality type and component scores) `personality_type` is also a person property on your PostHog profile (see 2.7).
 
 **Where we store it**: on the server side (progress and quiz result) and partly locally (progress/result cache).
 
@@ -96,9 +96,16 @@ We do **not** create a “fitness dashboard” in the app and, as a rule, we **d
 
 The app may collect analytics data about app usage (e.g., events, event properties, app version, platform, language, days since install) to develop the product and improve app performance. We use PostHog for this (details below).
 
+From version 1.1.1, PostHog also keeps a profile for you, keyed to a pseudonymous device id and, when you are signed in, your user id. The app sets these person properties on that profile. It does not attach them to individual events:
+
+- `user_gender` (`man`, `woman`, `non_binary`, or `not_given` when you skip the question). We use it to understand, in broad terms, who the audience is, for product and content decisions. We do not use it to give you different support from anyone else.
+- `personality_type` (the quiz result)
+
+`ex_gender` is not a PostHog person property.
+
 We may include **non-identifying usage signals** in analytics event properties (e.g., the selected daily emotion label such as “sad” or “anxious”). We do **not** send journal text or other free-text content you enter to analytics.
 
-After you delete your account, the app may send one anonymous analytics event (PostHog) with the reason you picked for deleting, the app version and the interface language. It contains no user ID, e-mail address or device ID and does not create a profile of you. The question is optional (one tap, no text field).
+After you delete your account, the app may send one anonymous PostHog event (`account_delete_reason`) holding only the reason id you chose, the app version and the interface language. It has no user id, e-mail address or device id. It uses a random one-off id and does not create a person profile. The question is optional (one tap, no text field). The app resets analytics on the device. It does not delete the PostHog person profile already stored for you (see section 7).
 
 **Where we process it**: with the analytics provider (PostHog).
 
@@ -134,10 +141,9 @@ Depending on the purpose, we process data on the basis of:
   - notifications, if they result from the app’s settings and operation (while enabling notifications on the device itself is voluntary)
 - **Art. 6(1)(f) GDPR (legitimate interests of the Controller)**:
   - ensuring security, preventing abuse, error diagnostics (including crash reports in Sentry), infrastructure maintenance, and pursuing/defending claims
-  - basic app performance analytics necessary to maintain and improve the app (if it does not require consent in a given configuration)
+  - product analytics used to maintain and improve the app, including the PostHog person properties `user_gender` and `personality_type` (see 2.7). Our legitimate interest is understanding the audience’s makeup in broad terms, for product and content decisions, and understanding how the app is used. We do not use `user_gender` to give individuals different support. You can object to this processing at any time, on grounds relating to your particular situation, by contacting the Controller (see 8.1).
 - **Art. 6(1)(a) GDPR (consent)**:
   - marketing/newsletter (if enabled) – only after your voluntary opt-in
-  - product analytics (if, in a given configuration, consent is required, e.g., due to the scope of data or transfers outside the EEA)
 
 If processing is based on consent, you can withdraw it at any time, without affecting the lawfulness of processing carried out before withdrawal.
 
@@ -176,7 +182,7 @@ Depending on the features used, data may be processed by the following providers
 
 ### 5.2 PostHog (product analytics)
 
-- PostHog processes analytics event data and event properties.
+- PostHog processes analytics event data and event properties. From version 1.1.1 it also stores person properties (`user_gender`, `personality_type`) on a profile keyed to a pseudonymous device id and, when you are signed in, your user id. Those properties are not attached to individual events. `ex_gender` is not sent to PostHog. The `account_delete_reason` event in section 2.7 is separate: it uses a random one-off id and does not create a person profile. Deleting your account does not delete the person profile already stored (see section 7).
 - In the current app configuration, analytics ingestion is set to the EU endpoint `https://eu.i.posthog.com`. Depending on provider configuration, analytics processing may still involve transfers outside the EEA.
 
 ### 5.2A Sentry (crash reports)
@@ -218,6 +224,7 @@ Based on the technologies used:
 We store data:
 
 - **account and profile data**: for as long as the account is maintained, and then until the account is deleted or a valid deletion request is fulfilled (subject to legal exceptions)
+- **PostHog person profile** (`user_gender`, `personality_type`, the pseudonymous device id and, if you were signed in, the user id): deleting your account does not delete this profile. The app only resets analytics on the device. You can ask the Controller by e-mail to delete the PostHog profile (see 8.1).
 - **progress and in-app results data**: for as long as the account is maintained or until the account is deleted
 - **notifications**: push token and preferences – until notifications are disabled, notification consent is withdrawn in the operating system, or the account is deleted
 - **marketing data (if enabled and if consent was given)**: until consent is withdrawn or marketing communications are unsubscribed from, or until the data is no longer needed for the purpose for which it was collected
@@ -250,7 +257,7 @@ To facilitate handling your request, describe which right you are invoking (e.g.
 
 ## 8A. Profiling and automated decision-making (Art. 22 GDPR)
 
-The app may use app usage data and quiz results to **personalize content and recommendations** (e.g., tailoring content to personality type or progress).
+The app may use app usage data and quiz results to **personalize content and recommendations** (e.g., tailoring content to personality type or progress). `personality_type` is also stored as a PostHog person property for product analytics (see 2.7).
 
 The Controller **does not make** decisions about you based solely on automated processing that would produce legal effects concerning you or similarly significantly affect you (within the meaning of Art. 22 GDPR).
 
@@ -272,11 +279,11 @@ Where transfers outside the EEA occur, compliance mechanisms provided by supplie
 ## 9A. Whether providing data is mandatory
 
 - **Account data (e-mail, login data)**: necessary to create and operate an account in the app.
-- **Profile data (e.g., alias, `user_gender`, `ex_gender`)**: generally voluntary; omission may limit personalization.
+- **Profile data (e.g., alias, `user_gender`, `ex_gender`)**: generally voluntary; omission may limit language personalization. From version 1.1.1, `user_gender` (including `not_given` when you skip the question) is also sent to your PostHog profile (see 2.7). `ex_gender` is stored in the account to personalize wording and is not sent to analytics.
 - **Notifications**: voluntary; lack of consent in the operating system means no push notifications.
 - **Steps/movement data (walk acknowledgement)**: voluntary; the feature works only if enabled in the app and permission is granted in the operating system. You can disable it at any time.
 - **Camera, microphone and photos (photos and voice recordings in the journal)**: voluntary; access is optional and requires permission in the operating system. Photos and recordings are only on the device and cannot be recovered if you lose your phone or reset it.
-- **Analytics**: the app currently has no analytics switch. You can use your right to object or to erasure by contacting the Controller (see 8.1).
+- **Analytics**: the app has no analytics consent screen and no in-app analytics opt-out. Product analytics, including the `user_gender` person property, are based on legitimate interests (see 3A). You can object, or ask for erasure of the PostHog person profile, by contacting the Controller (see 8.1).
 
 ---
 

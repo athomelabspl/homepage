@@ -33,7 +33,7 @@ Consoante o que preencher na aplicação, pode incluir, entre outros:
 
 - nome/alias apresentado na aplicação (se fornecer)
 - idioma, fuso horário
-- (opcional) dados relativos a preferências linguísticas e/ou variantes linguísticas na aplicação, incluindo a escolha de `user_gender` / `ex_gender` (usadas para personalizar conteúdos linguísticos)
+- (opcional) o seu género (`user_gender`: `man`, `woman`, `non_binary`, ou `not_given` se omitir a pergunta) e o género do seu ex (`ex_gender`). Ambos ficam guardados na sua conta para personalizar a redação na aplicação. A partir da versão 1.1.1, `user_gender`, incluindo `not_given`, é também enviado para a PostHog como propriedade de pessoa (ver 2.7). `ex_gender` serve apenas para personalizar a redação. Nunca é enviado para a PostHog nem para qualquer outra analítica.
 
 **Onde armazenamos**: do lado do servidor (perfil e definições) e parcialmente localmente (cache de definições/estados).
 
@@ -41,7 +41,7 @@ Consoante o que preencher na aplicação, pode incluir, entre outros:
 
 - pontos, sequências (streaks), datas de atividade e dias concluídos
 - desafios concluídos
-- informação sobre se o quiz foi concluído e o próprio resultado/tipo (p. ex., tipo de personalidade e componentes do resultado)
+- informação sobre se o quiz foi concluído e o próprio resultado/tipo (p. ex., tipo de personalidade e componentes do resultado) `personality_type` é também uma propriedade de pessoa no seu perfil PostHog (ver 2.7).
 
 **Onde armazenamos**: do lado do servidor (progresso e resultado do quiz) e parcialmente localmente (cache de progresso/resultado).
 
@@ -96,9 +96,16 @@ Não criamos um “painel de fitness” na aplicação e, por regra, **não guar
 
 A aplicação pode recolher dados analíticos sobre a utilização (p. ex., eventos, propriedades de eventos, versão da aplicação, plataforma, idioma, dias desde a instalação) para desenvolver o produto e melhorar o funcionamento da aplicação. Para isso, utilizamos PostHog (detalhes abaixo).
 
+A partir da versão 1.1.1, a PostHog mantém também um perfil seu, associado a um identificador de dispositivo pseudónimo e, quando tem sessão iniciada, ao seu identificador de utilizador. A aplicação define estas propriedades de pessoa nesse perfil e não as associa a eventos individuais:
+
+- `user_gender` (`man`, `woman`, `non_binary`, ou `not_given` se omitir a pergunta). Usamo-lo para compreender, em traços gerais, quem é a audiência, para decisões de produto e de conteúdo. Não o usamos para lhe dar um apoio diferente do das outras pessoas.
+- `personality_type` (o resultado do quiz)
+
+`ex_gender` não é uma propriedade de pessoa na PostHog.
+
 Podemos incluir **sinais de utilização não identificativos** como propriedades de eventos na analítica (p. ex., a etiqueta de emoção diária selecionada, como “sad” ou “anxious”). Não enviamos para a analítica o **texto do diário** nem outros conteúdos de texto livre que introduza.
 
-Depois de eliminar a conta, a aplicação pode enviar um único evento analítico anónimo (PostHog) com o motivo de eliminação que escolher, a versão da aplicação e o idioma da interface. Não contém identificador de utilizador, e-mail nem identificador do dispositivo e não cria o seu perfil. A pergunta é opcional (um toque, sem campo de texto).
+Depois de eliminar a conta, a aplicação pode enviar um único evento anónimo da PostHog (`account_delete_reason`) que contém apenas o identificador do motivo que escolher, a versão da aplicação e o idioma da interface. Não contém identificador de utilizador, e-mail nem identificador do dispositivo. Usa um identificador aleatório de utilização única e não cria um perfil de pessoa. A pergunta é opcional (um toque, sem campo de texto). A aplicação repõe a analítica no dispositivo. Não elimina o perfil de pessoa da PostHog que já esteja guardado (ver a secção 7).
 
 **Onde tratamos**: no fornecedor de analítica (PostHog).
 
@@ -134,10 +141,9 @@ Consoante a finalidade, tratamos dados com base em:
   - notificações, se resultarem das definições e do funcionamento da aplicação (ativar notificações no dispositivo é voluntário)
 - **art. 6.º, n.º 1, al. f) RGPD (interesse legítimo do Responsável)**:
   - garantir segurança, prevenir abusos, diagnosticar erros (incluindo relatórios de falhas no Sentry), manter a infraestrutura e exercer/defender direitos
-  - analítica básica do funcionamento da aplicação na medida necessária à manutenção e melhoria (se não exigir consentimento numa dada configuração)
+  - analítica de produto utilizada para manter e melhorar a aplicação, incluindo as propriedades de pessoa da PostHog `user_gender` e `personality_type` (ver 2.7). O nosso interesse legítimo é compreender, em traços gerais, a composição da audiência, para decisões de produto e de conteúdo, e compreender como a aplicação é utilizada. Não usamos `user_gender` para dar a algumas pessoas um apoio diferente do das outras. Pode opor-se a este tratamento a qualquer momento, por motivos relacionados com a sua situação particular, contactando o Responsável (ver 8.1).
 - **art. 6.º, n.º 1, al. a) RGPD (consentimento)**:
   - marketing/newsletter (se ativos) – apenas após o seu opt-in voluntário
-  - analítica de produto (se, numa dada configuração, exigir consentimento, p. ex., devido ao âmbito de dados ou transferências para fora do EEE)
 
 Se o tratamento se basear no consentimento, pode retirá-lo a qualquer momento, sem afetar a licitude do tratamento efetuado antes da retirada.
 
@@ -176,7 +182,7 @@ Consoante as funcionalidades utilizadas, os dados podem ser tratados pelos segui
 
 ### 5.2 PostHog (analítica de produto)
 
-- A PostHog trata dados analíticos de eventos e propriedades de eventos.
+- A PostHog trata dados analíticos de eventos e propriedades de eventos. A partir da versão 1.1.1, guarda também propriedades de pessoa (`user_gender`, `personality_type`) num perfil associado a um identificador de dispositivo pseudónimo e, quando tem sessão iniciada, ao seu identificador de utilizador. Essas propriedades não são associadas a eventos individuais. `ex_gender` não é enviado para a PostHog. O evento `account_delete_reason` da secção 2.7 é distinto: usa um identificador aleatório de utilização única e não cria um perfil de pessoa. Eliminar a conta não elimina o perfil de pessoa já guardado (ver a secção 7).
 - Na configuração atual da aplicação, a ingestão de analítica está configurada no endpoint da UE `https://eu.i.posthog.com`. Consoante a configuração do fornecedor, o tratamento de analítica pode ainda envolver transferências para fora do EEE.
 
 ### 5.2A Sentry (relatórios de falhas)
@@ -218,6 +224,7 @@ Com base nas tecnologias utilizadas:
 Armazenamos dados:
 
 - **dados de conta e perfil**: durante o período de manutenção da conta e, depois, até à eliminação da conta ou ao cumprimento efetivo de um pedido de eliminação (salvo exceções legais)
+- **perfil de pessoa na PostHog** (`user_gender`, `personality_type`, o identificador de dispositivo pseudónimo e, se tinha sessão iniciada, o identificador de utilizador): eliminar a conta não elimina este perfil. A aplicação apenas repõe a analítica no dispositivo. Pode pedir ao Responsável, por e-mail, que elimine o perfil da PostHog (ver 8.1).
 - **dados de progresso e resultados na aplicação**: durante o período de manutenção da conta ou até à eliminação da conta
 - **notificações**: token push e preferências – até desativar as notificações, retirar a autorização de notificações no sistema operativo ou eliminar a conta
 - **dados de marketing (se ativo e com consentimento)**: até retirar o consentimento ou cancelar a subscrição das comunicações de marketing, ou até os dados deixarem de ser necessários para a finalidade para a qual foram recolhidos
@@ -250,7 +257,7 @@ Para facilitar o tratamento do pedido, descreva qual o direito que pretende exer
 
 ## 8A. Definição de perfis e decisões automatizadas (art. 22 RGPD)
 
-A aplicação pode utilizar dados de utilização e resultados do quiz para **personalizar conteúdos e recomendações** (p. ex., ajustar conteúdos ao tipo de personalidade ou ao progresso).
+A aplicação pode utilizar dados de utilização e resultados do quiz para **personalizar conteúdos e recomendações** (p. ex., ajustar conteúdos ao tipo de personalidade ou ao progresso). `personality_type` é também guardado como propriedade de pessoa na PostHog para a analítica de produto (ver 2.7).
 
 O Responsável **não toma** decisões sobre si com base exclusivamente em tratamento automatizado que produza efeitos jurídicos a seu respeito ou que o afete significativamente de forma semelhante (nos termos do art. 22 RGPD).
 
@@ -272,11 +279,11 @@ No caso de transferências para fora do EEE, aplicam-se mecanismos de conformida
 ## 9A. Se o fornecimento de dados é obrigatório
 
 - **Dados de conta (e-mail, dados de autenticação)**: necessários para criar e gerir uma conta na aplicação.
-- **Dados de perfil (p. ex., alias, `user_gender`, `ex_gender`)**: em regra, voluntários; a ausência pode limitar a personalização de conteúdos.
+- **Dados de perfil (p. ex., alias, `user_gender`, `ex_gender`)**: em regra, voluntários; a ausência pode limitar a personalização linguística. A partir da versão 1.1.1, `user_gender` (incluindo `not_given` se omitir a pergunta) é também enviado para o seu perfil PostHog (ver 2.7). `ex_gender` fica guardado na conta para personalizar a redação e não é enviado para a analítica.
 - **Notificações**: voluntárias; a ausência de autorização no sistema operativo implica ausência de notificações push.
 - **Dados de passos/movimento (reconhecimento de caminhada)**: voluntários; a funcionalidade só funciona após ativação na aplicação e concessão de autorização no sistema operativo. Pode desativá-la a qualquer momento.
 - **Câmara, microfone e fotografias (fotografias e gravações de voz no diário)**: voluntários; o acesso é opcional e requer autorização no sistema operativo. As fotografias e gravações existem apenas no dispositivo e não podem ser recuperadas se perder o telemóvel ou o repuser para as definições de fábrica.
-- **Analítica**: atualmente a aplicação não dispõe de um interruptor de analítica. Pode exercer o seu direito de oposição ou de apagamento contactando o Responsável (ver 8.1).
+- **Analítica**: a aplicação não tem um ecrã de consentimento para a analítica nem um interruptor para a desativar. A analítica de produto, incluindo a propriedade de pessoa `user_gender`, baseia-se em interesses legítimos (ver 3A). Pode opor-se, ou pedir o apagamento do perfil de pessoa da PostHog, contactando o Responsável (ver 8.1).
 
 ---
 
