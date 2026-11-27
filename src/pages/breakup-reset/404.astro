@@ -1,0 +1,24 @@
+---
+// Breakup Reset 404 (reference: docs/breakup-reset-redesign/reference/pages/404.html, screenshots/404-*.jpg).
+// Built to /breakup-reset/404/index.html. public/_redirects sends every missing /breakup-reset/* URL here with status 404.
+import BreakupLayout from '../../layouts/BreakupLayout.astro';
+import { t } from '../../utils/breakupStrings';
+const L = 'en';
+---
+
+<BreakupLayout title={t(L, '404.title')} description={t(L, '404.body')} lang={L} page={{ kind: '404' }}>
+  <meta name="robots" content="noindex" slot="head" />
+  <section class="wrap" style="position:relative;padding-block:56px 112px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px" aria-labelledby="nf-h1">
+    <div class="dots" aria-hidden="true" style="-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 40%,#000 0,transparent 75%);mask-image:radial-gradient(ellipse 50% 60% at 50% 40%,#000 0,transparent 75%)"></div>
+    <div style="width:min(420px,100%);position:relative">
+<svg viewBox="0 0 520 260" aria-hidden="true" focusable="false"><g stroke="#3F5A2A" stroke-width="1.2" fill="none" opacity=".55"><polyline points="60,200 140,150 220,170 300,100"/><polyline points="300,100 380,70" stroke-dasharray="3 6"/></g><circle cx="60" cy="200" r="6" fill="#3F5A2A" opacity=".18"/><circle cx="60" cy="200" r="3" fill="#3F5A2A"/><circle cx="140" cy="150" r="8" fill="#3F5A2A" opacity=".18"/><circle cx="140" cy="150" r="4" fill="#3F5A2A"/><circle cx="220" cy="170" r="6" fill="#3F5A2A" opacity=".18"/><circle cx="220" cy="170" r="3" fill="#3F5A2A"/><circle cx="300" cy="100" r="10" fill="#3F5A2A" opacity=".18"/><circle cx="300" cy="100" r="5" fill="#3F5A2A"/><circle cx="380" cy="70" r="9" fill="none" stroke="#3F5A2A" stroke-dasharray="3 4"/><circle cx="460" cy="160" r="2" fill="#8FBF7A"/><circle cx="420" cy="210" r="1.6" fill="#8FBF7A"/></svg>
+    </div>
+    <p class="mono" style="position:relative;font-size:15px">404</p>
+    <h1 class="h1-page" id="nf-h1" style="position:relative">{t(L, '404.title')}</h1>
+    <p class="lead" style="position:relative;max-width:44ch">{t(L, '404.body')}</p>
+    <div class="btn-row" style="justify-content:center;position:relative">
+      <a href="/breakup-reset/" class="btn btn--primary br-btn">{t(L, '404.home')}</a>
+      <a href="/breakup-reset/blog/en/" class="btn btn--secondary br-btn">{t(L, '404.blog')}</a>
+    </div>
+  </section>
+</BreakupLayout>
