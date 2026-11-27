@@ -4,40 +4,67 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Breakup Reset — Password reset</title>
+    <title>Breakup Reset: password reset</title>
     <style>
-      :root { color-scheme: light dark; --bg: #f3f0e6; --ink: #1c2620; --muted: #5a6459; --btn: #3f5a2a; --on-btn: #f7f4ea; --chip: #ddded0; }
-      @media (prefers-color-scheme: dark) {
-        :root { --bg: #141c17; --ink: #f7f4ea; --muted: #b8c0ae; --btn: #8fbf7a; --on-btn: #1c2620; --chip: #2b3b2a; }
-      }
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        background: var(--bg);
-        color: var(--ink);
-        margin: 0;
-        padding: 0 24px;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-      }
-      main { max-width: 340px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-      .mark { width: 76px; height: 76px; border-radius: 50%; background: var(--chip); color: var(--btn); display: grid; place-items: center; margin-bottom: 8px; }
-      h1 { font-size: 1.6rem; line-height: 1.2; font-weight: 600; margin: 0; }
-      p { font-size: 1rem; line-height: 1.5; margin: 0; color: var(--muted); }
-      .btn { display: block; width: 100%; box-sizing: border-box; margin-top: 12px; padding: 15px 20px; border-radius: 14px; background: var(--btn); color: var(--on-btn); font-weight: 600; text-decoration: none; }
-      .small { font-size: 0.85rem; }
+      /* Self-hosted fonts (same files the reskinned site uses). If they are missing, system fonts take over. No third-party requests on this page. */
+      @font-face{font-family:'Sora';font-style:normal;font-weight:100 800;font-display:swap;src:url(/breakup-reset/fonts/sora-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+      @font-face{font-family:'Sora';font-style:normal;font-weight:100 800;font-display:swap;src:url(/breakup-reset/fonts/sora-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+      @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400;font-display:swap;src:url(/breakup-reset/fonts/bricolage-grotesque-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+      @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400;font-display:swap;src:url(/breakup-reset/fonts/bricolage-grotesque-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+      html,body{margin:0;height:100%}
+      .rp{--bg:#F3F0E6;--card:#FBFAF5;--ink:#1C2620;--muted:#5A6459;--btn:#3F5A2A;--on-btn:#F7F4EA;--line:#DDD8C9;--lime:#8FBF7A;--focus:#3F5A2A;
+  color-scheme:light;background:var(--bg);color:var(--ink);min-height:100%;display:flex;align-items:center;justify-content:center;padding:40px 20px;
+  font-family:Sora,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%;box-sizing:border-box}
+.rp *{box-sizing:border-box}
+.rp.is-dark{--bg:#141C17;--card:#1B241E;--ink:#F7F4EA;--muted:#B8C0AE;--btn:#8FBF7A;--on-btn:#1C2620;--line:#2B3B2A;--focus:#D6EBBE;color-scheme:dark}
+.rp main{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.rp .mark{color:var(--ink);display:flex;align-items:center;gap:10px;font:600 13px/1 Sora,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.rp h1{margin:0;font:400 28px/1.15 'Bricolage Grotesque',Sora,system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.rp p{margin:0;font-size:16px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.rp .status{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px}
+.rp .spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:rpSpin .8s linear infinite;color:var(--btn);flex:none}
+@keyframes rpSpin{to{transform:rotate(360deg)}}
+.rp .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:10px;padding:14px 20px;border-radius:999px;background:var(--btn);color:var(--on-btn);font:600 16px/1.2 Sora,system-ui,sans-serif;text-decoration:none;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rp .btn:active{transform:scale(.97)}
+.rp a:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.rp .later{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.rp .later[hidden]{display:none}
+.rp main.is-later .spin{display:none}
+.rp .noapp{width:100%;margin-top:18px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.rp .noapp b{font:600 15px/1.35 Sora,system-ui,sans-serif;color:var(--ink)}
+.rp .stores{display:flex;gap:10px;margin-top:10px}
+.rp .stores a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 12px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);font:600 14px/1.2 Sora,system-ui,sans-serif;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.rp .spin{animation-duration:2.4s}.rp .btn{transition:none}}
+      @media (prefers-color-scheme:dark){.rp{--bg:#141C17;--card:#1B241E;--ink:#F7F4EA;--muted:#B8C0AE;--btn:#8FBF7A;--on-btn:#1C2620;--line:#2B3B2A;--focus:#D6EBBE;color-scheme:dark}}
     </style>
   </head>
-  <body>
+  <body class="rp">
     <main>
-      <h1>Opening Breakup Reset…</h1>
-      <p id="status">If nothing happens, open this page on your phone where the app is installed.</p>
-      <a id="app-link" class="btn" href="#" hidden>Open the app</a>
+      <p class="mark"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="27" r="4.2" fill="currentColor"/><circle cx="19" cy="20" r="3.2" fill="currentColor" opacity=".7"/><circle cx="28" cy="11" r="6.2" fill="var(--lime)"/></svg><span>Breakup Reset</span></p>
+      <h1 data-t="title"></h1>
+      <p data-t="body"></p>
+      <p class="status" role="status"><span class="spin" aria-hidden="true"></span><span id="status" data-t="opening"></span></p>
+      <div class="later" id="later" hidden>
+        <a id="app-link" class="btn" href="breakupreset://reset-password" data-t="openApp"></a>
+        <div class="noapp"><b data-t="noApp.title"></b><p data-t="noApp.body"></p>
+          <div class="stores"><a href="https://apps.apple.com/pl/app/breakup-reset/id6782842737?utm_source=website&amp;utm_medium=web&amp;utm_campaign=breakup_reset&amp;utm_content=reset_password&amp;source=reset_password" data-t="ios.long"></a><a href="https://play.google.com/store/apps/details?id=com.breakupreset&amp;utm_source=website&amp;utm_medium=web&amp;utm_campaign=breakup_reset&amp;utm_content=reset_password&amp;source=reset_password" data-t="android.long"></a></div></div>
+      </div>
     </main>
+    <noscript><p style="text-align:center;padding:0 24px 40px">Open this link on the phone where Breakup Reset is installed.</p></noscript>
     <script>
       (function () {
+        // Text: the phone's language if the site has it, otherwise English. Nothing is sent anywhere.
+        var T = {"en":{"title":"Reset your password","opening":"Opening Breakup Reset…","body":"Breakup Reset is opening so you can choose a new password there.","openApp":"Open Breakup Reset","stillHere":"Still here? Tap the button on the phone where the app is installed, or ask for a new reset email in the app.","noApp.title":"Don't have the app on this phone?","noApp.body":"Install Breakup Reset, then open the link from your email again.","ios.long":"Download for iOS","android.long":"Get it on Android"},"de":{"title":"Passwort zurücksetzen","opening":"Breakup Reset wird geöffnet…","body":"Breakup Reset öffnet sich, damit du dort ein neues Passwort wählen kannst.","openApp":"Breakup Reset öffnen","stillHere":"Noch hier? Tippe auf den Button. Das klappt nur auf dem Handy, auf dem die App installiert ist. Oder fordere in der App eine neue E-Mail zum Zurücksetzen an.","noApp.title":"Du hast die App nicht auf diesem Handy?","noApp.body":"Installiere Breakup Reset und öffne dann den Link aus deiner E-Mail noch einmal.","ios.long":"Für iOS laden","android.long":"Für Android laden"},"es":{"title":"Restablecer la contraseña","opening":"Abriendo Breakup Reset…","body":"Breakup Reset se está abriendo para que elijas ahí una contraseña nueva.","openApp":"Abrir Breakup Reset","stillHere":"¿Sigues aquí? Toca el botón desde el teléfono donde tienes instalada la app, o pide otro correo para restablecer la contraseña desde la app.","noApp.title":"¿No tienes la app en este teléfono?","noApp.body":"Instala Breakup Reset y vuelve a abrir el enlace de tu correo.","ios.long":"Descargar para iOS","android.long":"Descargar para Android"},"fr":{"title":"Réinitialisez votre mot de passe","opening":"Ouverture de Breakup Reset…","body":"Breakup Reset s'ouvre pour que vous y choisissiez un nouveau mot de passe.","openApp":"Ouvrir Breakup Reset","stillHere":"Toujours sur cette page ? Appuyez sur le bouton depuis le téléphone où l'appli est installée, ou demandez un nouvel e-mail de réinitialisation dans l'appli.","noApp.title":"L'appli n'est pas sur ce téléphone ?","noApp.body":"Installez Breakup Reset, puis ouvrez à nouveau le lien de votre e-mail.","ios.long":"Télécharger pour iOS","android.long":"Télécharger pour Android"},"pl":{"title":"Zresetuj hasło","opening":"Otwieramy Breakup Reset…","body":"Otwieramy Breakup Reset. Tam ustawisz nowe hasło.","openApp":"Otwórz Breakup Reset","stillHere":"Nic się nie dzieje? Dotknij przycisku na telefonie, na którym masz aplikację, albo poproś w aplikacji o nowy e-mail do zmiany hasła.","noApp.title":"Nie masz aplikacji na tym telefonie?","noApp.body":"Zainstaluj Breakup Reset, a potem jeszcze raz otwórz link z e-maila.","ios.long":"Pobierz na iOS","android.long":"Pobierz na Androida"},"pt":{"title":"Redefinir a senha","opening":"Abrindo o Breakup Reset…","body":"Estamos abrindo o Breakup Reset para você escolher uma nova senha no app.","openApp":"Abrir o Breakup Reset","stillHere":"O app não abriu? Toque no botão usando o celular em que o app está instalado ou peça um novo e-mail de redefinição pelo app.","noApp.title":"Não tem o app neste celular?","noApp.body":"Instale o Breakup Reset e abra de novo o link do seu e-mail.","ios.long":"Baixar para iOS","android.long":"Baixar para Android"}};
+        var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+        var lang = 'en';
+        for (var i = 0; i < langs.length; i++) { var l = String(langs[i] || '').slice(0, 2).toLowerCase(); if (T[l]) { lang = l; break; } }
+        var t = T[lang];
+        document.documentElement.lang = lang;
+        document.title = 'Breakup Reset: ' + t.title;
+        var els = document.querySelectorAll('[data-t]');
+        for (var j = 0; j < els.length; j++) els[j].textContent = t[els[j].getAttribute('data-t')];
+
+        // Unchanged from the live page: forward the token (query and hash) to the app, then show the button after 2 s.
         var search = window.location.search || '';
         var hash = window.location.hash || '';
         var appUrl = 'breakupreset://reset-password' + search + hash;
@@ -46,11 +73,10 @@
         window.location.replace(appUrl);
         window.setTimeout(function () {
           var status = document.getElementById('status');
-          if (link) link.hidden = false;
-          if (status) {
-            status.textContent =
-              'Still here? Tap the button below on your phone, or request a new reset email from the app.';
-          }
+          var later = document.getElementById('later');
+          if (later) later.hidden = false;
+          var m = document.querySelector('main'); if (m) m.className = 'is-later';
+          if (status) status.textContent = t.stillHere;
         }, 2000);
       })();
     </script>
