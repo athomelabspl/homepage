@@ -1,10 +1,17 @@
 ---
-import AppLayout from '../../layouts/AppLayout.astro';
+import BreakupLayout from '../../layouts/BreakupLayout.astro';
+import Sky from '../breakup/Sky.astro';
+import '../../styles/breakup/quiz-legacy.css';
+import '../../styles/breakup/quiz-skin.css';
+import artStart from '../../assets/breakup-art/quiz-sprout-dark.svg?raw';
+import artReady from '../../assets/breakup-art/quiz-sprout-dark.svg?raw';
+import artOpen from '../../assets/breakup-art/open.svg?raw';
+import artFence from '../../assets/breakup-art/fence.svg?raw';
 import Canonical from '../../components/seo/Canonical.astro';
 import OpenGraph from '../../components/seo/OpenGraph.astro';
 import Hreflang from '../../components/seo/Hreflang.astro';
 import FAQPageSchema from '../../components/seo/FAQPageSchema.astro';
-import FAQ from '../../components/mdx/FAQ.astro';
+import BreakupFaq from '../breakup/BreakupFaq.astro';
 import PhosphorIcon from '../../components/icons/PhosphorIcon.astro';
 import { brands } from '../../config/brands';
 import { getReadyToDateQuizCopy, readyToDateImages } from '../../config/quizzes/ready-to-date-again';
@@ -55,15 +62,13 @@ const announceQuestions = Array.from({ length: questionCount }, (_, index) =>
 );
 ---
 
-<AppLayout
+<BreakupLayout
   title={copy.title}
   description={copy.description}
   bodyClass="page ready-to-date-quiz-page"
   showSmartBanner
   lang={locale}
-  nav={localizedChrome?.nav}
-  homeHref={localizedChrome?.homeHref}
-  downloadLabel={localizedChrome?.downloadLabel}
+  page={{ kind: 'quiz', slug }}
 >
   <Canonical slot="head" />
   <Hreflang paths={hreflangPaths} slot="head" />
@@ -118,31 +123,27 @@ const announceQuestions = Array.from({ length: questionCount }, (_, index) =>
     >
       <div class="fc-panels-viewport">
         <section
-          class="fc-panel fc-panel--active"
+          class="fc-panel fc-panel--active qstart"
           data-panel="landing"
           aria-labelledby="rtd-landing-heading"
         >
-          <h2 id="rtd-landing-heading" class="fc-panel-heading">
-            {copy.landing.heading}
-          </h2>
-          <img
-            class="fc-landing-illustration"
-            src={landingIllustration.src}
-            alt={copy.landing.illustrationAlt}
-            width={landingIllustration.width}
-            height={landingIllustration.height}
-            loading="eager"
-            decoding="async"
-          />
-          <p class="fc-panel-copy">
-            {copy.landing.copy}
-          </p>
-          <p class="fc-panel-copy fc-panel-copy--follow">
-            {copy.landing.followCopy}
-          </p>
-          <button type="button" class="fc-btn fc-btn--primary" data-action="start">
-            {copy.landing.startButton}
-          </button>
+          <div class="qstart-text">
+            <h2 id="rtd-landing-heading" class="fc-panel-heading">
+              {copy.landing.heading}
+            </h2>
+            <p class="fc-panel-copy">
+              {copy.landing.copy}
+            </p>
+            <div class="qstart-go">
+              <button type="button" class="fc-btn fc-btn--primary" data-action="start">
+                {copy.landing.startButton}
+              </button>
+              <p class="fc-panel-copy fc-panel-copy--follow">
+                {copy.landing.followCopy}
+              </p>
+            </div>
+          </div>
+          <div class="qart" aria-hidden="true"><Fragment set:html={artStart} /></div>
         </section>
 
         <section
@@ -235,17 +236,7 @@ const announceQuestions = Array.from({ length: questionCount }, (_, index) =>
           aria-labelledby="rtd-slow-down-heading"
           hidden
         >
-          <img
-            class="fc-result-photo"
-            src={resultImages.slowDown.src}
-            srcset={`${resultImages.slowDown.src} ${resultImages.slowDown.intrinsicWidth}w`}
-            sizes="100vw"
-            alt={copy.results.slowDown.imageAlt}
-            width={resultImages.slowDown.width}
-            height={resultImages.slowDown.height}
-            loading="lazy"
-            decoding="async"
-          />
+          <div class="result-art" aria-hidden="true"><Fragment set:html={artOpen} /></div>
           <h2 id="rtd-slow-down-heading" class="fc-panel-heading">
             {copy.results.slowDown.heading}
           </h2>
@@ -268,6 +259,7 @@ const announceQuestions = Array.from({ length: questionCount }, (_, index) =>
           aria-labelledby="rtd-go-slow-heading"
           hidden
         >
+          <div class="result-art" aria-hidden="true"><Fragment set:html={artFence} /></div>
           <h2 id="rtd-go-slow-heading" class="fc-panel-heading">
             {copy.results.goSlow.heading}
           </h2>
@@ -291,17 +283,7 @@ const announceQuestions = Array.from({ length: questionCount }, (_, index) =>
           aria-labelledby="rtd-ready-heading"
           hidden
         >
-          <img
-            class="fc-result-photo"
-            src={resultImages.ready.src}
-            srcset={`${resultImages.ready.src} ${resultImages.ready.intrinsicWidth}w`}
-            sizes="100vw"
-            alt={copy.results.ready.imageAlt}
-            width={resultImages.ready.width}
-            height={resultImages.ready.height}
-            loading="lazy"
-            decoding="async"
-          />
+          <div class="result-art" aria-hidden="true"><Fragment set:html={artReady} /></div>
           <h2 id="rtd-ready-heading" class="fc-panel-heading">
             {copy.results.ready.heading}
           </h2>
@@ -309,30 +291,30 @@ const announceQuestions = Array.from({ length: questionCount }, (_, index) =>
         </section>
       </div>
 
-      <section class="fc-cta" id="fc-cta" hidden aria-labelledby="fc-cta-heading">
-        <h2 id="fc-cta-heading" class="fc-cta-heading" data-cta-tier="slow-down" hidden>
-          {copy.cta.tierSlowDown}
-        </h2>
-        <h2 class="fc-cta-heading" data-cta-tier="go-slow" hidden>
-          {copy.cta.tierGoSlow}
-        </h2>
-        <h2 class="fc-cta-heading" data-cta-tier="ready" hidden>
-          {copy.cta.tierReady}
-        </h2>
-        <p class="fc-cta-copy">
-          {copy.cta.copy}
-        </p>
-        <a
-          href={copy.downloadUrl}
-          class="fc-btn fc-btn--primary fc-btn--cta"
-          id="fc-download"
-        >
-          {copy.cta.button}
-        </a>
-      </section>
-
       <div class="fc-live" aria-live="polite" aria-atomic="true" hidden></div>
     </div>
+    <section class="fc-cta" id="fc-cta" hidden aria-labelledby="fc-cta-heading">
+      <Sky />
+      <h2 id="fc-cta-heading" class="fc-cta-heading" data-cta-tier="slow-down" hidden>
+        {copy.cta.tierSlowDown}
+      </h2>
+      <h2 class="fc-cta-heading" data-cta-tier="go-slow" hidden>
+        {copy.cta.tierGoSlow}
+      </h2>
+      <h2 class="fc-cta-heading" data-cta-tier="ready" hidden>
+        {copy.cta.tierReady}
+      </h2>
+      <p class="fc-cta-copy">
+        {copy.cta.copy}
+      </p>
+      <a
+        href={copy.downloadUrl}
+        class="fc-btn fc-btn--primary fc-btn--cta"
+        id="fc-download"
+      >
+        {copy.cta.button}
+      </a>
+    </section>
 
     <nav class="fc-related" aria-labelledby="rtd-related-heading">
       <h2 id="rtd-related-heading" class="fc-related-heading">{copy.related.heading}</h2>
@@ -352,12 +334,9 @@ const announceQuestions = Array.from({ length: questionCount }, (_, index) =>
       </p>
     </nav>
 
-    <FAQ
-      items={copy.faqItems}
-      heading={chrome.faqHeading}
-    />
+    <BreakupFaq items={copy.faqItems} heading={chrome.faqHeading} id="quiz-faq" />
   </article>
-</AppLayout>
+</BreakupLayout>
 
 <script
   define:vars={{
