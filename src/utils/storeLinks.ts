@@ -12,6 +12,9 @@ export const storePlacements = {
   quizFriendsWithEx: 'quiz_friends_with_ex',
   quizNoContact: 'quiz_no_contact',
   quizReadyToDate: 'quiz_ready_to_date',
+  homeDownloadIos: 'home_download_ios',
+  homeDownloadAndroid: 'home_download_android',
+  resetPassword: 'reset_password',
 } as const;
 
 export type StorePlacement =
