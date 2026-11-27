@@ -1,25 +1,25 @@
 ---
-import AppLayout from '../../../../layouts/AppLayout.astro';
+import BreakupLayout from '../../../../layouts/BreakupLayout.astro';
 import Hreflang from '../../../../components/seo/Hreflang.astro';
 import OpenGraph from '../../../../components/seo/OpenGraph.astro';
 import FAQPageSchema from '../../../../components/seo/FAQPageSchema.astro';
 import SoftwareApplicationSchema from '../../../../components/seo/SoftwareApplicationSchema.astro';
 import { brands } from '../../../../config/brands';
 import BlogPostingSchema from '../../../../components/seo/BlogPostingSchema.astro';
-import BlogArticleHeader from '../../../../components/blog/BlogArticleHeader.astro';
-import BlogFigure from '../../../../components/blog/BlogFigure.astro';
-import RelatedPosts from '../../../../components/blog/RelatedPosts.astro';
-import TopicNav from '../../../../components/blog/TopicNav.astro';
-import AISummary from '../../../../components/mdx/AISummary.astro';
-import ArticlePromo from '../../../../components/mdx/ArticlePromo.astro';
-import FriendsWithExQuizPromo from '../../../../components/mdx/FriendsWithExQuizPromo.astro';
-import NoContactQuizPromo from '../../../../components/mdx/NoContactQuizPromo.astro';
-import ReadyToDateQuizPromo from '../../../../components/mdx/ReadyToDateQuizPromo.astro';
-import YouTubeEmbed from '../../../../components/mdx/YouTubeEmbed.astro';
-import DownloadCTA from '../../../../components/mdx/DownloadCTA.astro';
-import FAQ from '../../../../components/mdx/FAQ.astro';
+import BreakupArticleHeader from '../../../../components/breakup/BreakupArticleHeader.astro';
+import BreakupSidebar from '../../../../components/breakup/BreakupSidebar.astro';
+import BreakupTakeaways from '../../../../components/breakup/BreakupTakeaways.astro';
+import BreakupArticlePromo from '../../../../components/breakup/BreakupArticlePromo.astro';
+import BreakupFigure from '../../../../components/breakup/BreakupFigure.astro';
+import BreakupDownloadCta from '../../../../components/breakup/BreakupDownloadCta.astro';
+import BreakupFriendsQuizPromo from '../../../../components/breakup/BreakupFriendsQuizPromo.astro';
+import BreakupNoContactQuizPromo from '../../../../components/breakup/BreakupNoContactQuizPromo.astro';
+import BreakupReadyQuizPromo from '../../../../components/breakup/BreakupReadyQuizPromo.astro';
+import BreakupYouTube from '../../../../components/breakup/BreakupYouTube.astro';
+import BreakupFaq from '../../../../components/breakup/BreakupFaq.astro';
 import { getCollection, render } from 'astro:content';
-import { getBlogUi, getRelatedPosts, getTopicNav, postSlug } from '../../../../utils/blog';
+import { getRelatedPosts, getTopicNav, postSlug } from '../../../../utils/blog';
+import { t } from '../../../../utils/breakupStrings';
 import type { Locale } from '../../../../config/locales';
 
 export async function getStaticPaths() {
@@ -61,12 +61,14 @@ const site = Astro.site?.href.replace(/\/$/, '') ?? 'https://athomelabs.eu';
 const pagePath = `/breakup-reset/blog/${locale}/${postSlug(post.id)}/`;
 const pageUrl = `${site}${pagePath}`;
 const cover = post.data.cover;
+const tableHint = t(locale, 'article.tableHint');
 ---
 
-<AppLayout
+<BreakupLayout
   title={post.data.title}
   description={post.data.description}
   lang={locale}
+  page={{ kind: 'article', translations: hreflangPaths }}
 >
   <Hreflang paths={hreflangPaths} slot="head" />
   <OpenGraph
@@ -95,43 +97,62 @@ const cover = post.data.cover;
     )
   }
 
-  <article class="blog-article">
-    <div class="prose blog-article-intro">
-      <BlogArticleHeader
-        locale={locale}
-        title={post.data.title}
-        description={post.data.description}
-        pubDate={post.data.pubDate}
-        body={post.body}
-        cover={post.data.cover}
-      />
-    </div>
-    <div class="blog-article-layout">
-      <div class="blog-article-main">
-        <div class="prose">
-          <Content
-            components={{
-              AISummary,
-              ArticlePromo,
-              BlogFigure,
-              DownloadCTA,
-              FriendsWithExQuizPromo,
-              NoContactQuizPromo,
-              ReadyToDateQuizPromo,
-              YouTubeEmbed,
-            }}
+  <article aria-labelledby="art-h1">
+    <BreakupArticleHeader
+      locale={locale}
+      title={post.data.title}
+      description={post.data.description}
+      pubDate={post.data.pubDate}
+      body={post.body}
+      cover={post.data.cover}
+      cluster={post.data.cluster}
+    />
+    <div class="wrap article-layout">
+      <div class="prose" data-table-hint={tableHint}>
+        <Content
+          components={{
+            AISummary: BreakupTakeaways,
+            ArticlePromo: BreakupArticlePromo,
+            BlogFigure: BreakupFigure,
+            DownloadCTA: BreakupDownloadCta,
+            FriendsWithExQuizPromo: BreakupFriendsQuizPromo,
+            NoContactQuizPromo: BreakupNoContactQuizPromo,
+            ReadyToDateQuizPromo: BreakupReadyQuizPromo,
+            YouTubeEmbed: BreakupYouTube,
+          }}
+        />
+        {faqItems.length > 0 && (
+          <BreakupFaq
+            items={faqItems}
+            heading={t(locale, 'article.faq.title', { topic: post.data.title })}
+            id="article-faq"
           />
-          {faqItems.length > 0 && <FAQ items={faqItems} />}
-        </div>
+        )}
       </div>
-      {
-        (relatedPosts.length > 0 || topicNav.siblings.length > 0 || topicNav.pillar) && (
-          <aside class="blog-article-sidebar" aria-label={getBlogUi(locale).relatedArticles}>
-            <TopicNav locale={locale} topicNav={topicNav} />
-            <RelatedPosts locale={locale} posts={relatedPosts} />
-          </aside>
-        )
-      }
+      <BreakupSidebar locale={locale} topicNav={topicNav} relatedPosts={relatedPosts} />
     </div>
   </article>
-</AppLayout>
+</BreakupLayout>
+
+<script>
+  // Markdown tables render as a bare <table>. Wrap each one so it scrolls sideways inside its own box on phones
+  // (markup: reference/pages/article.html, div.table-wrap + p.scroll-hint).
+  document.querySelectorAll<HTMLElement>('.prose[data-table-hint]').forEach((prose) => {
+    const hint = prose.dataset.tableHint ?? '';
+    prose.querySelectorAll('table').forEach((table) => {
+      if (table.parentElement?.classList.contains('table-wrap')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      wrap.tabIndex = 0;
+      wrap.setAttribute('role', 'region');
+      const caption = table.querySelector('caption')?.textContent?.trim();
+      wrap.setAttribute('aria-label', caption || hint);
+      table.before(wrap);
+      wrap.appendChild(table);
+      const note = document.createElement('p');
+      note.className = 'scroll-hint';
+      note.textContent = hint;
+      wrap.after(note);
+    });
+  });
+</script>

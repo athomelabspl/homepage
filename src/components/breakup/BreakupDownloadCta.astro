@@ -1,0 +1,29 @@
+---
+// Replaces mdx/DownloadCTA.astro on Breakup article pages. Markup: reference/pages/article.html, section.card.dl-cta,
+// without the QR placeholder. Heading and text are the ones DownloadCTA.astro shows; links keep its tracking source.
+import { brands } from '../../config/brands';
+import { getBreakupDownloadUrl, getBreakupPlayStoreUrl, storePlacements } from '../../utils/storeLinks';
+import { articleFromPath } from '../../utils/breakupBlog';
+import { t } from '../../utils/breakupStrings';
+
+interface Props {
+  source?: string;
+}
+
+const { source = storePlacements.blogDownloadCta } = Astro.props;
+const { locale } = articleFromPath(Astro.url.pathname);
+const brand = brands['breakup-reset'];
+const iosUrl = brand.stores?.ios?.url ? getBreakupDownloadUrl(source) : undefined;
+const androidUrl = brand.stores?.android ? getBreakupPlayStoreUrl(source) : undefined;
+---
+
+<section class="card dl-cta" aria-labelledby="dl-a">
+  <div class="stack g10">
+    <h2 class="h3" id="dl-a" style="margin:0">Try Breakup Reset</h2>
+    <p class="body">Every feature is free. Start with small steps that fit how you feel.</p>
+    <div class="btn-row">
+      {iosUrl && <a href={iosUrl} target="_blank" rel="noopener" class="btn btn--primary br-btn">{t(locale, 'store.ios.long')}</a>}
+      {androidUrl && <a href={androidUrl} target="_blank" rel="noopener" class="btn btn--secondary br-btn">{t(locale, 'store.android.long')}</a>}
+    </div>
+  </div>
+</section>

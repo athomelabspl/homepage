@@ -1,0 +1,39 @@
+---
+// Replaces mdx/YouTubeEmbed.astro on Breakup article pages. Click to load: nothing loads from YouTube until the play
+// button is pressed. Markup: reference/pages/article.html, div.yt. Script: reference/scripts/youtube.js.
+import { articleFromPath } from '../../utils/breakupBlog';
+import { t } from '../../utils/breakupStrings';
+
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+const { locale } = articleFromPath(Astro.url.pathname);
+---
+
+<div class="yt" data-yt-id={id} data-yt-title={title}>
+  <div class="dots dots--dark" aria-hidden="true"></div>
+  <p class="yt-title">{title}</p>
+  <button type="button" class="play" aria-label={t(locale, 'video.play', { title })}><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0l22 13L0 26z" fill="#1C2620"></path></svg></button>
+  <p class="yt-note">{t(locale, 'video.consent')}</p>
+</div>
+
+<script>
+  // reference/scripts/youtube.js (bundled once per page by Astro).
+  document.querySelectorAll<HTMLButtonElement>('.yt[data-yt-id] .play').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest('.yt') as HTMLElement;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(box.getAttribute('data-yt-id') || '') + '?autoplay=1&rel=0&modestbranding=1';
+      frame.title = box.getAttribute('data-yt-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.allowFullscreen = true;
+      frame.className = 'yt-frame';
+      box.appendChild(frame);
+      box.classList.add('is-loaded');
+      frame.focus();
+    });
+  });
+</script>

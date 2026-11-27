@@ -40,3 +40,12 @@ export function blogPageHref(locale: string, page: number): string {
 export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
+
+/** Locale and slug of a blog article from its URL (for MDX components, which get no props from the page). */
+export function articleFromPath(pathname: string): { locale: Locale; slug: string } {
+  const match = pathname.match(/\/breakup-reset\/blog\/([^/]+)\/([^/]+)/);
+  const candidate = match?.[1];
+  const known = ['en', 'de', 'es', 'fr', 'pl', 'pt'];
+  const locale = (candidate && known.includes(candidate) ? candidate : 'en') as Locale;
+  return { locale, slug: match?.[2] ?? 'blog' };
+}
