@@ -1,0 +1,27 @@
+---
+// Compact dark app promo (blog index). Markup: reference/pages/blog.html, aside.panel.br-dark.promo-compact.
+import type { Locale } from '../../config/locales';
+import { brands } from '../../config/brands';
+import { getBreakupDownloadUrl, getBreakupPlayStoreUrl, storePlacements } from '../../utils/storeLinks';
+import { t } from '../../utils/breakupStrings';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const name = brands['breakup-reset'].name;
+const iosUrl = getBreakupDownloadUrl(storePlacements.blogPromo);
+const androidUrl = getBreakupPlayStoreUrl(storePlacements.blogPromo);
+---
+
+<aside class="panel br-dark promo-compact" aria-label={name}>
+  <div class="copy">
+    <p class="h3" style="color:var(--br-color-on-dark)">{name}</p>
+    <p class="body">{t(locale, 'promo.subtitle')}</p>
+  </div>
+  <div class="btn-row">
+    {iosUrl && <a href={iosUrl} target="_blank" rel="noopener" class="btn btn--dark-primary br-btn">{t(locale, 'store.ios.long')}</a>}
+    {androidUrl && <a href={androidUrl} target="_blank" rel="noopener" class="btn btn--dark-secondary br-btn">{t(locale, 'store.android.long')}</a>}
+  </div>
+</aside>

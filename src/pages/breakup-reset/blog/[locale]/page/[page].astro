@@ -1,0 +1,42 @@
+---
+// Blog pages 2+ (/breakup-reset/blog/<lang>/page/<n>/), only for languages with more posts than fit on page 1.
+import BreakupLayout from '../../../../../layouts/BreakupLayout.astro';
+import BlogListing from '../../../../../components/breakup/BlogListing.astro';
+import { LOCALES, type Locale } from '../../../../../config/locales';
+import { BLOG_PAGE_SIZE, blogPageHref, getBlogListing, getLocalePosts } from '../../../../../utils/breakupBlog';
+import { t } from '../../../../../utils/breakupStrings';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of LOCALES) {
+    const { totalPages } = await getBlogListing(locale);
+    for (let n = 2; n <= totalPages; n++) paths.push({ params: { locale, page: String(n) } });
+  }
+  return paths;
+}
+
+const { locale } = Astro.params as { locale: Locale; page: string };
+const page = Number(Astro.params.page);
+const { posts, listed, totalPages } = await getBlogListing(locale);
+const englishPosts = locale === 'en' ? posts : await getLocalePosts('en');
+const start = (page - 1) * BLOG_PAGE_SIZE;
+---
+
+<BreakupLayout
+  title={`Blog · ${t(locale, 'blog.pager.pageOf', { n: page, total: totalPages })}`}
+  description="Calm, practical articles on breakup recovery and emotional healing from Breakup Reset."
+  lang={locale}
+  page={{ kind: 'blog' }}
+>
+  <link rel="prev" href={blogPageHref(locale, page - 1)} slot="head" />
+  {page < totalPages && <link rel="next" href={blogPageHref(locale, page + 1)} slot="head" />}
+
+  <BlogListing
+    locale={locale}
+    posts={listed.slice(start, start + BLOG_PAGE_SIZE)}
+    page={page}
+    totalPages={totalPages}
+    totalPosts={listed.length}
+    englishPosts={englishPosts}
+  />
+</BreakupLayout>

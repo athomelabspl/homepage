@@ -7,6 +7,7 @@ import {
   breakupQuizHref,
   type QuizSlug,
 } from '../../config/breakup-chrome';
+import { getBlogListing } from '../../utils/breakupBlog';
 import type { APIRoute } from 'astro';
 
 const site = 'https://athomelabs.eu';
@@ -71,6 +72,11 @@ export const GET: APIRoute = async () => {
   for (const locale of LOCALES) {
     if (localesWithPosts.has(locale)) {
       entries.push({ loc: `${site}/breakup-reset/blog/${locale}/` });
+      // Paged blog index (pages 2+), see src/pages/breakup-reset/blog/[locale]/page/[page].astro.
+      const { totalPages } = await getBlogListing(locale);
+      for (let n = 2; n <= totalPages; n++) {
+        entries.push({ loc: `${site}/breakup-reset/blog/${locale}/page/${n}/` });
+      }
     }
   }
 
