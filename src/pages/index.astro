@@ -1,67 +1,519 @@
 ---
 import StudioLayout from '../layouts/StudioLayout.astro';
+
+const scribble =
+  'M10 60 Q11.5 13.4 19.0 19.4 Q20.1 60.2 25.6 54.2 Q30.6 12.0 33.8 18.0 Q38.6 60.5 44.9 54.5 Q47.9 7.9 59.6 13.9 Q57.4 60.4 73.0 54.4 Q82.7 9.7 85.9 15.7 Q90.8 65.0 100.6 59.0 Q108.1 11.5 116.8 17.5 Q125.7 58.7 128.3 52.7 Q134.8 8.7 137.1 14.7 Q135.8 64.8 145.4 58.8 Q153.6 8.4 154.9 14.4 Q163.2 60.2 166.2 54.2 Q166.7 8.2 170.7 14.2 Q169.1 62.6 181.3 56.6 Q184.8 6.4 197.3 12.4 Q204.9 60.7 205.7 54.7 Q207.1 7.3 216.4 13.3 Q216.5 63.1 224.0 57.1 Q227.1 10.3 232.3 16.3 Q232.5 58.7 239.2 52.7';
+const scribble2 =
+  'M20 56 Q37.0 15.1 50.3 21.1 Q56.9 58.0 66.0 52.0 Q77.1 13.2 90.1 19.2 Q89.4 57.3 100.6 51.3 Q106.9 13.1 112.6 19.1 Q124.7 61.1 135.5 55.1 Q130.3 13.3 142.5 19.3 Q138.3 54.0 149.6 48.0 Q154.1 11.2 167.6 17.2 Q178.3 60.9 184.8 54.9 Q197.9 17.1 207.9 23.1 Q212.6 55.9 231.3 49.9 Q224.4 12.0 237.0 18.0';
 ---
 
 <StudioLayout
   title="At Home Labs"
   description="Changing the world (a little) by making helpful apps (slowly)."
-  bodyClass="studio-home"
+  bodyClass="studio-home studio-wall"
 >
-  <section class="studio-hero" aria-labelledby="studio-hero-heading">
-    <h1 id="studio-hero-heading">We build tools to help you thrive.</h1>
-    <p class="studio-hero-sub">
-      Changing the world (a little) by making helpful apps (slowly).
-    </p>
-    <a
-      href="mailto:athomelabs.studio@gmail.com"
-      class="btn-studio btn-studio--primary"
-    >
-      Get in touch
-    </a>
-  </section>
+  <div class="wall-scene">
+    <section class="wall-copy" aria-labelledby="studio-hero-heading">
+      <h1 id="studio-hero-heading">We build tools to help you thrive.</h1>
+      <p>Changing the world (a little) by making helpful apps (slowly).</p>
+    </section>
 
-  <section class="studio-portfolio" id="apps" aria-labelledby="portfolio-heading">
-    <p class="studio-section-label" id="portfolio-heading">Our portfolio</p>
+    <section class="bell-frame" id="apps" aria-labelledby="apps-heading">
+      <h2 id="apps-heading" class="sr-only">Our apps</h2>
+      <div class="bell-panel">
+        <svg class="bell-grain" aria-hidden="true" focusable="false">
+          <filter id="bell-grain-f">
+            <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="11"></feTurbulence>
+            <feColorMatrix type="saturate" values="0"></feColorMatrix>
+          </filter>
+          <rect width="100%" height="100%" filter="url(#bell-grain-f)"></rect>
+        </svg>
+        <div class="bell-speaker" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
 
-    <article class="app-card" aria-label="Breakup Reset">
-      <img
-        src="/breakup-reset/logos/bamboo-mark.svg"
-        alt="Breakup Reset Logo"
-        class="app-card-icon"
-        width="64"
-        height="64"
-        decoding="async"
-      />
-      <div class="app-card-body">
-        <h2 class="app-card-title">Breakup Reset</h2>
-        <p class="app-card-description">
-          A gentle, structured reset to help you move forward after a breakup.
-        </p>
-        <a href="/breakup-reset/" class="btn-studio btn-studio--primary">
-          Explore Breakup Reset →
-        </a>
+        <ul class="bell-rows" role="list">
+          <li>
+            <a class="bell-row" href="/breakup-reset/">
+              <span class="bell-slip">
+                <span class="bell-no" aria-hidden="true">01</span>
+                <span class="bell-name">Breakup Reset<small>for the weeks after a breakup</small></span>
+                <img class="bell-logo" src="/breakup-reset/logos/logo-mark.svg" alt="" width="46" height="46" decoding="async" />
+              </span>
+              <span class="bell-btn" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a class="bell-row" href="/by-heart/">
+              <span class="bell-slip">
+                <span class="bell-no" aria-hidden="true">02</span>
+                <span class="bell-name">By Heart<small>for the person you love</small></span>
+                <img class="bell-logo" src="/by-heart/logo.svg" alt="" width="46" height="46" decoding="async" />
+              </span>
+              <span class="bell-btn" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a class="bell-row" href="mailto:athomelabs.studio@gmail.com">
+              <span class="bell-slip">
+                <span class="bell-no" aria-hidden="true">03</span>
+                <span class="bell-name">Studio, ring us<small>athomelabs.studio<wbr />@gmail.com</small></span>
+              </span>
+              <span class="bell-btn" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <div class="bell-row bell-row--empty">
+              <span class="bell-slip">
+                <span class="bell-no" aria-hidden="true">04</span>
+                <span class="bell-name">Something new</span>
+                <svg class="bell-scribble" viewBox="0 0 300 76" aria-hidden="true" focusable="false">
+                  <filter id="bell-marker" x="-5%" y="-10%" width="110%" height="120%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="4" result="t"></feTurbulence>
+                    <feDisplacementMap in="SourceGraphic" in2="t" scale="4"></feDisplacementMap>
+                  </filter>
+                  <g filter="url(#bell-marker)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d={scribble} stroke="#151515" stroke-width="3.6" opacity=".85"></path>
+                    <path d={scribble2} stroke="#1B1B1B" stroke-width="3" opacity=".7"></path>
+                  </g>
+                </svg>
+              </span>
+              <span class="bell-btn" aria-hidden="true"></span>
+            </div>
+          </li>
+        </ul>
+
+        <p class="bell-foot" aria-hidden="true">Press and wait</p>
       </div>
-    </article>
-
-    <article class="app-card" aria-label="By Heart">
-      <img
-        src="/by-heart/logo.svg"
-        alt="By Heart Logo"
-        class="app-card-icon"
-        width="64"
-        height="64"
-        decoding="async"
-      />
-      <div class="app-card-body">
-        <h2 class="app-card-title">By Heart</h2>
-        <p class="app-card-description">
-          A private daily habit that helps you show up for the person you
-          love.
-        </p>
-        <a href="/by-heart/" class="btn-studio btn-studio--primary">
-          Explore By Heart →
-        </a>
-      </div>
-    </article>
-  </section>
+    </section>
+  </div>
 </StudioLayout>
+
+<style is:global>
+  /* Studio home only: every rule is keyed to body.studio-wall, which no other page uses. */
+  body.studio-wall {
+    --wall-ink: #161819;
+    --wall-display: Arial, Helvetica, 'Liberation Sans', sans-serif;
+    --wall-type: 'Courier New', Courier, 'Liberation Mono', monospace;
+    --slip: #ede6cf;
+    background:
+      radial-gradient(120% 80% at 15% 10%, rgba(255, 255, 255, 0.1), transparent 60%),
+      radial-gradient(90% 70% at 85% 95%, rgba(40, 42, 40, 0.12), transparent 65%),
+      url('/studio/wall.svg') 0 0 / 480px 480px,
+      #a6a9a6;
+    color: var(--wall-ink);
+  }
+
+  body.studio-wall .site-chrome,
+  body.studio-wall .site-body {
+    background: transparent;
+    border: 0;
+  }
+
+  html:has(body.studio-wall) {
+    background-color: #a6a9a6;
+  }
+
+  body.studio-home.studio-wall .site-header,
+  body.studio-home.studio-wall .site-footer,
+  body.studio-home.studio-wall .site-body {
+    max-width: 1240px;
+  }
+
+  /* header: the studio name is a dark nameplate fixed to the wall */
+  body.studio-wall .site-header .brand {
+    display: inline-block;
+    padding: 11px 16px 10px;
+    border-radius: 3px;
+    background: #1e2021;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+      0 2px 4px rgba(0, 0, 0, 0.35);
+    text-decoration: none;
+  }
+
+  body.studio-wall .site-header .brand-name,
+  body.studio-wall .site-nav a,
+  body.studio-wall .site-footer,
+  body.studio-wall .site-footer a {
+    font: 700 0.9375rem/1 var(--wall-type);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  body.studio-wall .site-header .brand-name {
+    color: #e4e6e4;
+  }
+
+  body.studio-wall .site-nav a {
+    color: var(--wall-ink);
+    text-decoration: none;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+
+  body.studio-wall .site-nav a:hover,
+  body.studio-wall .site-nav a[aria-current='page'] {
+    color: var(--wall-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  body.studio-wall .site-footer,
+  body.studio-wall .site-footer a {
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: none;
+    color: var(--wall-ink);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+
+  /* scene */
+  .wall-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+    padding: 40px 0 64px;
+  }
+
+  @media (min-width: 1080px) {
+    .wall-scene {
+      grid-template-columns: minmax(0, 1fr) 616px;
+      gap: 40px;
+      min-height: calc(100vh - 220px);
+    }
+  }
+
+  .wall-copy {
+    color: var(--wall-ink);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+
+  .wall-copy h1 {
+    margin: 0;
+    max-width: 11ch;
+    font: 700 clamp(2.75rem, 6.2vw, 4.875rem) / 1.02 var(--wall-display);
+    letter-spacing: -0.035em;
+    color: var(--wall-ink);
+  }
+
+  .wall-copy p {
+    margin: 30px 0 0;
+    max-width: 520px;
+    font: 700 clamp(1.125rem, 1.8vw, 1.4375rem) / 1.5 var(--wall-type);
+    letter-spacing: -0.01em;
+    color: var(--wall-ink);
+  }
+
+  /* doorbell: black surround, matte grey panel inside */
+  .bell-frame {
+    width: 100%;
+    max-width: 616px;
+    justify-self: center;
+    padding: 20px;
+    border-radius: 6px;
+    background: #1e2021;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 1px 0 0 rgba(255, 255, 255, 0.05),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.6),
+      0 18px 28px -6px rgba(0, 0, 0, 0.45);
+  }
+
+  .bell-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 32px 36px 64px;
+    border-radius: 2px;
+    background: #46494b;
+    box-shadow:
+      0 0 0 2px #121314,
+      0 0 0 3px rgba(255, 255, 255, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+  }
+
+  .bell-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(70deg, transparent 62%, rgba(255, 255, 255, 0.05) 62.3%, transparent 62.8%),
+      linear-gradient(160deg, transparent 80%, rgba(255, 255, 255, 0.04) 80.2%, transparent 80.6%);
+  }
+
+  .bell-grain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.55;
+    mix-blend-mode: overlay;
+  }
+
+  .bell-speaker {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 96px);
+    gap: 8px 14px;
+  }
+
+  .bell-speaker i {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background: #141617;
+    box-shadow:
+      inset 0 2px 2px rgba(0, 0, 0, 0.9),
+      0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .bell-rows {
+    position: relative;
+    display: grid;
+    gap: 24px;
+    margin: 34px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bell-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 18px;
+    align-items: center;
+    color: #1e1e1e;
+    text-decoration: none;
+    border-radius: 16px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a.bell-row {
+    cursor: pointer;
+  }
+
+  a.bell-row:focus-visible {
+    outline: 3px solid #f2efe3;
+    outline-offset: 10px;
+  }
+
+  .bell-slip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 92px;
+    padding: 12px 22px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--slip);
+    box-shadow:
+      0 0 0 5px #2b2e30,
+      0 0 0 6px rgba(255, 255, 255, 0.07),
+      0 2px 0 6px rgba(0, 0, 0, 0.35),
+      inset 0 3px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .bell-slip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 40%),
+      linear-gradient(12deg, transparent 72%, rgba(0, 0, 0, 0.06) 72.4%, transparent 73.4%);
+  }
+
+  .bell-row--empty .bell-slip {
+    background: #e3ddc9;
+  }
+
+  .bell-no {
+    flex: none;
+    width: 34px;
+    padding-right: 12px;
+    box-sizing: content-box;
+    border-right: 1.5px solid rgba(60, 55, 40, 0.35);
+    font: 700 22px/1 var(--wall-type);
+  }
+
+  .bell-name {
+    min-width: 0;
+    font: 700 22px/1.1 var(--wall-type);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .bell-name small {
+    display: block;
+    margin-top: 6px;
+    font: 600 13px/1.25 var(--wall-type);
+    letter-spacing: 0;
+    text-transform: none;
+    color: #4b4b48;
+    overflow-wrap: anywhere;
+  }
+
+  .bell-logo {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    margin-left: auto;
+    object-fit: contain;
+  }
+
+  .bell-scribble {
+    position: absolute;
+    left: 64px;
+    top: 50%;
+    width: 300px;
+    height: 76px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  /* round push button: dome with a dark collar; presses in when rung */
+  .bell-btn {
+    justify-self: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 30%, #9a9ea0 0, #5c6062 22%, #2e3133 58%, #191b1c 100%);
+    box-shadow:
+      0 0 0 4px #222527,
+      0 0 0 5px rgba(255, 255, 255, 0.08),
+      0 3px 3px 4px rgba(0, 0, 0, 0.45),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.5);
+    transition:
+      transform 90ms ease-out,
+      box-shadow 90ms ease-out,
+      filter 160ms ease-out;
+  }
+
+  @media (hover: hover) {
+    a.bell-row:hover .bell-btn {
+      filter: brightness(1.18);
+    }
+  }
+
+  .bell-row:active .bell-btn {
+    transform: translateY(2px) scale(0.95);
+    box-shadow:
+      0 0 0 4px #222527,
+      0 0 0 5px rgba(255, 255, 255, 0.08),
+      0 1px 1px 4px rgba(0, 0, 0, 0.45),
+      inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  }
+
+  .bell-foot {
+    position: absolute;
+    left: 30px;
+    bottom: 24px;
+    margin: 0;
+    font: 700 13px/1 var(--wall-type);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #bfc2c2;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* phones: smaller frame and slips so names fit */
+  @media (max-width: 560px) {
+    .wall-scene {
+      gap: 40px;
+      padding: 16px 0 40px;
+    }
+
+    .bell-frame {
+      padding: 10px;
+    }
+
+    .bell-panel {
+      padding: 22px 16px 52px;
+    }
+
+    .bell-speaker {
+      grid-template-columns: repeat(2, 64px);
+      gap: 6px 10px;
+    }
+
+    .bell-speaker i {
+      height: 6px;
+    }
+
+    .bell-rows {
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .bell-row {
+      grid-template-columns: minmax(0, 1fr) 34px;
+      gap: 12px;
+    }
+
+    .bell-slip {
+      gap: 10px;
+      min-height: 72px;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .bell-no {
+      width: auto;
+      padding-right: 8px;
+      font-size: 15px;
+    }
+
+    .bell-name {
+      font-size: 15px;
+    }
+
+    .bell-name small {
+      font-size: 11px;
+    }
+
+    .bell-logo {
+      width: 32px;
+      height: 32px;
+    }
+
+    .bell-scribble {
+      left: 36px;
+      width: 220px;
+      height: 56px;
+    }
+
+    .bell-btn {
+      width: 24px;
+      height: 24px;
+    }
+
+    .bell-foot {
+      left: 18px;
+      bottom: 20px;
+      font-size: 11px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bell-btn {
+      transition: none;
+    }
+  }
+</style>
