@@ -39,3 +39,7 @@
 
 # Breakup Reset: any missing page under /breakup-reset/ shows the Breakup 404 (keep this the LAST line)
 /breakup-reset/*    /breakup-reset/404/    404
+
+# Studio: about page removed
+/about    /    301
+/about/   /    301

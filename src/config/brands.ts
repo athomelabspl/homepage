@@ -39,10 +39,7 @@ export const brands: Record<BrandId, BrandConfig> = {
     basePath: '/',
     name: 'At Home Labs',
     tokens: 'studio',
-    nav: [
-      { label: 'About', href: '/about/' },
-      { label: 'Portfolio', href: '/#apps' },
-    ],
+    nav: [],
     analytics: {
       posthogProjectKey: import.meta.env.PUBLIC_POSTHOG_STUDIO_KEY,
       posthogHost,
