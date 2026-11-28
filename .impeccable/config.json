@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/styles/breakup/quiz-legacy.css"
+        ],
+        "createdAt": "2026-11-27T19:33:07.227Z",
+        "reason": "PLAN.md/T04: quiz-legacy.css is the old quiz stylesheet copied verbatim and must never be edited; the reskin look is layered in quiz-skin.css"
+      }
+    ]
+  }
+}
