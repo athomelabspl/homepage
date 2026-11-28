@@ -57,6 +57,15 @@ const deepLink = brand.stores?.deepLinkScheme;
     }
     <Canonical />
     {
+      brand.id === 'studio' && (
+        <>
+          <link rel="icon" href="/studio/favicon.svg" type="image/svg+xml" />
+          <link rel="icon" href="/studio/favicon-32.png" type="image/png" sizes="32x32" />
+          <link rel="apple-touch-icon" href="/studio/apple-touch-icon.png" />
+        </>
+      )
+    }
+    {
       smartAppBanner && iosAppId && (
         <meta
           name="apple-itunes-app"
