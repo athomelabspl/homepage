@@ -24,7 +24,7 @@ const androidUrl = getBreakupPlayStoreUrl(source);
     <ul class="checks">{copy.features.map((feature) => <li>{feature}</li>)}</ul>
     <div class="btn-row">
       {iosUrl && <a href={iosUrl} target="_blank" rel="noopener" class="btn btn--dark-primary br-btn">{t(locale, 'store.ios.long')}</a>}
-      <a href={androidUrl} target="_blank" rel="noopener" class="btn btn--dark-secondary br-btn">{t(locale, 'store.android.long')}</a>
+      <a href={androidUrl} target="_blank" rel="noopener" class="btn btn--dark-primary br-btn">{t(locale, 'store.android.long')}</a>
     </div>
   </div>
 </aside>

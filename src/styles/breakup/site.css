@@ -502,8 +502,8 @@ html{scrollbar-color:var(--br-color-border-strong) transparent}
 .prose h3{font:400 21px/1.3 var(--br-font-text);letter-spacing:var(--br-tracking-title);color:var(--br-color-ink);margin-top:1.6em}
 .prose h2 + *,.prose h3 + *{margin-top:.6em}
 @container page (max-width:720px){.prose h2{font-size:24px}.prose h3{font-size:19px}}
-.prose a{color:var(--br-color-primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.prose a:hover{color:var(--br-color-ink);text-decoration-thickness:2px}
+.prose a:not(.btn){color:var(--br-color-primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.prose a:not(.btn):hover{color:var(--br-color-ink);text-decoration-thickness:2px}
 .prose strong{font-weight:400;color:var(--br-color-ink);background:linear-gradient(transparent 60%,var(--br-color-tint) 0)}
 .prose em{font-style:italic}
 .prose ul,.prose ol{padding-left:1.4em}
