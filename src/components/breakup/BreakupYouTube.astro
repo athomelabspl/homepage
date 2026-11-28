@@ -17,7 +17,11 @@ const { locale } = articleFromPath(Astro.url.pathname);
   <div class="dots dots--dark" aria-hidden="true"></div>
   <p class="yt-title">{title}</p>
   <button type="button" class="play" aria-label={t(locale, 'video.play', { title })}><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0l22 13L0 26z" fill="#1C2620"></path></svg></button>
-  <p class="yt-note">{t(locale, 'video.consent')}</p>
+  <div class="yt-foot">
+    <p class="yt-note">{t(locale, 'video.consent')}</p>
+    <!-- A plain link: nothing loads from YouTube unless it is clicked. Also gives crawlers the video URL. -->
+    <a class="yt-watch" href={`https://www.youtube.com/watch?v=${encodeURIComponent(id)}`} target="_blank" rel="noopener">{t(locale, 'video.watch')}<span class="vh"> ({title})</span></a>
+  </div>
 </div>
 
 <script>

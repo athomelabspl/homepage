@@ -540,6 +540,10 @@ html{scrollbar-color:var(--br-color-border-strong) transparent}
 .yt .yt-title{font:400 19px/1.3 var(--br-font-text);max-width:80%;position:relative}
 .yt .yt-note{font:400 var(--br-text-xs)/16px var(--br-font-ui);color:var(--br-color-on-dark-subtle);position:relative;max-width:46ch}
 .yt.is-loaded .play,.yt.is-loaded .yt-note{display:none}
+.yt .yt-foot{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.yt a.yt-watch,.yt a.yt-watch:hover{color:var(--br-color-on-dark);font:600 var(--br-text-xs)/16px var(--br-font-ui);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.yt a.yt-watch:hover{text-decoration-thickness:2px}
+.yt a.yt-watch:focus-visible{outline:2px solid var(--br-color-on-dark);outline-offset:3px;border-radius:4px}
 .yt .loaded{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:24px;font:500 var(--br-text-sm)/1.5 var(--br-font-ui);color:var(--br-color-on-dark-muted);background:#111813}
 .yt.is-loaded .loaded{display:grid}
 @container page (max-width:480px){.yt .yt-note{display:none}.yt .play{width:60px;height:60px}}
