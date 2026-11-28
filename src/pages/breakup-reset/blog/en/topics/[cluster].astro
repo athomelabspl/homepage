@@ -2,6 +2,7 @@
 import BreakupLayout from '../../../../../layouts/BreakupLayout.astro';
 import OpenGraph from '../../../../../components/seo/OpenGraph.astro';
 import PostCard from '../../../../../components/breakup/PostCard.astro';
+import BreadcrumbSchema from '../../../../../components/breakup/BreadcrumbSchema.astro';
 import { getCollection } from 'astro:content';
 import {
   BREAKUP_CLUSTERS,
@@ -60,6 +61,13 @@ const quizArt = meta.quizHref?.includes('no-contact')
     url={pageUrl}
     type="website"
     slot="head"
+  />
+  <BreadcrumbSchema
+    slot="head"
+    items={[
+      { name: t(locale, 'nav.blog'), path: '/breakup-reset/blog/en/' },
+      { name: meta.title, path: `/breakup-reset/blog/en/topics/${cluster}/` },
+    ]}
   />
 
   <section class="wrap" style="position:relative;padding-block:32px 40px" aria-labelledby="hub-h1">

@@ -17,6 +17,8 @@ import BreakupNoContactQuizPromo from '../../../../components/breakup/BreakupNoC
 import BreakupReadyQuizPromo from '../../../../components/breakup/BreakupReadyQuizPromo.astro';
 import BreakupYouTube from '../../../../components/breakup/BreakupYouTube.astro';
 import BreakupFaq from '../../../../components/breakup/BreakupFaq.astro';
+import BreadcrumbSchema from '../../../../components/breakup/BreadcrumbSchema.astro';
+import { CLUSTER_META, topicHubPath } from '../../../../config/breakup-clusters';
 import { getCollection, render } from 'astro:content';
 import { getRelatedPosts, getTopicNav, postSlug } from '../../../../utils/blog';
 import { t } from '../../../../utils/breakupStrings';
@@ -62,6 +64,14 @@ const pagePath = `/breakup-reset/blog/${locale}/${postSlug(post.id)}/`;
 const pageUrl = `${site}${pagePath}`;
 const cover = post.data.cover;
 const tableHint = t(locale, 'article.tableHint');
+// Same trail as the visible breadcrumbs in BreakupArticleHeader: Blog, then the topic hub (English only), then this post.
+const breadcrumbs = [
+  { name: t(locale, 'nav.blog'), path: `/breakup-reset/blog/${locale}/` },
+  ...(locale === 'en'
+    ? [{ name: CLUSTER_META[post.data.cluster].title, path: topicHubPath(post.data.cluster, 'en') }]
+    : []),
+  { name: post.data.title, path: pagePath },
+];
 ---
 
 <BreakupLayout
@@ -91,6 +101,7 @@ const tableHint = t(locale, 'article.tableHint');
     slot="head"
   />
   {faqItems.length > 0 && <FAQPageSchema items={faqItems} slot="head" />}
+  <BreadcrumbSchema items={breadcrumbs} slot="head" />
   {
     post.data.cluster === 'product' && (
       <SoftwareApplicationSchema brand={brands['breakup-reset']} slot="head" />

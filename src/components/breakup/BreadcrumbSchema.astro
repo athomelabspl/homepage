@@ -1,0 +1,22 @@
+---
+// schema.org BreadcrumbList for the visible breadcrumbs (nav.crumbs) on Breakup topic hubs and articles.
+// Paths are site-relative; they are made absolute here. The last item is the current page.
+interface Props {
+  items: { name: string; path: string }[];
+}
+
+const { items } = Astro.props;
+const site = Astro.site?.href.replace(/\/$/, '') ?? 'https://athomelabs.eu';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.name,
+    item: `${site}${item.path}`,
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
