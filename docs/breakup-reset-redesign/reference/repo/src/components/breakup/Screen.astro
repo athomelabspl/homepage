@@ -1,0 +1,35 @@
+---
+// One app screenshot from public/breakup-reset/screens/<locale>/<name>-<400|800>.webp.
+// alt: pass t(locale, 'alt.screen.<name>'), or '' when the image is decorative (the tour's big phone).
+import { isBreakupLocale } from '../../utils/breakupStrings';
+
+export type ScreenName = 'today' | 'your-peace' | 'support-hub' | 'journal' | 'sky-sphere' | 'quiz-result';
+
+interface Props {
+  locale: string;
+  name: ScreenName;
+  alt: string;
+  /** The hero image: load first, no lazy loading. */
+  eager?: boolean;
+  /** Rendered width, for the browser to pick 400w or 800w. */
+  sizes?: string;
+  class?: string;
+}
+
+const { locale, name, alt, eager = false, sizes = '320px', class: className } = Astro.props;
+const loc = isBreakupLocale(locale) ? locale : 'en';
+const base = `/breakup-reset/screens/${loc}/${name}`;
+---
+
+<img
+  class={className}
+  src={`${base}-800.webp`}
+  srcset={`${base}-400.webp 400w, ${base}-800.webp 800w`}
+  sizes={sizes}
+  width="1320"
+  height="2868"
+  alt={alt}
+  loading={eager ? undefined : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  decoding="async"
+/>

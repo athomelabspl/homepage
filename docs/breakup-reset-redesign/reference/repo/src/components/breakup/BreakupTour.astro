@@ -1,0 +1,141 @@
+---
+// The landing's feature tour (night band). Reference: pages/landing.html section.tour; screenshots
+// landing-tour-step-1..5-desktop.jpg. Wide screens: the stage pins and one step shows at a time (script below).
+// Phones or no script: a plain list, one phone per step.
+import Sky from './Sky.astro';
+import IPhone from './IPhone.astro';
+import Screen, { type ScreenName } from './Screen.astro';
+import BreatheCard from './BreatheCard.astro';
+import { t, type StringKey } from '../../utils/breakupStrings';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const steps: { key: 'today' | 'help' | 'journal' | 'progress' | 'quiz'; screen: ScreenName }[] = [
+  { key: 'today', screen: 'your-peace' },
+  { key: 'help', screen: 'support-hub' },
+  { key: 'journal', screen: 'journal' },
+  { key: 'progress', screen: 'sky-sphere' },
+  { key: 'quiz', screen: 'quiz-result' },
+];
+const types = [
+  ['Reconnector', 'reconnector'],
+  ['Guarded', 'guarded'],
+  ['Storm Rider', 'storm-rider'],
+  ['Reset Builder', 'reset-builder'],
+];
+const id = (what: string, i: number) => `tour-${what}-${i}`;
+---
+
+<section class="tour br-dark" aria-labelledby="tour-h2" data-tour>
+  <Sky />
+  <div class="wrap"><div class="section-head"><h2 class="h2" id="tour-h2">{t(locale, 'landing.features.title')}</h2></div></div>
+  <div class="tour-track" data-track>
+    <div class="tour-stage" data-stage>
+      <div class="wrap tour-grid">
+        <div class="tour-phone" aria-hidden="true">
+          <IPhone>
+            {steps.map((s, i) => <Screen locale={locale} name={s.screen} alt="" sizes="330px" class={i === 0 ? 'shot on' : 'shot'} />)}
+          </IPhone>
+        </div>
+        <div class="tour-copy">
+          <div class="tour-tabs" data-tabs aria-label={t(locale, 'landing.tour.tabs')}>
+            {steps.map((s, i) => (
+              <button type="button" class="tour-tab" id={id('tab', i)} data-tab={i} aria-controls={id('panel', i)} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                <span class="lbl">{t(locale, `landing.tour.tab.${s.key}` as StringKey)}</span><span class="bar" aria-hidden="true"><i></i></span>
+              </button>
+            ))}
+          </div>
+          <div class="tour-panels">
+            {steps.map((s, i) => (
+              <div class={i === 0 ? 'tour-panel on' : 'tour-panel'} id={id('panel', i)} data-panel={i}>
+                <h3 class="h3">{t(locale, `landing.features.${s.key}.title` as StringKey)}</h3>
+                <p class="body">{t(locale, `landing.features.${s.key}.body` as StringKey)}</p>
+                {s.key === 'help' && <BreatheCard locale={locale} />}
+                {s.key === 'quiz' && (
+                  <ul class="type-pills" style="list-style:none;padding:0" aria-label={t(locale, 'landing.types.label')}>
+                    {types.map(([name, token]) => <li class="type-pill"><i style={`background:var(--br-type-${token})`} aria-hidden="true"></i>{name}</li>)}
+                  </ul>
+                )}
+                <div class="tour-inline">
+                  <IPhone><Screen locale={locale} name={s.screen} alt={t(locale, `alt.screen.${s.screen}` as StringKey)} sizes="240px" /></IPhone>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // 7. Feature tour. Wide screens (tour at least 900px wide): the stage pins and the scroll position picks one
+  //    step at a time. Each step owns a fixed stretch of scroll (stepLen), so the words and the phone always
+  //    change together and two topics are never on screen at once. Tabs show progress and jump to a step.
+  //    Narrow screens or no script: the markup stays a stacked list.
+  document.querySelectorAll('[data-tour]').forEach(function(tour){
+    var track = tour.querySelector('[data-track]'), stage = tour.querySelector('[data-stage]');
+    var panels = [].slice.call(tour.querySelectorAll('[data-panel]'));
+    var tabs = [].slice.call(tour.querySelectorAll('[data-tab]'));
+    var bars = tabs.map(function(t){ return t.querySelector('.bar i'); });
+    var shots = [].slice.call(tour.querySelectorAll('.tour-phone img.shot'));
+    var tablist = tour.querySelector('[data-tabs]');
+    var N = panels.length, pinned = false, active = -1, stepLen = 600, stageH = 800, top = 0, ticking = false;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  
+    function setActive(i){
+      if (i === active) return; active = i;
+      panels.forEach(function(p, n){ p.classList.toggle('on', n === i); });
+      shots.forEach(function(s, n){ s.classList.toggle('on', n === i); });
+      tabs.forEach(function(t, n){ t.setAttribute('aria-selected', String(n === i)); t.tabIndex = n === i ? 0 : -1; });
+    }
+    function roles(on){
+      if (on) { tablist.setAttribute('role', 'tablist'); tabs.forEach(function(t){ t.setAttribute('role', 'tab'); });
+        panels.forEach(function(p, n){ p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[n].id); }); }
+      else { tablist.removeAttribute('role'); tabs.forEach(function(t){ t.removeAttribute('role'); });
+        panels.forEach(function(p){ p.removeAttribute('role'); p.removeAttribute('aria-labelledby'); }); }
+    }
+    function scrolled(){ return top - track.getBoundingClientRect().top; }
+    function update(){
+      ticking = false; if (!pinned) return;
+      var y = Math.max(0, Math.min(scrolled(), N * stepLen - 1));
+      var i = Math.min(N - 1, Math.floor(y / stepLen));
+      setActive(i);
+      // Each tab's bar fills while you scroll through its step (scroll-linked, so no transition).
+      bars.forEach(function(b, n){ var f = n < i ? 1 : n > i ? 0 : (y - i * stepLen) / stepLen; b.style.transform = 'scaleX(' + f.toFixed(3) + ')'; });
+    }
+    function onScroll(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    function layout(){
+      var wide = tour.clientWidth >= 900;
+      if (wide !== pinned) { pinned = wide; tour.classList.toggle('is-pinned', wide); roles(wide); }
+      if (!pinned) { track.style.height = ''; stage.style.height = ''; panels.forEach(function(p){ p.classList.add('on'); }); active = -1; return; }
+      top = parseFloat(getComputedStyle(stage).top) || 0;
+      // Capped in px: the stage and each step never grow with a very tall window or an auto-sized frame.
+      stageH = Math.min(window.innerHeight - top, 860);
+      stepLen = Math.round(Math.min(window.innerHeight * 0.7, 620));
+      stage.style.height = stageH + 'px';
+      track.style.height = (stageH + N * stepLen) + 'px';
+      tour.style.setProperty('--phone-w', Math.round(Math.min(330, (stageH - 120) * 0.47)) + 'px');
+      active = -1; update();
+    }
+    function go(i, focus){
+      var y = track.getBoundingClientRect().top + window.scrollY - top + i * stepLen + Math.round(stepLen * 0.15);
+      window.scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' });
+      setActive(i); if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function(t, n){ t.addEventListener('click', function(){ go(n, false); }); });
+    tablist.addEventListener('keydown', function(e){
+      var k = e.key, i = active < 0 ? 0 : active;
+      if (k === 'ArrowRight' || k === 'ArrowDown') i = Math.min(N - 1, i + 1);
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') i = Math.max(0, i - 1);
+      else if (k === 'Home') i = 0; else if (k === 'End') i = N - 1; else return;
+      e.preventDefault(); go(i, true);
+    });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', layout);
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(tour);
+    layout();
+  });
+</script>

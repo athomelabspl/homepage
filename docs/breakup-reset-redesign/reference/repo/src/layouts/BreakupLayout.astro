@@ -1,0 +1,55 @@
+---
+// Reskin page layout for every Breakup Reset page. A page moves to the reskin by importing this instead of AppLayout.
+// Props mirror AppLayout (title, description, disableAnalytics, showSmartBanner, lang) so the <head> output stays the same.
+// Slots: "head" (SEO components, unchanged), default (page content), "close" (landing only: the download section that
+// shares the ink field with the footer).
+import BreakupBaseLayout from './BreakupBaseLayout.astro';
+import BreakupHeader from '../components/breakup/BreakupHeader.astro';
+import BreakupFooter from '../components/breakup/BreakupFooter.astro';
+import Sky from '../components/breakup/Sky.astro';
+import { brands } from '../config/brands';
+import type { LanguagePage } from '../utils/breakupLanguageLinks';
+import type { Locale } from '../config/locales';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Locale;
+  /** Which page this is, for the footer language links. */
+  page: LanguagePage;
+  bodyClass?: string;
+  disableAnalytics?: boolean;
+  showSmartBanner?: boolean;
+}
+
+const { title, description, lang, page, bodyClass = 'page', disableAnalytics = false, showSmartBanner = false } = Astro.props;
+const brand = brands['breakup-reset'];
+const hasClose = Astro.slots.has('close');
+---
+
+<BreakupBaseLayout
+  title={title}
+  description={description}
+  brand={brand}
+  bodyClass={bodyClass}
+  disableAnalytics={disableAnalytics}
+  smartAppBanner={showSmartBanner && brand.smartAppBanner}
+  lang={lang}
+>
+  <slot name="head" slot="head" />
+  <div class="page">
+    <BreakupHeader locale={lang} hasDownload={hasClose} />
+    <main id="main" class="main">
+      <slot />
+    </main>
+    {hasClose ? (
+      <div class="close br-dark">
+        <Sky />
+        <div class="wrap"><slot name="close" /></div>
+        <BreakupFooter locale={lang} page={page} />
+      </div>
+    ) : (
+      <BreakupFooter locale={lang} page={page} />
+    )}
+  </div>
+</BreakupBaseLayout>

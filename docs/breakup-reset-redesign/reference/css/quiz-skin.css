@@ -1,0 +1,99 @@
+/* Quiz skin: gives the live quiz markup (fc-* classes, kept because the quiz scripts depend on them) the look of the
+   spec's quiz (reference/pages/quiz.html, quiz-states.html; screenshots quiz-*.jpg).
+   Load AFTER quiz-legacy.css (the unchanged functional rules: panel show/hide, transitions, reduced motion) and site.css.
+   Every selector repeats the legacy prefix [data-brand='breakup-reset'] so it wins by source order at equal specificity.
+   Only visual properties are set here. Nothing here touches opacity, visibility, pointer-events, z-index, hidden or
+   transition on .fc-panel, .fc-panel--active, .fc-panel--leaving or .fc-cta / .fc-cta--visible. */
+
+/* Page shell + title */
+[data-brand='breakup-reset'] :is(.no-contact-quiz, .friends-with-ex-quiz, .ready-to-date-quiz){max-width:760px;margin:0 auto;padding:32px 24px 0}
+[data-brand='breakup-reset'] :is(.no-contact-quiz-title, .friends-with-ex-quiz-title, .ready-to-date-quiz-title){font:400 var(--br-text-h1-page)/1.08 var(--br-font-text);letter-spacing:var(--br-tracking-heading);color:var(--br-color-ink);text-wrap:balance;margin:0}
+
+/* The card */
+[data-brand='breakup-reset'] :is(.no-contact-quiz-card, .friends-with-ex-quiz-card, .ready-to-date-quiz-card){background:var(--br-color-surface);border:0;border-radius:var(--br-radius-card);box-shadow:none;padding:40px;margin:28px 0 0}
+@container page (max-width:600px){[data-brand='breakup-reset'] :is(.no-contact-quiz-card, .friends-with-ex-quiz-card, .ready-to-date-quiz-card){padding:24px 20px}}
+[data-brand='breakup-reset'] .fc-panel{container-type:inline-size;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+[data-brand='breakup-reset'] .fc-panel[hidden]{display:none}
+
+/* Type */
+[data-brand='breakup-reset'] .fc-panel-heading{font:400 clamp(22px,6cqi,32px)/1.15 var(--br-font-text);letter-spacing:var(--br-tracking-heading);color:var(--br-color-ink);text-wrap:balance;margin:0}
+[data-brand='breakup-reset'] .fc-panel-heading:focus{outline:none}
+[data-brand='breakup-reset'] .fc-panel-copy{font:400 17px/1.55 var(--br-font-text);color:var(--br-color-ink-soft);margin:0;max-width:36em}
+[data-brand='breakup-reset'] :is(.fc-panel-copy--follow, .fc-panel-copy--helper){font:400 var(--br-text-sm)/1.45 var(--br-font-ui);color:var(--br-color-muted)}
+[data-brand='breakup-reset'] .fc-panel-copy a{color:var(--br-color-primary);text-decoration:underline;text-underline-offset:3px}
+[data-brand='breakup-reset'] .fc-progress{font:400 13px/1 var(--br-font-mono);color:var(--br-color-muted);margin:0}
+[data-brand='breakup-reset'] .fc-progress--eyebrow{font:500 var(--br-text-sm)/1.3 var(--br-font-ui)}
+
+/* Start panel (markup change in ticket T12: .qstart on the section, .qstart-text and .qstart-go wrappers, .qart with SVG) */
+[data-brand='breakup-reset'] .qstart .fc-panel-heading{font-size:clamp(22px,5cqi,30px);max-width:20ch}
+[data-brand='breakup-reset'] .qstart:not([hidden]){flex-flow:row wrap-reverse;align-items:center;gap:24px 48px}
+
+/* Buttons */
+[data-brand='breakup-reset'] .fc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--br-btn-height);padding:0 26px;border-radius:var(--br-radius-btn);font:600 var(--br-text-ui)/18px var(--br-font-ui);text-decoration:none}
+[data-brand='breakup-reset'] .fc-btn--primary{background:var(--br-color-primary);color:var(--br-color-on-dark);border-color:transparent}
+@media (hover:hover){[data-brand='breakup-reset'] .fc-btn--primary:hover{background:#344B22}}
+[data-brand='breakup-reset'] .fc-btn:active{transform:scale(.97)}
+[data-brand='breakup-reset'] .fc-btn:focus-visible{outline:2px solid var(--br-color-primary);outline-offset:3px}
+
+/* Progress (4 bars above the card) */
+[data-brand='breakup-reset'] .fc-progress-bar{margin-top:24px}
+[data-brand='breakup-reset'] .fc-progress-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+[data-brand='breakup-reset'] .fc-progress-step-marker{height:6px;border-radius:3px;background:var(--br-color-border)}
+[data-brand='breakup-reset'] .fc-progress-step--done .fc-progress-step-marker{background:var(--br-color-primary)}
+[data-brand='breakup-reset'] .fc-progress-step--current .fc-progress-step-marker{background:var(--br-color-primary-light)}
+
+/* Situation options (no contact and ready to date): radio-style rows, two columns, one when narrow */
+[data-brand='breakup-reset'] .fc-constraint-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+@container (max-width:440px){[data-brand='breakup-reset'] .fc-constraint-list{grid-template-columns:1fr}}
+[data-brand='breakup-reset'] .fc-constraint-card{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border-radius:var(--br-radius-field);border:1px solid var(--br-color-field-border);background:var(--br-color-surface);font:500 15px/1.3 var(--br-font-ui);color:var(--br-color-ink);text-align:left;box-shadow:none}
+[data-brand='breakup-reset'] .fc-constraint-card::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--br-color-field-border);background:var(--br-color-surface)}
+@media (hover:hover){[data-brand='breakup-reset'] .fc-constraint-card:hover{border-color:var(--br-color-ink);background:#fff;transform:none}}
+[data-brand='breakup-reset'] .fc-constraint-card--chosen{border:2px solid var(--br-color-primary);padding:11px 15px;background:var(--br-color-tint)}
+[data-brand='breakup-reset'] .fc-constraint-card--chosen::before{border:0;background:var(--br-color-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.3l2.8 2.8L14.3 7.5' fill='none' stroke='%23F7F4EA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+[data-brand='breakup-reset'] .fc-constraint-card:focus-visible{outline:2px solid var(--br-color-primary);outline-offset:3px}
+[data-brand='breakup-reset'] .fc-constraint-tip{width:100%;max-width:none;border-radius:14px;background:var(--br-color-tint);padding:16px 18px;font:400 var(--br-text-body)/1.5 var(--br-font-text);color:var(--br-color-ink)}
+
+/* Yes / No answers */
+[data-brand='breakup-reset'] .fc-answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+[data-brand='breakup-reset'] .fc-answer-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:120px;padding:16px;border-radius:var(--br-radius-field);border:1px solid var(--br-color-field-border);background:var(--br-color-surface);font:600 17px/1 var(--br-font-ui);color:var(--br-color-ink);box-shadow:none}
+@container (max-width:420px){[data-brand='breakup-reset'] .fc-answer-card{min-height:96px}}
+@media (hover:hover){[data-brand='breakup-reset'] .fc-answer-card:hover{border-color:var(--br-color-ink);background:#fff;transform:none}}
+[data-brand='breakup-reset'] .fc-answer-card:active{transform:scale(.98)}
+[data-brand='breakup-reset'] .fc-answer-card:focus-visible{outline:2px solid var(--br-color-primary);outline-offset:3px}
+[data-brand='breakup-reset'] .fc-answer-icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--br-color-tint);color:var(--br-color-primary);font-size:22px}
+[data-brand='breakup-reset'] .fc-answer-card--chosen{border:2px solid var(--br-color-primary);background:var(--br-color-tint)}
+[data-brand='breakup-reset'] .fc-answer-card--chosen .fc-answer-icon{background:var(--br-color-primary);color:var(--br-color-on-dark)}
+
+/* Results: the photo becomes the dark constellation band (markup change in T12: <div class="result-art" aria-hidden="true">SVG</div>) */
+[data-brand='breakup-reset'] .result-art{width:100%;border-radius:14px;overflow:hidden;background:var(--br-color-ink)}
+[data-brand='breakup-reset'] .result-art svg{display:block;width:100%;height:auto}
+
+/* Call to action: a night panel under the card (moved out of the card in T12; id="fc-cta" unchanged) */
+[data-brand='breakup-reset'] .fc-cta{position:relative;overflow:hidden;margin-top:16px;padding:40px;border:0;border-radius:var(--br-radius-card);background:var(--br-color-ink);color:var(--br-color-on-dark)}
+@container page (max-width:600px){[data-brand='breakup-reset'] .fc-cta{padding:28px 24px}}
+[data-brand='breakup-reset'] .fc-cta[hidden]{display:none}
+[data-brand='breakup-reset'] .fc-cta-heading{font:400 clamp(24px,3vw,30px)/1.15 var(--br-font-text);letter-spacing:var(--br-tracking-heading);color:var(--br-color-on-dark);max-width:22ch;margin:0}
+[data-brand='breakup-reset'] .fc-cta-copy{font:400 17px/1.55 var(--br-font-text);color:var(--br-color-on-dark-muted);max-width:36em;margin:12px 0 20px}
+[data-brand='breakup-reset'] .fc-btn--cta{background:var(--br-color-primary-light);color:var(--br-color-ink)}
+@media (hover:hover){[data-brand='breakup-reset'] .fc-btn--cta:hover{background:#A3CC90}}
+[data-brand='breakup-reset'] .fc-cta .sky{position:absolute;right:-60px;bottom:-30px;width:min(60%,460px);opacity:.5;pointer-events:none}
+
+/* Related links + back link under the quiz */
+[data-brand='breakup-reset'] .fc-related{margin-top:64px}
+[data-brand='breakup-reset'] .fc-related-heading{font:400 24px/1.2 var(--br-font-text);letter-spacing:var(--br-tracking-heading);color:var(--br-color-ink);margin:0 0 16px}
+[data-brand='breakup-reset'] .fc-related-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+[data-brand='breakup-reset'] .fc-related-link{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;min-height:56px;border-radius:var(--br-radius-field);border:1px solid var(--br-color-border);background:var(--br-color-surface);font:400 17px/1.35 var(--br-font-text);color:var(--br-color-ink)}
+[data-brand='breakup-reset'] .fc-related-link::after{content:"\2192";font:600 14px var(--br-font-ui);color:var(--br-color-primary)}
+@media (hover:hover){[data-brand='breakup-reset'] .fc-related-link:hover{border-color:var(--br-color-border-strong);color:var(--br-color-ink)}}
+[data-brand='breakup-reset'] .fc-related-back{margin-top:16px}
+[data-brand='breakup-reset'] .fc-related-back a{display:inline-flex;align-items:center;min-height:var(--br-hit-min);font:600 var(--br-text-sm)/1 var(--br-font-ui);color:var(--br-color-primary)}
+
+/* Neutralise legacy layout rules that would fight the reskin (found while prototyping T10). */
+body:is(.friends-with-ex-quiz-page, .no-contact-quiz-page, .ready-to-date-quiz-page) .site-header{max-width:none}
+[data-brand='breakup-reset'] :is(.fc-panel[data-panel='landing'], .fc-panel[data-panel^='result']){text-align:left}
+[data-brand='breakup-reset'] .fc-panel[data-panel^='result'] .fc-panel-copy{margin-inline:0;max-width:36em}
+[data-brand='breakup-reset'] .fc-panel[data-panel='landing'] .fc-panel-heading{margin-bottom:0}
+[data-brand='breakup-reset'] .fc-progress--eyebrow{text-transform:none;letter-spacing:0;font-weight:500}
+[data-brand='breakup-reset'] .fc-related-heading{text-transform:none}
+[data-brand='breakup-reset'] .fc-panel[data-panel='landing'] :is(.fc-panel-copy, .fc-btn--primary){margin-inline:0}
+[data-brand='breakup-reset'] .fc-cta .fc-btn--cta{margin-inline:0}
