@@ -1,0 +1,12 @@
+---
+// Replaces mdx/AISummary.astro on Breakup article pages. Markup: reference/pages/article.html, section.takeaways.
+import { articleFromPath } from '../../utils/breakupBlog';
+import { t } from '../../utils/breakupStrings';
+
+const { locale } = articleFromPath(Astro.url.pathname);
+---
+
+<section class="takeaways" aria-labelledby="kt">
+  <h2 id="kt">{t(locale, 'article.keyTakeaways')}</h2>
+  <slot />
+</section>

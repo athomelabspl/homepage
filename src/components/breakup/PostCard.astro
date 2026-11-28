@@ -1,0 +1,37 @@
+---
+// Article card for the reskin (blog index, topic hubs). Markup: reference/pages/blog.html, article.card.br-card.post-card.
+import type { Locale } from '../../config/locales';
+import { CLUSTER_META } from '../../config/breakup-clusters';
+import { formatBlogDate, postHref, readingTimeMinutes } from '../../utils/blog';
+import { isoDate, type BreakupPost } from '../../utils/breakupBlog';
+import { t } from '../../utils/breakupStrings';
+
+interface Props {
+  locale: Locale;
+  post: BreakupPost;
+  /** Show the topic name above the title (blog index). */
+  showTopic?: boolean;
+  /** Mark the card as the topic's "Start here" article. */
+  startHere?: boolean;
+}
+
+const { locale, post, showTopic = false, startHere = false } = Astro.props;
+const { title, description, cover, pubDate, cluster } = post.data;
+const href = postHref(post.id);
+const readTime = t(locale, 'article.readTime', { n: readingTimeMinutes(post.body) });
+---
+
+<article class="card br-card post-card">
+  {cover && (
+    <div class="cover"><img src={cover.src} width="1440" height="640" alt="" loading="lazy" decoding="async" /></div>
+  )}
+  <div class="inner">
+    {showTopic && <p class="topic">{CLUSTER_META[cluster].title}</p>}
+    <h3><a href={href}>{title}</a></h3>
+    <p class="body">{description}</p>
+    <p class="meta">
+      {startHere && <><span class="start-tag">{t(locale, 'blog.featured.startHere')}</span> </>}
+      <time datetime={isoDate(pubDate)}>{formatBlogDate(pubDate, locale)}</time> · {readTime}
+    </p>
+  </div>
+</article>

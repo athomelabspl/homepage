@@ -1,0 +1,98 @@
+---
+// Reskin header (reference: docs/breakup-reset-redesign/reference/pages/global.html, "Header" and "Mobile header").
+// Desktop: logo, nav, one "Get the app" button. Under 760px: logo + Menu button opening a panel with nav and both stores.
+import { t } from '../../utils/breakupStrings';
+import { getBreakupChrome } from '../../config/breakup-chrome';
+import { getBreakupDownloadUrl, getBreakupPlayStoreUrl, storePlacements } from '../../utils/storeLinks';
+import type { Locale } from '../../config/locales';
+
+interface Props {
+  locale: Locale;
+  /** True on the landing page, which has the #download section the button jumps to. */
+  hasDownload?: boolean;
+}
+
+const { locale, hasDownload = false } = Astro.props;
+const chrome = getBreakupChrome(locale);
+const path = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === chrome.homeHref ? path === href : path.startsWith(href);
+const iosUrl = getBreakupDownloadUrl(storePlacements.homeHeaderIos);
+const androidUrl = getBreakupPlayStoreUrl(storePlacements.homeHeaderDownload);
+// Desktop: jump to the download section (on the landing) or to the landing's download section (elsewhere).
+// Phones: the store-link script swaps in the right store.
+const getAppHref = hasDownload ? '#download' : `${chrome.homeHref}#download`;
+---
+
+<header class="site-header" data-menu-root>
+  <div class="wrap">
+    <a href={chrome.homeHref} class="logo br-link">
+      <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="51" r="5" fill="#1C2620"></circle><circle cx="25.02" cy="38.98" r="8" fill="#1C2620"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg>
+      <span>Breakup Reset</span>
+    </a>
+    <nav class="nav" aria-label={t(locale, 'nav.main')}>
+      {chrome.nav.map((item) => (
+        <a href={item.href} class="br-link" aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+    <div class="header-stores">
+      <a href={getAppHref} class="btn btn--primary btn--sm br-btn" data-store-link data-ios={iosUrl} data-android={androidUrl}>{t(locale, 'nav.getApp')}</a>
+    </div>
+    <button type="button" class="menu-btn br-btn" aria-expanded="false" aria-controls="br-menu" data-label-open={t(locale, 'nav.menu')} data-label-close={t(locale, 'nav.close')}>
+      <span class="bars" aria-hidden="true"></span><span class="ml">{t(locale, 'nav.menu')}</span>
+    </button>
+    <div class="menu-panel" id="br-menu" hidden>
+      <nav aria-label={t(locale, 'nav.main')}>
+        {chrome.nav.map((item) => (
+          <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+        ))}
+      </nav>
+      <div class="btn-row">
+        <a href={iosUrl} target="_blank" rel="noopener" class="btn btn--primary br-btn">{t(locale, 'store.ios.long')}</a>
+        <a href={androidUrl} target="_blank" rel="noopener" class="btn btn--secondary br-btn">{t(locale, 'store.android.long')}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Mobile menu: open/close, focus trap, Escape. (reference/scripts/menu.js)
+  document.querySelectorAll<HTMLButtonElement>('.menu-btn').forEach(function (btn) {
+    const panel = document.getElementById(btn.getAttribute('aria-controls') || '');
+    const lbl = btn.querySelector('.ml');
+    const root = btn.closest('[data-menu-root]');
+    if (!panel || !lbl || !root) return;
+    function set(open: boolean, focusBtn: boolean) {
+      btn.setAttribute('aria-expanded', String(open));
+      panel!.hidden = !open;
+      lbl!.textContent = open ? btn.dataset.labelClose || '' : btn.dataset.labelOpen || '';
+      if (open) {
+        const f = panel!.querySelector('a');
+        if (f) f.focus();
+      } else if (focusBtn) btn.focus();
+    }
+    btn.addEventListener('click', function () {
+      set(btn.getAttribute('aria-expanded') !== 'true', true);
+    });
+    root.addEventListener('keydown', function (e) {
+      const ev = e as KeyboardEvent;
+      if (btn.getAttribute('aria-expanded') !== 'true') return;
+      if (ev.key === 'Escape') { set(false, true); return; }
+      if (ev.key !== 'Tab') return;
+      const items = [btn as HTMLElement].concat(Array.from(panel.querySelectorAll<HTMLElement>('a,button')));
+      const first = items[0], last = items[items.length - 1];
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    });
+  });
+
+  // "Get the app": on a phone, go straight to the right store (reference/scripts/store-link.js).
+  const ua = navigator.userAgent;
+  const os = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : '';
+  if (os) {
+    document.querySelectorAll<HTMLAnchorElement>('[data-store-link]').forEach(function (a) {
+      const url = a.getAttribute(os === 'ios' ? 'data-ios' : 'data-android');
+      if (url) { a.setAttribute('href', url); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
+    });
+  }
+</script>

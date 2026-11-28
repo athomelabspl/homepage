@@ -1,0 +1,43 @@
+---
+// Replaces the three mdx/*QuizPromo.astro components on Breakup article pages. Heading, text, label and link are
+// copied word for word from those components. Markup: reference/pages/article.html, aside.card.br-card.quiz-promo.
+import artFork from '../../assets/breakup-art/quiz-fork-orb.svg?raw';
+import artFriends from '../../assets/breakup-art/quiz-friends-orb.svg?raw';
+import artSprout from '../../assets/breakup-art/quiz-sprout-orb.svg?raw';
+
+interface Props {
+  quiz: 'no-contact' | 'friends' | 'ready';
+}
+
+const QUIZZES = {
+  'no-contact': {
+    href: '/breakup-reset/blog/en/should-i-do-no-contact-quiz/',
+    title: 'Should I do no contact?',
+    text: 'Four yes-or-no questions. Works if you share kids, a pet, or a lease, not just clean-break situations.',
+    art: artFork,
+  },
+  friends: {
+    href: '/breakup-reset/blog/en/friends-with-ex-quiz/',
+    title: 'Am I ready to be friends with my ex?',
+    text: 'Four yes-or-no questions. No account needed. See whether you are still attached or actually ready.',
+    art: artFriends,
+  },
+  ready: {
+    href: '/breakup-reset/blog/en/ready-to-date-again-quiz/',
+    title: 'Am I ready to date again?',
+    text: 'Four yes-or-no questions. No timeline gimmicks. Works if you still miss your ex, co-parent, or already started talking to someone.',
+    art: artSprout,
+  },
+} as const;
+
+const quiz = QUIZZES[Astro.props.quiz];
+---
+
+<aside class="card br-card quiz-promo" aria-label="Free quiz">
+  <div class="stack g8">
+    <p class="h4" style="color:var(--br-color-ink)"><a href={quiz.href} style="color:inherit" class="qp-link">{quiz.title}</a></p>
+    <p class="body">{quiz.text}</p>
+    <p class="meta">Free quiz · <span style="color:var(--br-color-primary);font-weight:600">Take the quiz →</span></p>
+  </div>
+  <div class="art" aria-hidden="true"><Fragment set:html={quiz.art} /></div>
+</aside>

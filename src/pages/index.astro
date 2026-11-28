@@ -1,67 +1,78 @@
 ---
 import StudioLayout from '../layouts/StudioLayout.astro';
+import '../styles/studio-wall.css';
+import BellScribble from '../components/studio/BellScribble.astro';
+
 ---
 
 <StudioLayout
   title="At Home Labs"
   description="Changing the world (a little) by making helpful apps (slowly)."
-  bodyClass="studio-home"
+  bodyClass="studio-home studio-wall"
 >
-  <section class="studio-hero" aria-labelledby="studio-hero-heading">
-    <h1 id="studio-hero-heading">We build tools to help you thrive.</h1>
-    <p class="studio-hero-sub">
-      Changing the world (a little) by making helpful apps (slowly).
-    </p>
-    <a
-      href="mailto:athomelabs.studio@gmail.com"
-      class="btn-studio btn-studio--primary"
-    >
-      Get in touch
-    </a>
-  </section>
+  <div class="wall-scene">
+    <section class="wall-copy" aria-labelledby="studio-hero-heading">
+      <h1 id="studio-hero-heading">We build tools to help you thrive.</h1>
+      <p>Changing the world (a little) by making helpful apps (slowly).</p>
+    </section>
 
-  <section class="studio-portfolio" id="apps" aria-labelledby="portfolio-heading">
-    <p class="studio-section-label" id="portfolio-heading">Our portfolio</p>
+    <section class="bell-frame" id="apps" aria-labelledby="apps-heading">
+      <h2 id="apps-heading" class="sr-only">Our apps</h2>
+      <div class="bell-panel">
+        <svg class="bell-grain" aria-hidden="true" focusable="false">
+          <filter id="bell-grain-f">
+            <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="11"></feTurbulence>
+            <feColorMatrix type="saturate" values="0"></feColorMatrix>
+          </filter>
+          <rect width="100%" height="100%" filter="url(#bell-grain-f)"></rect>
+        </svg>
+        <div class="bell-speaker" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
 
-    <article class="app-card" aria-label="Breakup Reset">
-      <img
-        src="/breakup-reset/logos/bamboo-mark.svg"
-        alt="Breakup Reset Logo"
-        class="app-card-icon"
-        width="64"
-        height="64"
-        decoding="async"
-      />
-      <div class="app-card-body">
-        <h2 class="app-card-title">Breakup Reset</h2>
-        <p class="app-card-description">
-          A gentle, structured reset to help you move forward after a breakup.
-        </p>
-        <a href="/breakup-reset/" class="btn-studio btn-studio--primary">
-          Explore Breakup Reset →
-        </a>
+        <ul class="bell-rows" role="list">
+          <li>
+            <a class="bell-row" href="/breakup-reset/">
+              <span class="bell-slip">
+                <span class="bell-no" aria-hidden="true">01</span>
+                <span class="bell-name">Breakup Reset<small>for the weeks after a breakup</small></span>
+                <img class="bell-logo" src="/breakup-reset/logos/logo-mark.svg" alt="" width="46" height="46" decoding="async" />
+              </span>
+              <span class="bell-btn" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a class="bell-row" href="/by-heart/">
+              <span class="bell-slip">
+                <span class="bell-no" aria-hidden="true">02</span>
+                <span class="bell-name">By Heart<small>for the person you love</small></span>
+                <img class="bell-logo" src="/by-heart/logo.svg" alt="" width="46" height="46" decoding="async" />
+              </span>
+              <span class="bell-btn" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a class="bell-row" href="mailto:athomelabs.studio@gmail.com">
+              <span class="bell-slip">
+                <span class="bell-no" aria-hidden="true">03</span>
+                <span class="bell-name">Studio, ring us<small>athomelabs.studio<wbr />@gmail.com</small></span>
+              </span>
+              <span class="bell-btn" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <div class="bell-row bell-row--empty">
+              <span class="bell-slip">
+                <span class="bell-no" aria-hidden="true">04</span>
+                <span class="bell-name">Something new<BellScribble id="marker-home" /></span>
+              </span>
+              <span class="bell-btn" aria-hidden="true"></span>
+            </div>
+          </li>
+        </ul>
+
+        <p class="bell-foot" aria-hidden="true">Press and wait</p>
       </div>
-    </article>
-
-    <article class="app-card" aria-label="By Heart">
-      <img
-        src="/by-heart/logo.svg"
-        alt="By Heart Logo"
-        class="app-card-icon"
-        width="64"
-        height="64"
-        decoding="async"
-      />
-      <div class="app-card-body">
-        <h2 class="app-card-title">By Heart</h2>
-        <p class="app-card-description">
-          A private daily habit that helps you show up for the person you
-          love.
-        </p>
-        <a href="/by-heart/" class="btn-studio btn-studio--primary">
-          Explore By Heart →
-        </a>
-      </div>
-    </article>
-  </section>
+    </section>
+  </div>
 </StudioLayout>

@@ -31,3 +31,9 @@ docs/QUIZ_IDEAS.md
 docs/*_BRIEF*.md
 docs/*_PLAN.md
 scripts/convert-content-briefs.py
+
+# Impeccable design sketches and decision pages (local only)
+.impeccable/mocks/
+.impeccable/decision/
+.impeccable/questions/
+.impeccable/hook.cache.json

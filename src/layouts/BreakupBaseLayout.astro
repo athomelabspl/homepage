@@ -1,0 +1,110 @@
+---
+// Breakup Reset reskin: the document shell. A copy of BaseLayout.astro with exactly two differences:
+//   1. it loads the Breakup stylesheets (src/styles/breakup/*) instead of global.css, so the studio and By Heart
+//      pages are untouched and no old Breakup rules leak in;
+//   2. fonts are self-hosted (public/breakup-reset/fonts), so there is no Google Fonts request.
+// Everything else (title format, canonical, smart app banner, analytics, pixels, Play referrer script) is
+// identical to BaseLayout.astro. If BaseLayout's head or that script changes, make the same change here.
+import '../styles/breakup/fonts.css';
+import '../styles/breakup/site.css';
+import Canonical from '../components/seo/Canonical.astro';
+import Analytics from '../components/Analytics.astro';
+import MarketingPixels from '../components/MarketingPixels.astro';
+import type { BrandConfig } from '../config/brands';
+
+interface Props {
+  title: string;
+  description: string;
+  brand: BrandConfig;
+  bodyClass?: string;
+  disableAnalytics?: boolean;
+  smartAppBanner?: boolean;
+  lang?: string;
+}
+
+const {
+  title,
+  description,
+  brand,
+  bodyClass,
+  disableAnalytics = false,
+  smartAppBanner = false,
+  lang = 'en',
+} = Astro.props;
+
+const fullTitle =
+  brand.id === 'studio' ? title : `${title} | ${brand.name}`;
+
+const iosAppId = brand.stores?.ios?.appId;
+const deepLink = brand.stores?.deepLinkScheme;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="p:domain_verify" content="27c471e43d38fdb3c9e0961e1b8ec191" />
+    <link rel="preload" href="/breakup-reset/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/breakup-reset/fonts/bricolage-grotesque-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <Canonical />
+    {
+      smartAppBanner && iosAppId && (
+        <meta
+          name="apple-itunes-app"
+          content={`app-id=${iosAppId}${deepLink ? `, app-argument=${deepLink}` : ''}`}
+        />
+      )
+    }
+    <slot name="head" />
+    <Analytics brand={brand} disabled={disableAnalytics} />
+    <MarketingPixels brand={brand} disabled={disableAnalytics} />
+  </head>
+  <body data-brand={brand.id} class={bodyClass}>
+    <slot />
+
+    {brand.id === 'breakup-reset' && (
+      <script>
+        (() => {
+          try {
+            const body = document.body;
+            if (!body || body.dataset.brand !== 'breakup-reset') return;
+
+            const params = new URLSearchParams(window.location.search);
+            const utm_source = params.get('utm_source');
+            const utm_medium = params.get('utm_medium');
+            const utm_campaign = params.get('utm_campaign');
+            if (!utm_source || !utm_medium || !utm_campaign) return;
+
+            // Match the exact format Play expects inside the referrer payload.
+            const referrerPayload = `utm_source=${utm_source}&utm_medium=${utm_medium}&utm_campaign=${utm_campaign}`;
+
+            document
+              .querySelectorAll(
+                'a[href*="play.google.com/store/apps/details"]'
+              )
+              .forEach((a) => {
+                try {
+                  const href = a.getAttribute('href');
+                  if (!href) return;
+
+                  const u = new URL(href, window.location.origin);
+                  if (u.searchParams.get('id') !== 'com.breakupreset')
+                    return;
+
+                  u.searchParams.set('referrer', referrerPayload);
+                  a.setAttribute('href', u.toString());
+                } catch {
+                  // Ignore malformed URLs.
+                }
+              });
+          } catch {
+            // No-op.
+          }
+        })();
+      </script>
+    )}
+  </body>
+</html>

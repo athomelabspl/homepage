@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import '../styles/studio-wall.css';
+import BellScribble from '../components/studio/BellScribble.astro';
+
 ---
 
 <!doctype html>
@@ -15,7 +18,73 @@ import '../styles/global.css';
     />
   </head>
   <body data-brand="studio">
-    <div class="layout error-page">
+    <script is:inline>
+      // Studio paths get the wall version and the studio icon. App sections keep the plain page.
+      (function () {
+        var p = window.location.pathname;
+        if (p.indexOf('/breakup-reset') === 0 || p.indexOf('/by-heart') === 0) return;
+        document.body.classList.add('studio-wall');
+        [
+          ['icon', '/studio/favicon.svg', 'image/svg+xml'],
+          ['icon', '/studio/favicon-32.png', 'image/png'],
+          ['apple-touch-icon', '/studio/apple-touch-icon.png', ''],
+        ].forEach(function (i) {
+          var l = document.createElement('link');
+          l.rel = i[0];
+          l.href = i[1];
+          if (i[2]) l.type = i[2];
+          document.head.appendChild(l);
+        });
+      })();
+    </script>
+
+    <div class="wall-404">
+      <a class="wall-plate" href="/"><span>At Home Labs</span></a>
+      <main class="wall-scene">
+        <section class="wall-copy">
+          <h1>Page not <br />found</h1>
+          <p>The page you're looking for doesn't exist.</p>
+        </section>
+
+        <section class="bell-frame" aria-label="Doorbell">
+          <div class="bell-panel">
+            <svg class="bell-grain" aria-hidden="true" focusable="false">
+              <filter id="bell-grain-f">
+                <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="11"></feTurbulence>
+                <feColorMatrix type="saturate" values="0"></feColorMatrix>
+              </filter>
+              <rect width="100%" height="100%" filter="url(#bell-grain-f)"></rect>
+            </svg>
+            <div class="bell-speaker" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+
+            <ul class="bell-rows" role="list">
+              <li>
+                <div class="bell-row bell-row--empty">
+                  <span class="bell-slip">
+                    <span class="bell-no" aria-hidden="true">01</span>
+                    <span class="bell-name">This page<BellScribble id="marker-404" /></span>
+                  </span>
+                  <span class="bell-btn" aria-hidden="true"></span>
+                </div>
+              </li>
+              <li>
+                <a class="bell-row" href="/">
+                  <span class="bell-slip">
+                    <span class="bell-no" aria-hidden="true">02</span>
+                    <span class="bell-name">Go home<small>back to At Home Labs</small></span>
+                  </span>
+                  <span class="bell-btn" aria-hidden="true"></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="layout error-page error-legacy">
       <h1>Page not found</h1>
       <p class="bio">The page you're looking for doesn't exist.</p>
       <a id="home-link" href="/" class="button">Go home</a>

@@ -1,0 +1,18 @@
+---
+// Replaces blog/BlogFigure.astro on Breakup article pages. Markup: reference/pages/article.html, figure.figure.
+import type { BlogCoverData } from '../blog/BlogCover.astro';
+import { articleFromPath } from '../../utils/breakupBlog';
+import PhotoCredit from './PhotoCredit.astro';
+
+interface Props {
+  photo: BlogCoverData;
+}
+
+const { photo } = Astro.props;
+const { locale } = articleFromPath(Astro.url.pathname);
+---
+
+<figure class="figure">
+  <div class="cover"><img src={photo.src} alt={photo.alt} width="1200" height="675" loading="lazy" decoding="async" /></div>
+  <figcaption><span class="credit"><PhotoCredit locale={locale} photo={photo} /></span></figcaption>
+</figure>

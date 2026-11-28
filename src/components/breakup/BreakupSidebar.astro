@@ -1,0 +1,50 @@
+---
+// Replaces blog/TopicNav.astro + blog/RelatedPosts.astro in the Breakup article sidebar.
+// Markup: reference/pages/article.html, aside.aside. Labels come from getBlogUi (already translated).
+import type { Locale } from '../../config/locales';
+import { getBlogUi, postHref, readingTimeMinutes, type BlogPostRef, type getTopicNav } from '../../utils/blog';
+
+interface Props {
+  locale: Locale;
+  topicNav: ReturnType<typeof getTopicNav>;
+  relatedPosts: BlogPostRef[];
+}
+
+const { locale, topicNav, relatedPosts } = Astro.props;
+const ui = getBlogUi(locale);
+const siblings = topicNav.siblings
+  .filter((p) => p.data.translationKey !== topicNav.pillar?.data.translationKey)
+  .slice(0, 5);
+const hasTopic = Boolean(topicNav.pillar) || siblings.length > 0;
+// Topic hubs exist in English only.
+const showHubLink = locale === 'en';
+---
+
+{(hasTopic || relatedPosts.length > 0) && (
+  <aside class="aside" aria-label={ui.relatedArticles}>
+    {hasTopic && (
+      <section class="card" aria-labelledby="in-topic">
+        <h2 id="in-topic">{ui.inThisTopic}</h2>
+        {showHubLink && <a class="hub-link" href={topicNav.hubHref}>{topicNav.hubTitle} <span aria-hidden="true">→</span></a>}
+        <ul class="side-list">
+          {topicNav.pillar && (
+            <li><a href={postHref(topicNav.pillar.id)}><span class="k">{ui.startHere}</span><span class="t">{topicNav.pillar.data.title}</span></a></li>
+          )}
+          {siblings.map((post) => (
+            <li><a href={postHref(post.id)}><span class="t">{post.data.title}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {relatedPosts.length > 0 && (
+      <section class="card" aria-labelledby="more-read">
+        <h2 id="more-read">{ui.relatedArticles}</h2>
+        <ul class="side-list">
+          {relatedPosts.map((post) => (
+            <li><a href={postHref(post.id)}><span class="t">{post.data.title}</span><span class="d">{ui.minRead(readingTimeMinutes(post.body))}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </aside>
+)}

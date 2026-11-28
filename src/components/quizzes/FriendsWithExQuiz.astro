@@ -1,10 +1,16 @@
 ---
-import AppLayout from '../../layouts/AppLayout.astro';
+import BreakupLayout from '../../layouts/BreakupLayout.astro';
+import Sky from '../breakup/Sky.astro';
+import '../../styles/breakup/quiz-legacy.css';
+import '../../styles/breakup/quiz-skin.css';
+import artStart from '../../assets/breakup-art/quiz-friends-dark.svg?raw';
+import artReady from '../../assets/breakup-art/quiz-friends-dark.svg?raw';
+import artDistance from '../../assets/breakup-art/distance.svg?raw';
 import Canonical from '../../components/seo/Canonical.astro';
 import OpenGraph from '../../components/seo/OpenGraph.astro';
 import Hreflang from '../../components/seo/Hreflang.astro';
 import FAQPageSchema from '../../components/seo/FAQPageSchema.astro';
-import FAQ from '../../components/mdx/FAQ.astro';
+import BreakupFaq from '../breakup/BreakupFaq.astro';
 import PhosphorIcon from '../../components/icons/PhosphorIcon.astro';
 import { brands } from '../../config/brands';
 import { getFriendsWithExQuizCopy, friendsWithExImages } from '../../config/quizzes/friends-with-ex';
@@ -56,15 +62,13 @@ const announceQuestions = copy.questions.map((_, index) =>
 const announceStart = copy.announce.start(questionCount);
 ---
 
-<AppLayout
+<BreakupLayout
   title={copy.title}
   description={copy.description}
   bodyClass="page friends-with-ex-quiz-page"
   showSmartBanner
   lang={locale}
-  nav={localizedChrome?.nav}
-  homeHref={localizedChrome?.homeHref}
-  downloadLabel={localizedChrome?.downloadLabel}
+  page={{ kind: 'quiz', slug }}
 >
   <Canonical slot="head" />
   <Hreflang paths={hreflangPaths} slot="head" />
@@ -119,31 +123,27 @@ const announceStart = copy.announce.start(questionCount);
     >
       <div class="fc-panels-viewport">
       <section
-        class="fc-panel fc-panel--active"
+        class="fc-panel fc-panel--active qstart"
         data-panel="landing"
         aria-labelledby="fc-landing-heading"
       >
-        <h2 id="fc-landing-heading" class="fc-panel-heading">
-          {copy.landing.heading}
-        </h2>
-        <img
-          class="fc-landing-illustration"
-          src={forkIllustration.src}
-          alt={copy.landing.illustrationAlt}
-          width={forkIllustration.width}
-          height={forkIllustration.height}
-          loading="eager"
-          decoding="async"
-        />
-        <p class="fc-panel-copy">
-          {copy.landing.copy}
-        </p>
-        <p class="fc-panel-copy fc-panel-copy--follow">
-          {copy.landing.followCopy}
-        </p>
-        <button type="button" class="fc-btn fc-btn--primary" data-action="start">
-          {copy.landing.startButton}
-        </button>
+        <div class="qstart-text">
+          <h2 id="fc-landing-heading" class="fc-panel-heading">
+            {copy.landing.heading}
+          </h2>
+          <p class="fc-panel-copy">
+            {copy.landing.copy}
+          </p>
+          <div class="qstart-go">
+            <button type="button" class="fc-btn fc-btn--primary" data-action="start">
+              {copy.landing.startButton}
+            </button>
+            <p class="fc-panel-copy fc-panel-copy--follow">
+              {copy.landing.followCopy}
+            </p>
+          </div>
+        </div>
+        <div class="qart" aria-hidden="true"><Fragment set:html={artStart} /></div>
       </section>
 
       {
@@ -178,17 +178,7 @@ const announceStart = copy.announce.start(questionCount);
         aria-labelledby="fc-not-ready-heading"
         hidden
       >
-        <img
-          class="fc-result-photo"
-          src={resultImages.notReady.src}
-          srcset={`${resultImages.notReady.src} ${resultImages.notReady.intrinsicWidth}w`}
-          sizes="100vw"
-          alt={copy.results.notReady.imageAlt}
-          width={resultImages.notReady.width}
-          height={resultImages.notReady.height}
-          loading="lazy"
-          decoding="async"
-        />
+        <div class="result-art" aria-hidden="true"><Fragment set:html={artDistance} /></div>
         <h2 id="fc-not-ready-heading" class="fc-panel-heading">
           {copy.results.notReady.heading}
         </h2>
@@ -201,17 +191,7 @@ const announceStart = copy.announce.start(questionCount);
         aria-labelledby="fc-ready-heading"
         hidden
       >
-        <img
-          class="fc-result-photo"
-          src={resultImages.ready.src}
-          srcset={`${resultImages.ready.src} ${resultImages.ready.intrinsicWidth}w`}
-          sizes="100vw"
-          alt={copy.results.ready.imageAlt}
-          width={resultImages.ready.width}
-          height={resultImages.ready.height}
-          loading="lazy"
-          decoding="async"
-        />
+        <div class="result-art" aria-hidden="true"><Fragment set:html={artReady} /></div>
         <h2 id="fc-ready-heading" class="fc-panel-heading">
           {copy.results.ready.heading}
         </h2>
@@ -220,24 +200,24 @@ const announceStart = copy.announce.start(questionCount);
 
       </div>
 
-      <section class="fc-cta" id="fc-cta" hidden aria-labelledby="fc-cta-heading">
-        <h2 id="fc-cta-heading" class="fc-cta-heading">
-          {copy.cta.heading}
-        </h2>
-        <p class="fc-cta-copy">
-          {copy.cta.copy}
-        </p>
-        <a
-          href={copy.downloadUrl}
-          class="fc-btn fc-btn--primary fc-btn--cta"
-          id="fc-download"
-        >
-          {copy.cta.button}
-        </a>
-      </section>
-
       <div class="fc-live" aria-live="polite" aria-atomic="true" hidden></div>
     </div>
+    <section class="fc-cta" id="fc-cta" hidden aria-labelledby="fc-cta-heading">
+      <Sky />
+      <h2 id="fc-cta-heading" class="fc-cta-heading">
+        {copy.cta.heading}
+      </h2>
+      <p class="fc-cta-copy">
+        {copy.cta.copy}
+      </p>
+      <a
+        href={copy.downloadUrl}
+        class="fc-btn fc-btn--primary fc-btn--cta"
+        id="fc-download"
+      >
+        {copy.cta.button}
+      </a>
+    </section>
 
     <nav class="fc-related" aria-labelledby="fc-related-heading">
       <h2 id="fc-related-heading" class="fc-related-heading">{copy.related.heading}</h2>
@@ -257,9 +237,9 @@ const announceStart = copy.announce.start(questionCount);
       </p>
     </nav>
 
-    <FAQ items={copy.faqItems} heading={chrome.faqHeading} />
+    <BreakupFaq items={copy.faqItems} heading={chrome.faqHeading} id="quiz-faq" />
   </article>
-</AppLayout>
+</BreakupLayout>
 
 <script
   define:vars={{

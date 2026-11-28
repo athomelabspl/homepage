@@ -131,6 +131,7 @@ export function getBreakupChrome(locale: Locale | MarketingLocale): {
       faqHeading: ui.faqHeading,
       nav: [
         { label: ui.homeLabel, href: breakupHomeHref(landing) },
+        { label: 'Blog', href: `/breakup-reset/blog/${landing}/` },
         { label: ui.privacyLabel, href: getLegalPath('privacy', landing) },
       ],
       ogLocale: ui.ogLocale,

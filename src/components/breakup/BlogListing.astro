@@ -1,0 +1,167 @@
+---
+// Body of the reskin blog index (page 1 and pages 2+). Markup: reference/pages/blog.html (English, paged) and
+// blog-other.html (other languages with posts, and the empty state).
+import type { Locale } from '../../config/locales';
+import { BREAKUP_CLUSTERS, CLUSTER_META, topicHubPath } from '../../config/breakup-clusters';
+import { breakupHomeHref } from '../../config/breakup-chrome';
+import { formatBlogDate, postHref, readingTimeMinutes } from '../../utils/blog';
+import { blogPageHref, isoDate, type BreakupPost } from '../../utils/breakupBlog';
+import { t } from '../../utils/breakupStrings';
+import PostCard from './PostCard.astro';
+import PromoCompact from './PromoCompact.astro';
+
+interface Props {
+  locale: Locale;
+  /** Cards on this page. */
+  posts: BreakupPost[];
+  page: number;
+  totalPages: number;
+  /** Number of cards across all pages (the feature not included). */
+  totalPosts: number;
+  /** "Start here" post; page 1 of the English blog only. */
+  featured?: BreakupPost;
+  /** All English posts, for chip counts and the "only in English" links. */
+  englishPosts: BreakupPost[];
+}
+
+const { locale, posts, page, totalPages, totalPosts, featured, englishPosts } = Astro.props;
+const isEnglish = locale === 'en';
+const englishCount = englishPosts.length;
+
+const chips = isEnglish && page === 1
+  ? BREAKUP_CLUSTERS.map((cluster) => ({
+      label: CLUSTER_META[cluster].title,
+      count: englishPosts.filter((p) => p.data.cluster === cluster).length,
+      href: topicHubPath(cluster, 'en'),
+    }))
+  : [];
+
+// The in-grid app promo sits after the sixth card.
+const PROMO_AFTER = 6;
+const firstCards = posts.slice(0, PROMO_AFTER);
+const laterCards = posts.slice(PROMO_AFTER);
+
+const from = (page - 1) * 12 + 1;
+const to = from + posts.length - 1;
+const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+---
+
+{isEnglish ? (
+  <>
+    <section class="wrap" style="position:relative;padding-block:40px 40px" aria-labelledby="blog-h1">
+      <div class="dots" aria-hidden="true" style="-webkit-mask-image:radial-gradient(ellipse 50% 80% at 20% 40%,#000 0,transparent 75%);mask-image:radial-gradient(ellipse 50% 80% at 20% 40%,#000 0,transparent 75%)"></div>
+      <div class="stack g16" style="position:relative;max-width:640px">
+        <h1 class="h1-page" id="blog-h1">{t(locale, 'blog.index.title')}</h1>
+        <p class="lead" style="max-width:520px">{t(locale, 'blog.index.lead')}</p>
+      </div>
+      {chips.length > 0 && (
+        <div style="position:relative;margin-top:28px" id="topics">
+          <nav aria-label={t(locale, 'blog.allArticles')}>
+            <ul class="chips chips--scroll" style="list-style:none;padding:0">
+              <li><a class="chip" href={blogPageHref(locale, 1)} aria-current="page">{t(locale, 'blog.chips.all')} <span class="count">{englishCount}</span></a></li>
+              {chips.map((chip) => (
+                <li><a class="chip" href={chip.href}>{chip.label} <span class="count">{chip.count}</span></a></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      )}
+    </section>
+
+    {featured && (
+      <section class="wrap" aria-labelledby="feat-post">
+        <h2 class="vh" id="feat-post">{t(locale, 'blog.featured.startHere')}</h2>
+        <article class="panel br-dark featured">
+          <div class="stack g12">
+            <p class="meta">
+              {t(locale, 'blog.featured.startHere')} · {CLUSTER_META[featured.data.cluster].title} ·{' '}
+              <time datetime={isoDate(featured.data.pubDate)}>{formatBlogDate(featured.data.pubDate, locale)}</time> ·{' '}
+              {t(locale, 'article.readTime', { n: readingTimeMinutes(featured.body) })}
+            </p>
+            <h3 class="h3-lg" style="font-size:clamp(26px,3vw,34px)"><a href={postHref(featured.id)}>{featured.data.title}</a></h3>
+            <p class="body">{featured.data.description}</p>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+          {featured.data.cover && (
+            <div class="cover"><img src={featured.data.cover.src} width="1440" height="640" alt="" fetchpriority="high" decoding="async" /></div>
+          )}
+        </article>
+      </section>
+    )}
+
+    <section class="wrap" style={page === 1 ? 'padding-top:48px' : ''} aria-labelledby="all-posts">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+        <h2 class="h3" id="all-posts">{t(locale, 'blog.allArticles')}</h2>
+        <p class="meta">{t(locale, 'blog.pager.pageOf', { n: page, total: totalPages })}</p>
+      </div>
+      <div class="post-grid">
+        {firstCards.map((post) => <PostCard locale={locale} post={post} showTopic />)}
+      </div>
+      {posts.length > PROMO_AFTER && <PromoCompact locale={locale} />}
+      {laterCards.length > 0 && (
+        <div class="post-grid">
+          {laterCards.map((post) => <PostCard locale={locale} post={post} showTopic />)}
+        </div>
+      )}
+      {totalPages > 1 && (
+        <>
+          <nav class="pager" aria-label={t(locale, 'blog.pager.pageOf', { n: page, total: totalPages })} style="margin-top:48px">
+            {page > 1
+              ? <a href={blogPageHref(locale, page - 1)} rel="prev">{t(locale, 'blog.pager.newer')}</a>
+              : <span class="is-disabled" aria-disabled="true">{t(locale, 'blog.pager.newer')}</span>}
+            {pages.map((n) => (
+              <a href={blogPageHref(locale, n)} aria-current={n === page ? 'page' : undefined}>{n}</a>
+            ))}
+            {page < totalPages
+              ? <a href={blogPageHref(locale, page + 1)} rel="next">{t(locale, 'blog.pager.older')}</a>
+              : <span class="is-disabled" aria-disabled="true">{t(locale, 'blog.pager.older')}</span>}
+          </nav>
+          <p class="meta pager-meta">
+            {page < totalPages
+              ? t(locale, 'blog.pager.showing', { from, to, total: totalPosts })
+              : t(locale, 'blog.pager.end', { from, to, total: totalPosts })}
+          </p>
+        </>
+      )}
+    </section>
+    <div style="height:96px"></div>
+  </>
+) : posts.length > 0 ? (
+  <>
+    <section class="wrap" style="padding-block:40px 32px">
+      <div class="stack g16" style="max-width:640px">
+        <p class="eyebrow">{t(locale, 'nav.blog')}</p>
+        <h1 class="h1-page">{t(locale, 'blog.index.title')}</h1>
+        <p class="lead">{t(locale, 'blog.index.lead')}</p>
+      </div>
+    </section>
+    <section class="wrap" aria-label={t(locale, 'blog.allArticles')}>
+      <div class="post-grid">
+        {posts.map((post) => <PostCard locale={locale} post={post} />)}
+        <div class="card" style="grid-column:span 2;display:flex;flex-direction:column;justify-content:center;gap:14px;align-items:flex-start;background:var(--br-color-tint);border-color:transparent">
+          <p class="h4">{t(locale, 'landing.blog.englishOnly', { count: englishCount })}</p>
+          <a href={blogPageHref('en', 1)} hreflang="en" class="btn btn--secondary br-btn">{t(locale, 'landing.blog.englishCta')}</a>
+        </div>
+      </div>
+      <PromoCompact locale={locale} />
+    </section>
+    <div style="height:48px"></div>
+  </>
+) : (
+  <section class="wrap" style="padding-block:40px 96px">
+    <div class="stack g16" style="max-width:640px">
+      <p class="eyebrow">{t(locale, 'nav.blog')}</p>
+      <h1 class="h1-page">{t(locale, 'blog.index.title')}</h1>
+    </div>
+    <div class="card" style="margin-top:32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:56px 24px;border-style:dashed;border-color:var(--br-color-border-strong);background:transparent">
+      <div style="width:180px"><svg viewBox="0 0 520 260" aria-hidden="true" focusable="false"><g stroke="#3F5A2A" stroke-width="1.2" fill="none" opacity=".55"><polyline points="60,200 140,150 220,170 300,100"></polyline><polyline points="300,100 380,70" stroke-dasharray="3 6"></polyline></g><circle cx="60" cy="200" r="6" fill="#3F5A2A" opacity=".18"></circle><circle cx="60" cy="200" r="3" fill="#3F5A2A"></circle><circle cx="140" cy="150" r="8" fill="#3F5A2A" opacity=".18"></circle><circle cx="140" cy="150" r="4" fill="#3F5A2A"></circle><circle cx="220" cy="170" r="6" fill="#3F5A2A" opacity=".18"></circle><circle cx="220" cy="170" r="3" fill="#3F5A2A"></circle><circle cx="300" cy="100" r="10" fill="#3F5A2A" opacity=".18"></circle><circle cx="300" cy="100" r="5" fill="#3F5A2A"></circle><circle cx="380" cy="70" r="9" fill="none" stroke="#3F5A2A" stroke-dasharray="3 4"></circle><circle cx="460" cy="160" r="2" fill="#8FBF7A"></circle><circle cx="420" cy="210" r="1.6" fill="#8FBF7A"></circle></svg></div>
+      <h2 class="h3">{t(locale, 'blog.empty.title')}</h2>
+      <p class="body" style="max-width:44ch">{t(locale, 'blog.empty.body', { count: englishCount })}</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn--secondary br-btn" href={blogPageHref('en', 1)} hreflang="en">{t(locale, 'blog.empty.englishCta')}</a>
+        <a class="btn btn--primary br-btn" href={breakupHomeHref(locale)}>{t(locale, 'blog.empty.homeCta')}</a>
+      </div>
+    </div>
+    <PromoCompact locale={locale} />
+  </section>
+)}

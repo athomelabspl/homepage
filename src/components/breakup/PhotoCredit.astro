@@ -1,0 +1,18 @@
+---
+// "Photo by {name} on Unsplash" (strings: article.photoCredit), with the name and "Unsplash" as links.
+import type { BlogCoverData } from '../blog/BlogCover.astro';
+import { t } from '../../utils/breakupStrings';
+
+interface Props {
+  locale: string;
+  photo: BlogCoverData;
+}
+
+const { locale, photo } = Astro.props;
+const [before = '', rest = ''] = t(locale, 'article.photoCredit').split('{name}');
+const unsplashAt = rest.lastIndexOf('Unsplash');
+const middle = unsplashAt >= 0 ? rest.slice(0, unsplashAt) : rest;
+const after = unsplashAt >= 0 ? rest.slice(unsplashAt + 'Unsplash'.length) : '';
+---
+
+{before}<a href={photo.creditUrl} rel="noopener noreferrer" target="_blank">{photo.credit}</a>{middle}{unsplashAt >= 0 && <a href={photo.photoUrl} rel="noopener noreferrer" target="_blank">Unsplash</a>}{after}

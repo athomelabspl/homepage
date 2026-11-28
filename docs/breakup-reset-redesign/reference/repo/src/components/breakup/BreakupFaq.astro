@@ -1,0 +1,64 @@
+---
+// Reskin FAQ (reference: reference/pages/landing.html .faq-split, components.html "FAQ item").
+// Breakup-only copy of the idea in components/mdx/FAQ.astro, which By Heart also uses and must stay as it is.
+// layout="split": heading column + rows (landing). layout="stack": heading above rows (quizzes, articles).
+// Rows are <details name=...>, so opening one closes the others; works without script.
+interface FAQItem {
+  question: string;
+  answer: string | string[];
+  elaboration?: string;
+}
+
+interface Props {
+  items: FAQItem[];
+  heading: string;
+  lead?: string;
+  layout?: 'split' | 'stack';
+  /** Unique per page: used for the heading id and the details group name. */
+  id?: string;
+  /** Open the first row. */
+  openFirst?: boolean;
+}
+
+const { items, heading, lead, layout = 'stack', id = 'faq', openFirst = false } = Astro.props;
+const paragraphs = (item: FAQItem) => [...(Array.isArray(item.answer) ? item.answer : [item.answer]), ...(item.elaboration ? [item.elaboration] : [])];
+---
+
+{items.length > 0 && (
+  layout === 'split' ? (
+    <section class="section wrap pb-section" aria-labelledby={id}>
+      <div class="faq-split">
+        <div class="stack g16">
+          <h2 class="h2" id={id}>{heading}</h2>
+          {lead && <p class="lead">{lead}</p>}
+        </div>
+        <div class="faq-list">
+          {items.map((item, i) => (
+            <details name={id} class="faq" open={openFirst && i === 0}>
+              <summary><span class="q">{item.question}</span><span class="sign" aria-hidden="true"></span></summary>
+              <div class="a">{paragraphs(item).map((p) => <p>{p}</p>)}</div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="br-faq-stack" aria-labelledby={id}>
+      <h2 class="h3" id={id}>{heading}</h2>
+      {lead && <p class="body">{lead}</p>}
+      <div class="faq-list">
+        {items.map((item, i) => (
+          <details name={id} class="faq" open={openFirst && i === 0}>
+            <summary><span class="q">{item.question}</span><span class="sign" aria-hidden="true"></span></summary>
+            <div class="a">{paragraphs(item).map((p) => <p>{p}</p>)}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+)}
+
+<style is:global>
+  .br-faq-stack { display: flex; flex-direction: column; gap: 16px; margin-top: 64px; }
+  .br-faq-stack .h3 { margin: 0; }
+</style>

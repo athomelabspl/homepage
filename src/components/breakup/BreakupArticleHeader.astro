@@ -1,0 +1,49 @@
+---
+// Replaces blog/BlogArticleHeader.astro on Breakup article pages. Markup: reference/pages/article.html,
+// header.article-head and figure.cover-fig. The cover <img> is rendered here (BlogCover.astro is shared).
+import type { Locale } from '../../config/locales';
+import type { BlogCoverData } from '../blog/BlogCover.astro';
+import { CLUSTER_META, topicHubPath, type BreakupCluster } from '../../config/breakup-clusters';
+import { formatBlogDate, getBlogUi, readingTimeMinutes } from '../../utils/blog';
+import { isoDate } from '../../utils/breakupBlog';
+import { t } from '../../utils/breakupStrings';
+import PhotoCredit from './PhotoCredit.astro';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  pubDate: Date;
+  body?: string;
+  cover?: BlogCoverData;
+  cluster: BreakupCluster;
+}
+
+const { locale, title, description, pubDate, body, cover, cluster } = Astro.props;
+// Topic hubs exist in English only.
+const topic = locale === 'en' ? { title: CLUSTER_META[cluster].title, href: topicHubPath(cluster, 'en') } : undefined;
+---
+
+<header class="wrap article-head">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href={`/breakup-reset/blog/${locale}/`}>{t(locale, 'nav.blog')}</a></li>
+      {topic && <li><a href={topic.href}>{topic.title}</a></li>}
+    </ol>
+  </nav>
+  <h1 class="h1-page" id="art-h1">{title}</h1>
+  <p class="lead">{description}</p>
+  <div class="article-meta">
+    <p class="meta">
+      <time datetime={isoDate(pubDate)}>{formatBlogDate(pubDate, locale)}</time> ·{' '}
+      {t(locale, 'article.readTime', { n: readingTimeMinutes(body) })}
+    </p>
+    {topic && <a class="topic-tag" href={topic.href}>{topic.title}</a>}
+  </div>
+</header>
+{cover && (
+  <figure class="wrap cover-fig">
+    <div class="cover"><img src={cover.src} width="1440" height="640" alt={cover.alt} fetchpriority="high" decoding="async" /></div>
+    <figcaption class="credit"><PhotoCredit locale={locale} photo={cover} /></figcaption>
+  </figure>
+)}

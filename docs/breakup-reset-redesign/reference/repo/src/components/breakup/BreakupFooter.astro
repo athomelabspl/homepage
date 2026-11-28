@@ -1,0 +1,44 @@
+---
+// Reskin footer (reference: docs/breakup-reset-redesign/reference/pages/global.html, "Footer" and "Language switcher").
+// The ink field closes every page. BreakupLayout wraps it together with the landing download section in div.close.
+import { t } from '../../utils/breakupStrings';
+import { getBreakupChrome } from '../../config/breakup-chrome';
+import { getLegalPath } from '../../config/legal';
+import { languageLinks, type LanguagePage } from '../../utils/breakupLanguageLinks';
+import type { Locale } from '../../config/locales';
+
+interface Props {
+  locale: Locale;
+  page: LanguagePage;
+}
+
+const { locale, page } = Astro.props;
+const chrome = getBreakupChrome(locale);
+const privacyLabel = chrome.nav.find((n) => n.href.includes('/legal/privacy/'))?.label ?? 'Privacy';
+const current = page.kind === 'privacy' || page.kind === 'terms' ? page.kind : '';
+const email = 'athomelabs.studio@gmail.com';
+const langs = languageLinks(page);
+---
+
+<footer class="site-footer br-dark">
+  <div class="wrap">
+    <p class="word" aria-hidden="true">Breakup Reset</p>
+    <p class="copy">&copy; 2026 CommunicateIT &middot; <a href="/">At Home Labs</a></p>
+    <nav aria-label={t(locale, 'footer.nav')}>
+      <a href={getLegalPath('privacy', locale)} aria-current={current === 'privacy' ? 'page' : undefined}>{privacyLabel}</a>
+      <a href={getLegalPath('terms', locale)} aria-current={current === 'terms' ? 'page' : undefined}>{t(locale, 'footer.terms')}</a>
+      <a href={`mailto:${email}`}>{t(locale, 'footer.support', { email })}</a>
+    </nav>
+    <nav class="langs" aria-labelledby="br-langs-label">
+      <p class="langs-k" id="br-langs-label">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M1.5 8h13M8 1.5c-2.2 2.4-2.2 10.6 0 13M8 1.5c2.2 2.4 2.2 10.6 0 13" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg>
+        {t(locale, 'footer.language')}
+      </p>
+      <ul>
+        {langs.map((l) => (
+          <li><a href={l.href} lang={l.locale} hreflang={l.locale} aria-current={l.locale === locale ? 'page' : undefined}>{l.name}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</footer>

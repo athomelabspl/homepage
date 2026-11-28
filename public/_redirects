@@ -36,3 +36,10 @@
 /terms-of-service-de/  /breakup-reset/legal/terms/de/      301
 /terms-of-service-pt/  /breakup-reset/legal/terms/pt/      301
 /terms-of-service-pl/  /breakup-reset/legal/terms/pl/      301
+
+# Breakup Reset: any missing page under /breakup-reset/ shows the Breakup 404 (keep this the LAST line)
+/breakup-reset/*    /breakup-reset/404/    404
+
+# Studio: about page removed
+/about    /    301
+/about/   /    301

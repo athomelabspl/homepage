@@ -1,0 +1,181 @@
+<!-- Reference markup from the Breakup Reset spec (frame "global"), as rendered BEFORE any script runs. Spec notes removed.
+     Copy structure, class names and data-* hooks. Take text from strings.json or the existing configs, never from here. -->
+<div class="page" style="background:transparent"><div class="spec-block">
+<h3 class="sh">Logo</h3><p class="sp">The three-circle mark replaces bamboo-mark.svg. Two versions: ink circles for light backgrounds, cream circles for dark. The large circle stays #8FBF7A in both. Clear space around the mark = the small circle's diameter (5/64 of the mark).</p>
+<div class="spec-row">
+  <div class="card" style="display:flex;align-items:center;gap:12px;padding:24px"><svg width="48" height="48" viewBox="0 0 64 64" role="img" aria-label="Breakup Reset"><circle cx="13" cy="51" r="5" fill="#1C2620"></circle><circle cx="25.02" cy="38.98" r="8" fill="#1C2620"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg><span style="font:600 14px var(--br-font-ui);letter-spacing:.16em;text-transform:uppercase">Breakup Reset</span></div>
+  <div class="specimen-dark" style="display:flex;align-items:center;gap:12px"><svg width="48" height="48" viewBox="0 0 64 64" role="img" aria-label="Breakup Reset"><circle cx="13" cy="51" r="5" fill="#F7F4EA"></circle><circle cx="25.02" cy="38.98" r="8" fill="#F7F4EA"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg><span style="font:600 14px var(--br-font-ui);letter-spacing:.16em;text-transform:uppercase;color:#F7F4EA">Breakup Reset</span></div>
+</div>
+
+<div class="spec-row" style="margin-top:16px;align-items:flex-end">
+  <div class="state"><p class="lbl">Full mark at 16px: the small circle is 1.25px and disappears</p><div style=""><div class="card" style="padding:16px;display:flex;gap:16px;align-items:center"><svg width="16" height="16" viewBox="0 0 64 64" role="img" aria-label="Breakup Reset"><circle cx="13" cy="51" r="5" fill="#1C2620"></circle><circle cx="25.02" cy="38.98" r="8" fill="#1C2620"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg><span style="background:#1C2620;padding:6px;border-radius:4px;display:inline-flex"><svg width="16" height="16" viewBox="0 0 64 64" role="img" aria-label="Breakup Reset"><circle cx="13" cy="51" r="5" fill="#F7F4EA"></circle><circle cx="25.02" cy="38.98" r="8" fill="#F7F4EA"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg></span></div></div></div>
+  <div class="state"><p class="lbl">Simplified favicon 16px (2 circles on an ink tile)</p><div style=""><div class="card" style="padding:16px;display:flex;gap:16px;align-items:center"><svg width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="Simplified favicon, 16px"><rect width="16" height="16" rx="3.5" fill="#1C2620"></rect><circle cx="10" cy="6" r="4" fill="#8FBF7A"></circle><circle cx="4.6" cy="11.4" r="2.3" fill="#F7F4EA"></circle></svg><span style="background:#DADCE0;padding:6px;border-radius:4px;display:inline-flex"><svg width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="Simplified favicon, 16px"><rect width="16" height="16" rx="3.5" fill="#1C2620"></rect><circle cx="10" cy="6" r="4" fill="#8FBF7A"></circle><circle cx="4.6" cy="11.4" r="2.3" fill="#F7F4EA"></circle></svg></span><span style="background:#35363A;padding:6px;border-radius:4px;display:inline-flex"><svg width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="Simplified favicon, 16px"><rect width="16" height="16" rx="3.5" fill="#1C2620"></rect><circle cx="10" cy="6" r="4" fill="#8FBF7A"></circle><circle cx="4.6" cy="11.4" r="2.3" fill="#F7F4EA"></circle></svg></span></div></div></div>
+  <div class="state"><p class="lbl">32px (full mark reads)</p><div style=""><div class="card" style="padding:16px;display:flex;gap:16px;align-items:center"><svg width="32" height="32" viewBox="0 0 64 64" role="img" aria-label="Breakup Reset"><circle cx="13" cy="51" r="5" fill="#1C2620"></circle><circle cx="25.02" cy="38.98" r="8" fill="#1C2620"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg><svg width="32" height="32" viewBox="0 0 16 16" role="img" aria-label="Simplified favicon, 16px"><rect width="16" height="16" rx="3.5" fill="#1C2620"></rect><circle cx="10" cy="6" r="4" fill="#8FBF7A"></circle><circle cx="4.6" cy="11.4" r="2.3" fill="#F7F4EA"></circle></svg></div></div></div>
+  <div class="state"><p class="lbl">180px apple-touch-icon (full mark, cream ground)</p><div style=""><div style="border-radius:40px;overflow:hidden;width:180px;height:180px;border:1px solid var(--br-color-border)"><svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="Apple touch icon 180px"><rect width="180" height="180" fill="#F4F1E8"></rect><g transform="translate(26 26) scale(2)"><circle cx="13" cy="51" r="5" fill="#1C2620"></circle><circle cx="25.02" cy="38.98" r="8" fill="#1C2620"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></g></svg></div></div></div>
+</div>
+<p class="sp" style="margin-top:12px">Use <code>favicon-16.svg</code> for the 16px size and the browser tab SVG favicon; it holds up on light and dark browser chrome because it carries its own ink tile. Use the full mark from 32px up.</p>
+
+<h3 class="sh">Open Graph image, 1200 × 630</h3><p class="sp">One template, three fills. Logo top left, eyebrow and title bottom left (max 3 lines), optional visual on the right. Article cards use the post cover under a dark scrim so any photo works. Text never goes into the right 40% when a visual is there.</p>
+<div class="state-grid"><div class="state"><p class="lbl">Landing</p><div style=""><div style="container-type:inline-size;width:100%;aspect-ratio:1200/630;max-width:100%;position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--br-color-border);background:#F4F1E8">
+  <div class="dots" aria-hidden="true"></div>
+  <div style="position:absolute;left:6cqw;top:6cqw;display:flex;align-items:center;gap:1.4cqw"><svg style="width:4cqw;height:4cqw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="51" r="5" fill="#1C2620"></circle><circle cx="25.02" cy="38.98" r="8" fill="#1C2620"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg><span style="font:600 1.6cqw/1 var(--br-font-ui);letter-spacing:.16em;text-transform:uppercase;color:#1C2620">Breakup Reset</span></div>
+  <div style="position:absolute;left:6cqw;bottom:6.5cqw;width:52cqw;display:flex;flex-direction:column;gap:1.6cqw">
+    <p style="font:500 1.5cqw/1.2 var(--br-font-ui);letter-spacing:.08em;text-transform:uppercase;color:#3F5A2A">Free app for iOS and Android</p>
+    <p style="font:400 5.4cqw/1.08 var(--br-font-text);letter-spacing:-.02em;color:#1C2620;text-wrap:balance">Get through your breakup, one small step at a time.</p>
+  </div>
+  <div style="position:absolute;right:7cqw;top:7cqw;width:22cqw"><div class="iphone "><i class="ip-btn l" style="top:16%;height:3.3%" aria-hidden="true"></i><i class="ip-btn l" style="top:23.6%;height:6%" aria-hidden="true"></i><i class="ip-btn l" style="top:31.1%;height:6%" aria-hidden="true"></i><i class="ip-btn r" style="top:27.3%;height:9.9%" aria-hidden="true"></i><div class="ip-body"><div class="ip-glass"><div class="ip-screen"><img src="/breakup-reset/screens/en/today-800.webp" width="1320" height="2868" alt="" loading="lazy" decoding="async" srcset="/breakup-reset/screens/en/today-400.webp 400w, /breakup-reset/screens/en/today-800.webp 800w"><span class="ip-island" aria-hidden="true"></span></div></div></div></div></div><div class="glow" style="right:-6cqw;top:-2cqw;width:50cqw;height:50cqw" aria-hidden="true"></div>
+  
+</div></div></div><div class="state"><p class="lbl">Article (cover + scrim)</p><div style=""><div style="container-type:inline-size;width:100%;aspect-ratio:1200/630;max-width:100%;position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--br-color-border);background:#1C2620">
+  <div style="position:absolute;inset:0"><img src="/breakup-reset/blog/covers/urge-to-text-ex-how-to-stop.jpg" data-cover="urge-to-text-ex-how-to-stop" width="1440" height="640" alt="" loading="lazy" decoding="async"></div><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,38,32,.96) 0,rgba(28,38,32,.88) 55%,rgba(28,38,32,.35))"></div>
+  <div style="position:absolute;left:6cqw;top:6cqw;display:flex;align-items:center;gap:1.4cqw"><svg style="width:4cqw;height:4cqw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="51" r="5" fill="#F7F4EA"></circle><circle cx="25.02" cy="38.98" r="8" fill="#F7F4EA"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg><span style="font:600 1.6cqw/1 var(--br-font-ui);letter-spacing:.16em;text-transform:uppercase;color:#F7F4EA">Breakup Reset</span></div>
+  <div style="position:absolute;left:6cqw;bottom:6.5cqw;width:62cqw;display:flex;flex-direction:column;gap:1.6cqw">
+    <p style="font:500 1.5cqw/1.2 var(--br-font-ui);letter-spacing:.08em;text-transform:uppercase;color:#8FBF7A">Blog · No contact &amp; boundaries · 4 min read</p>
+    <p style="font:400 4.6cqw/1.08 var(--br-font-text);letter-spacing:-.02em;color:#F7F4EA;text-wrap:balance">What to Do in the Next 10 Minutes If You Really Want to Text Your Ex</p>
+  </div>
+  
+  
+</div></div></div><div class="state"><p class="lbl">Quiz</p><div style=""><div style="container-type:inline-size;width:100%;aspect-ratio:1200/630;max-width:100%;position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--br-color-border);background:#F4F1E8">
+  <div class="dots" aria-hidden="true"></div>
+  <div style="position:absolute;left:6cqw;top:6cqw;display:flex;align-items:center;gap:1.4cqw"><svg style="width:4cqw;height:4cqw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="51" r="5" fill="#1C2620"></circle><circle cx="25.02" cy="38.98" r="8" fill="#1C2620"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg><span style="font:600 1.6cqw/1 var(--br-font-ui);letter-spacing:.16em;text-transform:uppercase;color:#1C2620">Breakup Reset</span></div>
+  <div style="position:absolute;left:6cqw;bottom:6.5cqw;width:52cqw;display:flex;flex-direction:column;gap:1.6cqw">
+    <p style="font:500 1.5cqw/1.2 var(--br-font-ui);letter-spacing:.08em;text-transform:uppercase;color:#3F5A2A">Free quiz · 4 questions</p>
+    <p style="font:400 5.4cqw/1.08 var(--br-font-text);letter-spacing:-.02em;color:#1C2620;text-wrap:balance">Should I do no contact?</p>
+  </div>
+  
+  <div style="position:absolute;right:5cqw;bottom:8cqw;width:36cqw;background:#1C2620;border-radius:2cqw;padding:2cqw"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="18" cy="30" r=".8" fill="#fff" opacity=".12"></circle><circle cx="30" cy="82" r=".8" fill="#fff" opacity=".12"></circle><circle cx="50" cy="14" r=".8" fill="#fff" opacity=".12"></circle><circle cx="84" cy="74" r=".8" fill="#fff" opacity=".12"></circle><circle cx="72" cy="22" r=".8" fill="#fff" opacity=".12"></circle><circle cx="14" cy="58" r=".8" fill="#fff" opacity=".12"></circle><circle cx="58" cy="88" r=".8" fill="#fff" opacity=".12"></circle><circle cx="88" cy="44" r=".8" fill="#fff" opacity=".12"></circle><line x1="25.2" y1="63.3" x2="30.8" y2="58.7" stroke="#ABD64D" stroke-width="1.4" stroke-linecap="round" opacity="0.6"></line><line x1="35.5" y1="59.9" x2="38.5" y2="68.1" stroke="#ABD64D" stroke-width="1.4" stroke-linecap="round" opacity="0.6"></line><line x1="76.6" y1="33.3" x2="79.4" y2="36.7" stroke="#ABD64D" stroke-width="1.4" stroke-linecap="round" opacity="0.22"></line><circle cx="22" cy="66" r="5.6" fill="#ABD64D" opacity=".35"></circle><circle cx="22" cy="66" r="2.8" fill="#ABD64D"></circle><circle cx="34" cy="56" r="7.5" fill="#ABD64D" opacity=".35"></circle><circle cx="34" cy="56" r="3.6" fill="#ABD64D"></circle><circle cx="40" cy="72" r="5.6" fill="#ABD64D" opacity=".35"></circle><circle cx="40" cy="72" r="2.8" fill="#ABD64D"></circle><circle cx="74" cy="30" r="2" fill="#fff" opacity=".34"></circle><circle cx="82" cy="40" r="2" fill="#fff" opacity=".34"></circle></svg></div>
+</div></div></div></div>
+
+<h3 class="sh">Header: current-page states</h3><p class="sp">One action, "Get the app", instead of two store buttons. The current page is ink, weight 600, with a light-green dot under it (the logo’s circle); hovering another link grows a smaller dot. On hover the logo’s three circles step forward one after another. <code>aria-current="page"</code> drives the current state. Blog shows in every locale.</p>
+<div class="state-grid" style="grid-template-columns:1fr">
+  <div class="state"><p class="lbl">Home current</p><div style=""><div class="page" style="border:1px solid var(--br-color-border);border-radius:8px"><header class="site-header" data-menu-root="">
+  <div class="wrap">
+    <a href="/breakup-reset/" class="logo br-link"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="51" r="5" fill="#1C2620"></circle><circle cx="25.02" cy="38.98" r="8" fill="#1C2620"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg><span>Breakup Reset</span></a>
+    <nav class="nav" aria-label="Main"><a href="/breakup-reset/" class="br-link" aria-current="page">Home</a><a href="/breakup-reset/blog/en/" class="br-link">Blog</a><a href="/breakup-reset/legal/privacy/en/" class="br-link">Privacy</a></nav>
+    <div class="header-stores">
+      <a href="/breakup-reset/#download" class="btn btn--primary btn--sm br-btn" data-store-link="">Get the app</a>
+    </div>
+    <button type="button" class="menu-btn br-btn" aria-expanded="false" aria-controls="menu-11" data-label-open="Menu" data-label-close="Close"><span class="bars" aria-hidden="true"></span><span class="ml">Menu</span></button>
+    <div class="menu-panel" id="menu-11" hidden="">
+      <nav aria-label="Main"><a href="/breakup-reset/" aria-current="page">Home</a><a href="/breakup-reset/blog/en/">Blog</a><a href="/breakup-reset/legal/privacy/en/">Privacy</a></nav>
+      <div class="btn-row">
+        <a href="https://apps.apple.com/app/id6782842737" target="_blank" rel="noopener" class="btn btn--primary br-btn">Download for iOS</a>
+        <a href="https://play.google.com/store/apps/details?id=com.breakupreset" target="_blank" rel="noopener" class="btn btn--secondary br-btn">Get it on Android</a>
+      </div>
+    </div>
+  </div>
+</header></div></div></div>
+  <div class="state"><p class="lbl">Blog current (also used on hubs, articles and quizzes)</p><div style=""><div class="page" style="border:1px solid var(--br-color-border);border-radius:8px"><header class="site-header" data-menu-root="">
+  <div class="wrap">
+    <a href="/breakup-reset/" class="logo br-link"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="51" r="5" fill="#1C2620"></circle><circle cx="25.02" cy="38.98" r="8" fill="#1C2620"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg><span>Breakup Reset</span></a>
+    <nav class="nav" aria-label="Main"><a href="/breakup-reset/" class="br-link">Home</a><a href="/breakup-reset/blog/en/" class="br-link" aria-current="page">Blog</a><a href="/breakup-reset/legal/privacy/en/" class="br-link">Privacy</a></nav>
+    <div class="header-stores">
+      <a href="/breakup-reset/#download" class="btn btn--primary btn--sm br-btn" data-store-link="">Get the app</a>
+    </div>
+    <button type="button" class="menu-btn br-btn" aria-expanded="false" aria-controls="menu-12" data-label-open="Menu" data-label-close="Close"><span class="bars" aria-hidden="true"></span><span class="ml">Menu</span></button>
+    <div class="menu-panel" id="menu-12" hidden="">
+      <nav aria-label="Main"><a href="/breakup-reset/">Home</a><a href="/breakup-reset/blog/en/" aria-current="page">Blog</a><a href="/breakup-reset/legal/privacy/en/">Privacy</a></nav>
+      <div class="btn-row">
+        <a href="https://apps.apple.com/app/id6782842737" target="_blank" rel="noopener" class="btn btn--primary br-btn">Download for iOS</a>
+        <a href="https://play.google.com/store/apps/details?id=com.breakupreset" target="_blank" rel="noopener" class="btn btn--secondary br-btn">Get it on Android</a>
+      </div>
+    </div>
+  </div>
+</header></div></div></div>
+  <div class="state"><p class="lbl">Privacy current, German (longest nav labels)</p><div style=""><div class="page" style="border:1px solid var(--br-color-border);border-radius:8px"><header class="site-header" data-menu-root="">
+  <div class="wrap">
+    <a href="/breakup-reset/de/" class="logo br-link"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="51" r="5" fill="#1C2620"></circle><circle cx="25.02" cy="38.98" r="8" fill="#1C2620"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg><span>Breakup Reset</span></a>
+    <nav class="nav" aria-label="Hauptmenü"><a href="/breakup-reset/de/" class="br-link">Start</a><a href="/breakup-reset/blog/de/" class="br-link">Blog</a><a href="/breakup-reset/legal/privacy/de/" class="br-link" aria-current="page">Datenschutz</a></nav>
+    <div class="header-stores">
+      <a href="/breakup-reset/de/#download" class="btn btn--primary btn--sm br-btn" data-store-link="">App laden</a>
+    </div>
+    <button type="button" class="menu-btn br-btn" aria-expanded="false" aria-controls="menu-13" data-label-open="Menü" data-label-close="Schließen"><span class="bars" aria-hidden="true"></span><span class="ml">Menü</span></button>
+    <div class="menu-panel" id="menu-13" hidden="">
+      <nav aria-label="Hauptmenü"><a href="/breakup-reset/de/">Start</a><a href="/breakup-reset/blog/de/">Blog</a><a href="/breakup-reset/legal/privacy/de/" aria-current="page">Datenschutz</a></nav>
+      <div class="btn-row">
+        <a href="https://apps.apple.com/app/id6782842737" target="_blank" rel="noopener" class="btn btn--primary br-btn">Für iOS laden</a>
+        <a href="https://play.google.com/store/apps/details?id=com.breakupreset" target="_blank" rel="noopener" class="btn btn--secondary br-btn">Für Android laden</a>
+      </div>
+    </div>
+  </div>
+</header></div></div></div>
+</div>
+
+<h3 class="sh">Mobile header (under 760px)</h3><p class="sp">Logo plus a round "Menu" button. Inside the menu, "Get the app" becomes the two store buttons. The panel scales in from the button’s corner (transform-origin top right, 220ms) as a transition, so a second tap mid-animation reverses it smoothly. It is a panel, not a full screen, so the page stays visible behind it. Focus moves to the first link, Tab is trapped inside the panel and the button, Escape and the button close it and return focus to the button. The header is not sticky, so it scrolls away with Apple's Smart App Banner above it.</p>
+<div class="spec-row" style="align-items:flex-start">
+  <div class="state"><p class="lbl">Closed, with iOS Smart App Banner above</p><div style=""><div class="page" style="width:375px;max-width:100%;border:1px solid var(--br-color-border);border-radius:8px;overflow:visible"><div class="sab" aria-hidden="true"><span class="x">×</span><span class="ic"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="51" r="5" fill="#1C2620"></circle><circle cx="25.02" cy="38.98" r="8" fill="#1C2620"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg></span><span class="t"><b>Breakup Reset</b>At Home Labs<br>Free on the App Store</span><span class="v">Open</span></div><header class="site-header" data-menu-root="">
+  <div class="wrap">
+    <a href="/breakup-reset/" class="logo br-link"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="51" r="5" fill="#1C2620"></circle><circle cx="25.02" cy="38.98" r="8" fill="#1C2620"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg><span>Breakup Reset</span></a>
+    <nav class="nav" aria-label="Main"><a href="/breakup-reset/" class="br-link" aria-current="page">Home</a><a href="/breakup-reset/blog/en/" class="br-link">Blog</a><a href="/breakup-reset/legal/privacy/en/" class="br-link">Privacy</a></nav>
+    <div class="header-stores">
+      <a href="/breakup-reset/#download" class="btn btn--primary btn--sm br-btn" data-store-link="">Get the app</a>
+    </div>
+    <button type="button" class="menu-btn br-btn" aria-expanded="false" aria-controls="menu-14" data-label-open="Menu" data-label-close="Close"><span class="bars" aria-hidden="true"></span><span class="ml">Menu</span></button>
+    <div class="menu-panel" id="menu-14" hidden="">
+      <nav aria-label="Main"><a href="/breakup-reset/" aria-current="page">Home</a><a href="/breakup-reset/blog/en/">Blog</a><a href="/breakup-reset/legal/privacy/en/">Privacy</a></nav>
+      <div class="btn-row">
+        <a href="https://apps.apple.com/app/id6782842737" target="_blank" rel="noopener" class="btn btn--primary br-btn">Download for iOS</a>
+        <a href="https://play.google.com/store/apps/details?id=com.breakupreset" target="_blank" rel="noopener" class="btn btn--secondary br-btn">Get it on Android</a>
+      </div>
+    </div>
+  </div>
+</header><div style="padding:8px 24px 32px" class="stack g12"><p class="h1" style="font-size:36px">Get through your breakup, one small step at a time.</p></div></div></div></div>
+  <div class="state"><p class="lbl">Open (Home current)</p><div style=""><div class="page" style="width:375px;max-width:100%;border:1px solid var(--br-color-border);border-radius:8px;overflow:visible"><header class="site-header" data-menu-root="">
+  <div class="wrap">
+    <a href="/breakup-reset/" class="logo br-link"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="51" r="5" fill="#1C2620"></circle><circle cx="25.02" cy="38.98" r="8" fill="#1C2620"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg><span>Breakup Reset</span></a>
+    <nav class="nav" aria-label="Main"><a href="/breakup-reset/" class="br-link" aria-current="page">Home</a><a href="/breakup-reset/blog/en/" class="br-link">Blog</a><a href="/breakup-reset/legal/privacy/en/" class="br-link">Privacy</a></nav>
+    <div class="header-stores">
+      <a href="/breakup-reset/#download" class="btn btn--primary btn--sm br-btn" data-store-link="">Get the app</a>
+    </div>
+    <button type="button" class="menu-btn br-btn" aria-expanded="true" aria-controls="menu-15" data-label-open="Menu" data-label-close="Close"><span class="bars" aria-hidden="true"></span><span class="ml">Close</span></button>
+    <div class="menu-panel" id="menu-15">
+      <nav aria-label="Main"><a href="/breakup-reset/" aria-current="page">Home</a><a href="/breakup-reset/blog/en/">Blog</a><a href="/breakup-reset/legal/privacy/en/">Privacy</a></nav>
+      <div class="btn-row">
+        <a href="https://apps.apple.com/app/id6782842737" target="_blank" rel="noopener" class="btn btn--primary br-btn">Download for iOS</a>
+        <a href="https://play.google.com/store/apps/details?id=com.breakupreset" target="_blank" rel="noopener" class="btn btn--secondary br-btn">Get it on Android</a>
+      </div>
+    </div>
+  </div>
+</header><div style="height:330px"></div></div></div></div>
+  <div class="state"><p class="lbl">Open, German</p><div style=""><div class="page" style="width:375px;max-width:100%;border:1px solid var(--br-color-border);border-radius:8px;overflow:visible"><header class="site-header" data-menu-root="">
+  <div class="wrap">
+    <a href="/breakup-reset/de/" class="logo br-link"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="51" r="5" fill="#1C2620"></circle><circle cx="25.02" cy="38.98" r="8" fill="#1C2620"></circle><circle cx="41.99" cy="22.01" r="12" fill="#8FBF7A"></circle></svg><span>Breakup Reset</span></a>
+    <nav class="nav" aria-label="Hauptmenü"><a href="/breakup-reset/de/" class="br-link">Start</a><a href="/breakup-reset/blog/de/" class="br-link" aria-current="page">Blog</a><a href="/breakup-reset/legal/privacy/de/" class="br-link">Datenschutz</a></nav>
+    <div class="header-stores">
+      <a href="/breakup-reset/de/#download" class="btn btn--primary btn--sm br-btn" data-store-link="">App laden</a>
+    </div>
+    <button type="button" class="menu-btn br-btn" aria-expanded="true" aria-controls="menu-16" data-label-open="Menü" data-label-close="Schließen"><span class="bars" aria-hidden="true"></span><span class="ml">Schließen</span></button>
+    <div class="menu-panel" id="menu-16">
+      <nav aria-label="Hauptmenü"><a href="/breakup-reset/de/">Start</a><a href="/breakup-reset/blog/de/" aria-current="page">Blog</a><a href="/breakup-reset/legal/privacy/de/">Datenschutz</a></nav>
+      <div class="btn-row">
+        <a href="https://apps.apple.com/app/id6782842737" target="_blank" rel="noopener" class="btn btn--primary br-btn">Für iOS laden</a>
+        <a href="https://play.google.com/store/apps/details?id=com.breakupreset" target="_blank" rel="noopener" class="btn btn--secondary br-btn">Für Android laden</a>
+      </div>
+    </div>
+  </div>
+</header><div style="height:330px"></div></div></div></div>
+</div>
+
+
+<h3 class="sh">Footer</h3><p class="sp">An ink field closes every page, with the name set large one tone step off the ground (decorative, aria-hidden). On the landing page the download section shares the same field, so the page ends in one calm block. "At Home Labs" links to the studio home (/). Support is the email address, labelled as such; there is no Support page.</p>
+<div class="page" style="border:1px solid var(--br-color-border);border-radius:8px"><footer class="site-footer br-dark"><div class="wrap">
+  <p class="word" aria-hidden="true">Breakup Reset</p>
+  <p class="copy">© 2026 CommunicateIT · <a href="/">At Home Labs</a></p>
+  <nav aria-label="Footer">
+    <a href="/breakup-reset/legal/privacy/en/">Privacy</a>
+    <a href="/breakup-reset/legal/terms/en/">Terms</a>
+    <a href="mailto:athomelabs.studio@gmail.com">Support: athomelabs.studio@gmail.com</a>
+  </nav><nav class="langs" aria-labelledby="langs-11"><p class="langs-k" id="langs-11"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M1.5 8h13M8 1.5c-2.2 2.4-2.2 10.6 0 13M8 1.5c2.2 2.4 2.2 10.6 0 13" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg>Language</p><ul><li><a href="/breakup-reset/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/breakup-reset/" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="/breakup-reset/es/" lang="es" hreflang="es">Español</a></li><li><a href="/breakup-reset/fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="/breakup-reset/pl/" lang="pl" hreflang="pl">Polski</a></li><li><a href="/breakup-reset/pt/" lang="pt" hreflang="pt">Português</a></li></ul></nav></div></footer></div>
+<h3 class="sh">Language switcher</h3><p class="sp">The last row of the footer on every page except the reset hand-off. Built from current guidance (Smashing Magazine, Google Search Central): each language is written in its own language (Deutsch, English, Español…), in alphabetical order of those names, with no flags, because a flag stands for a country, not a language. Plain links, so it works without script and search engines can follow it. Each link carries <code>lang</code> (screen readers pronounce the name correctly) and <code>hreflang</code>; the current one has <code>aria-current="page"</code> and a lime dot. A link leads to the same page in that language when it exists; if not, to the closest page that does (an English-only article goes to that language’s blog index; the 404 and the landing go to that language’s home). The site never switches language by itself: no redirect by browser language or location, so search engines see every version. The globe is decorative; the visible word Language labels the nav.</p>
+<div class="page" style="border:1px solid var(--br-color-border);border-radius:8px"><footer class="site-footer br-dark"><div class="wrap">
+  <p class="word" aria-hidden="true">Breakup Reset</p>
+  <p class="copy">© 2026 CommunicateIT · <a href="/">At Home Labs</a></p>
+  <nav aria-label="Fußzeile">
+    <a href="/breakup-reset/legal/privacy/de/">Datenschutz</a>
+    <a href="/breakup-reset/legal/terms/de/">Nutzungsbedingungen</a>
+    <a href="mailto:athomelabs.studio@gmail.com">Support: athomelabs.studio@gmail.com</a>
+  </nav><nav class="langs" aria-labelledby="langs-12"><p class="langs-k" id="langs-12"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M1.5 8h13M8 1.5c-2.2 2.4-2.2 10.6 0 13M8 1.5c2.2 2.4 2.2 10.6 0 13" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg>Sprache</p><ul><li><a href="/breakup-reset/blog/de/" lang="de" hreflang="de" aria-current="page">Deutsch</a></li><li><a href="/breakup-reset/blog/en/" lang="en" hreflang="en">English</a></li><li><a href="/breakup-reset/blog/es/" lang="es" hreflang="es">Español</a></li><li><a href="/breakup-reset/blog/fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="/breakup-reset/blog/pl/" lang="pl" hreflang="pl">Polski</a></li><li><a href="/breakup-reset/blog/pt/" lang="pt" hreflang="pt">Português</a></li></ul></nav></div></footer></div>
+<div class="table-wrap" style="margin-top:16px"><table class="spec-table"><thead><tr><th>Page</th><th>English link</th><th>Other languages link to</th></tr></thead><tbody><tr><td>404</td><td><code>/breakup-reset/</code></td><td><code>/breakup-reset/&lt;locale&gt;/</code></td></tr><tr><td>Landing</td><td><code>/breakup-reset/</code></td><td><code>/breakup-reset/&lt;locale&gt;/</code></td></tr><tr><td>Blog index</td><td><code>/breakup-reset/blog/en/</code></td><td><code>/breakup-reset/blog/&lt;locale&gt;/</code></td></tr><tr><td>Topic hub (English only)</td><td><code>/breakup-reset/blog/en/topics/no-contact/</code></td><td><code>/breakup-reset/blog/&lt;locale&gt;/</code></td></tr><tr><td>Article</td><td><code>/breakup-reset/blog/en/no-contact-after-breakup/</code></td><td><code>/breakup-reset/blog/&lt;locale&gt;/</code> (or the translated article when its translationKey has one)</td></tr><tr><td>Quiz</td><td><code>/breakup-reset/blog/en/should-i-do-no-contact-quiz/</code></td><td><code>/breakup-reset/blog/&lt;locale&gt;/should-i-do-no-contact-quiz/</code></td></tr><tr><td>Privacy</td><td><code>/breakup-reset/legal/privacy/en/</code></td><td><code>/breakup-reset/legal/privacy/&lt;locale&gt;/</code></td></tr><tr><td>Terms</td><td><code>/breakup-reset/legal/terms/en/</code></td><td><code>/breakup-reset/legal/terms/&lt;locale&gt;/</code></td></tr></tbody></table></div>
+
+<h3 class="sh">Store buttons</h3><p class="sp">Text buttons, no Apple or Google artwork, fully round. Primary "Download for iOS", secondary "Get it on Android". The header carries one "Get the app" button instead: it jumps to the download section, or straight to the store when the phone says iOS or Android.</p>
+<div class="spec-row"><div class="btn-row "><a href="https://apps.apple.com/app/id6782842737" target="_blank" rel="noopener" class="btn btn--primary br-btn">Download for iOS</a><a href="https://play.google.com/store/apps/details?id=com.breakupreset" target="_blank" rel="noopener" class="btn btn--secondary br-btn">Get it on Android</a></div><div class="specimen-dark"><div class="btn-row "><a href="https://apps.apple.com/app/id6782842737" target="_blank" rel="noopener" class="btn btn--dark-primary br-btn">Download for iOS</a><a href="https://play.google.com/store/apps/details?id=com.breakupreset" target="_blank" rel="noopener" class="btn btn--dark-secondary br-btn">Get it on Android</a></div></div></div>
+</div></div>

@@ -1,18 +1,26 @@
 ---
-import AppLayout from '../../../../../layouts/AppLayout.astro';
+import BreakupLayout from '../../../../../layouts/BreakupLayout.astro';
 import OpenGraph from '../../../../../components/seo/OpenGraph.astro';
+import PostCard from '../../../../../components/breakup/PostCard.astro';
+import BreadcrumbSchema from '../../../../../components/breakup/BreadcrumbSchema.astro';
 import { getCollection } from 'astro:content';
 import {
   BREAKUP_CLUSTERS,
   CLUSTER_META,
+  topicHubPath,
   type BreakupCluster,
 } from '../../../../../config/breakup-clusters';
 import {
-  getBlogUi,
+  formatBlogDate,
   getClusterPosts,
-  postSlug,
+  postHref,
   readingTimeMinutes,
 } from '../../../../../utils/blog';
+import { isoDate, type BreakupPost } from '../../../../../utils/breakupBlog';
+import { t } from '../../../../../utils/breakupStrings';
+import artForkOrb from '../../../../../assets/breakup-art/quiz-fork-orb.svg?raw';
+import artSproutOrb from '../../../../../assets/breakup-art/quiz-sprout-orb.svg?raw';
+import artFriendsOrb from '../../../../../assets/breakup-art/quiz-friends-orb.svg?raw';
 
 export function getStaticPaths() {
   return BREAKUP_CLUSTERS.map((cluster) => ({
@@ -24,15 +32,29 @@ const { cluster } = Astro.params as { cluster: BreakupCluster };
 const locale = 'en' as const;
 const meta = CLUSTER_META[cluster];
 const allPosts = await getCollection('breakup-blog');
-const posts = getClusterPosts(allPosts, cluster, locale);
+const posts = getClusterPosts(allPosts, cluster, locale) as BreakupPost[];
 const pillar = posts.find((p) => p.data.role === 'pillar');
 const rest = posts.filter((p) => p.data.translationKey !== pillar?.data.translationKey);
-const ui = getBlogUi(locale);
 const site = Astro.site?.href.replace(/\/$/, '') ?? 'https://athomelabs.eu';
 const pageUrl = `${site}/breakup-reset/blog/en/topics/${cluster}/`;
+
+const englishPosts = allPosts.filter((p) => p.data.locale === 'en');
+const otherTopics = BREAKUP_CLUSTERS.filter((c) => c !== cluster).map((c) => ({
+  label: CLUSTER_META[c].title,
+  count: englishPosts.filter((p) => p.data.cluster === c).length,
+  href: topicHubPath(c),
+}));
+
+// Topic hubs exist in English only, so their few labels are English text (no strings.json entries).
+const eyebrow = `${posts.length} ${posts.length === 1 ? 'article' : 'articles'}${meta.quizHref ? ' and a free quiz' : ''}`;
+const quizArt = meta.quizHref?.includes('no-contact')
+  ? artForkOrb
+  : meta.quizHref?.includes('friends')
+    ? artFriendsOrb
+    : artSproutOrb;
 ---
 
-<AppLayout title={meta.title} description={meta.description} lang={locale}>
+<BreakupLayout title={meta.title} description={meta.description} lang={locale} page={{ kind: 'hub', cluster }}>
   <OpenGraph
     title={meta.title}
     description={meta.description}
@@ -40,56 +62,85 @@ const pageUrl = `${site}/breakup-reset/blog/en/topics/${cluster}/`;
     type="website"
     slot="head"
   />
+  <BreadcrumbSchema
+    slot="head"
+    items={[
+      { name: t(locale, 'nav.blog'), path: '/breakup-reset/blog/en/' },
+      { name: meta.title, path: `/breakup-reset/blog/en/topics/${cluster}/` },
+    ]}
+  />
 
-  <div class="topic-hub">
-    <p class="topic-hub-back">
-      <a href={`/breakup-reset/blog/${locale}/`}>{ui.backToBlog}</a>
-    </p>
-    <h1 class="page-title">{meta.title}</h1>
-    <p class="page-intro">{meta.description}</p>
+  <section class="wrap" style="position:relative;padding-block:32px 40px" aria-labelledby="hub-h1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/breakup-reset/blog/en/">{t(locale, 'nav.blog')}</a></li>
+        <li><a href="/breakup-reset/blog/en/#topics">Topics</a></li>
+        <li aria-current="page">{meta.title}</li>
+      </ol>
+    </nav>
+    <div class="stack g16" style="max-width:700px;margin-top:24px">
+      <h1 class="h1-page" id="hub-h1">{meta.title}</h1>
+      <p class="lead">{meta.description}</p>
+      <p class="meta">{eyebrow}</p>
+    </div>
+  </section>
 
-    {
-      meta.quizHref && (
-        <p class="topic-hub-quiz">
-          <a href={meta.quizHref}>{meta.quizLabel}</a>
-        </p>
-      )
-    }
-
-    {
-      posts.length === 0 ? (
-        <p class="muted">No articles in this topic yet.</p>
-      ) : (
-        <div class="topic-hub-list">
-          {pillar && (
-            <article class="topic-hub-card topic-hub-card--pillar">
-              <p class="topic-hub-eyebrow">{ui.startHere}</p>
-              <h2 class="topic-hub-card-title">
-                <a href={`/breakup-reset/blog/${locale}/${postSlug(pillar.id)}/`}>
-                  {pillar.data.title}
-                </a>
-              </h2>
-              <p class="topic-hub-card-desc">{pillar.data.description}</p>
-              <p class="topic-hub-card-meta">
-                {ui.minRead(readingTimeMinutes(pillar.body))}
-              </p>
-            </article>
+  {pillar && (
+    <section class="wrap" aria-labelledby="start-here">
+      <div
+        style={meta.quizHref ? 'display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px' : 'display:grid;grid-template-columns:1fr;gap:20px'}
+        class="hub-top"
+      >
+        <article class="card br-card post-card" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch">
+          {pillar.data.cover && (
+            <div class="cover" style="aspect-ratio:auto;min-height:220px;border-bottom:0;border-right:1px solid var(--br-color-border)">
+              <img src={pillar.data.cover.src} width="1440" height="640" alt="" loading="lazy" decoding="async" />
+            </div>
           )}
-          {rest.map((post) => (
-            <article class="topic-hub-card">
-              <h2 class="topic-hub-card-title">
-                <a href={`/breakup-reset/blog/${locale}/${postSlug(post.id)}/`}>
-                  {post.data.title}
-                </a>
-              </h2>
-              <p class="topic-hub-card-desc">{post.data.description}</p>
-              <p class="topic-hub-card-meta">
-                {ui.minRead(readingTimeMinutes(post.body))}
-              </p>
-            </article>
+          <div class="inner" style="padding:28px">
+            <p class="meta">
+              <span class="start-tag" id="start-here">{t(locale, 'blog.featured.startHere')}</span>{' '}
+              <time datetime={isoDate(pillar.data.pubDate)}>{formatBlogDate(pillar.data.pubDate, locale)}</time> ·{' '}
+              {t(locale, 'article.readTime', { n: readingTimeMinutes(pillar.body) })}
+            </p>
+            <h2 class="h3" style="margin-top:2px"><a href={postHref(pillar.id)} style="color:var(--br-color-ink)">{pillar.data.title}</a></h2>
+            <p class="body">{pillar.data.description}</p>
+          </div>
+        </article>
+        {meta.quizHref && (
+          <div class="panel br-dark" style="display:flex;flex-direction:column;gap:12px;padding:28px">
+            <div style="width:96px;height:96px;flex:none" aria-hidden="true"><Fragment set:html={quizArt} /></div>
+            <h2 class="h4" style="color:var(--br-color-on-dark)">{meta.quizLabel}</h2>
+            <p class="meta">{t(locale, 'landing.quizzes.meta')}</p>
+            <a href={meta.quizHref} class="arrow br-link">Take the quiz →</a>
+          </div>
+        )}
+      </div>
+      <style is:inline>@container page (max-width:820px){.hub-top{grid-template-columns:1fr!important}.hub-top .post-card{grid-template-columns:1fr!important}.hub-top .post-card .cover{aspect-ratio:9/4!important;min-height:0!important;border-right:0!important;border-bottom:1px solid var(--br-color-border)!important}}</style>
+    </section>
+  )}
+
+  {rest.length > 0 && (
+    <section class="wrap" style="padding-top:56px" aria-labelledby="more-topic">
+      <h2 class="h3" id="more-topic" style="margin-bottom:24px">More in this topic</h2>
+      <div class="post-grid">
+        {rest.map((post) => <PostCard locale={locale} post={post} />)}
+      </div>
+    </section>
+  )}
+
+  <section class="wrap" style="padding-block:64px 96px" aria-labelledby="browse">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h2 class="h3" id="browse">Browse topics</h2>
+      <nav aria-label="Topics">
+        <ul class="chips" style="list-style:none;padding:0">
+          <li><a class="chip" href="/breakup-reset/blog/en/">{t(locale, 'blog.chips.all')} <span class="count">{englishPosts.length}</span></a></li>
+          {otherTopics.map((topic) => (
+            <li><a class="chip" href={topic.href}>{topic.label} <span class="count">{topic.count}</span></a></li>
           ))}
-        </div>
-      )
-    }
-  </div>
-</AppLayout>
+        </ul>
+      </nav>
+      <a href="/breakup-reset/blog/en/" class="arrow br-link">← {t(locale, 'blog.chips.all')}</a>
+    </div>
+  </section>
+</BreakupLayout>

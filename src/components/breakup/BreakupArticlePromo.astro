@@ -1,0 +1,30 @@
+---
+// Replaces mdx/ArticlePromo.astro on Breakup article pages. Markup: reference/pages/article.html, aside.promo-full.
+// Locale and slug come from the URL, as in ArticlePromo.astro; store links keep the same source (blog-<slug>).
+import Sky from './Sky.astro';
+import { brands } from '../../config/brands';
+import { getPromoCopy } from '../../config/breakup-promo';
+import { getBreakupDownloadUrl, getBreakupPlayStoreUrl } from '../../utils/storeLinks';
+import { articleFromPath } from '../../utils/breakupBlog';
+import { t } from '../../utils/breakupStrings';
+
+const { locale, slug } = articleFromPath(Astro.url.pathname);
+const copy = getPromoCopy(locale);
+const source = `blog-${slug}`;
+const brand = brands['breakup-reset'];
+const iosUrl = brand.stores?.ios?.url ? getBreakupDownloadUrl(source) : undefined;
+const androidUrl = getBreakupPlayStoreUrl(source);
+---
+
+<aside class="panel br-dark promo-full" aria-label={brand.name}>
+  <Sky />
+  <div class="copy">
+    <p class="h3-lg" style="color:var(--br-color-on-dark)">{copy.title}</p>
+    <p class="body">{t(locale, 'promo.subtitle')}</p>
+    <ul class="checks">{copy.features.map((feature) => <li>{feature}</li>)}</ul>
+    <div class="btn-row">
+      {iosUrl && <a href={iosUrl} target="_blank" rel="noopener" class="btn btn--dark-primary br-btn">{t(locale, 'store.ios.long')}</a>}
+      <a href={androidUrl} target="_blank" rel="noopener" class="btn btn--dark-primary br-btn">{t(locale, 'store.android.long')}</a>
+    </div>
+  </div>
+</aside>
