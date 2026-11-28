@@ -22,6 +22,11 @@ html:has(body.studio-wall) {
   background-color: #a6a9a6;
 }
 
+body.studio-wall .layout,
+.wall-404 {
+  overflow-x: clip;
+}
+
 body.studio-home.studio-wall .site-header,
 body.studio-home.studio-wall .site-footer,
 body.studio-home.studio-wall .site-body {
@@ -98,8 +103,25 @@ body.studio-wall .site-footer a {
 }
 
 .wall-copy {
+  position: relative;
+  isolation: isolate;
+  /* shrink to the words so the calm patch behind them is centred on the text, not the column */
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
   color: var(--wall-ink);
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* smoother, calmer render behind the words: no edges, just less grain where people read */
+.wall-copy::before {
+  content: "";
+  position: absolute;
+  /* reaches further left than right: flush-left text has a ragged right edge that already reads as air */
+  inset: -90px -96px -90px -136px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse closest-side, rgba(137, 141, 137, 0.86), rgba(137, 141, 137, 0.82) 62%, rgba(137, 141, 137, 0) 100%);
 }
 
 .wall-copy h1 {
@@ -370,6 +392,10 @@ a.bell-row:focus-visible {
 
 /* phones: smaller frame and slips so names fit */
 @media (max-width: 560px) {
+  .wall-copy::before {
+    inset: -70px -8px -70px -24px;
+  }
+
   .wall-scene {
     gap: 40px;
     padding: 16px 0 40px;
@@ -481,6 +507,15 @@ body:not(.studio-wall) .wall-404 {
   min-height: 100vh;
   margin: 0 auto;
   padding: 1rem var(--layout-gutter, 2rem) 2rem;
+}
+
+/* monospace: width in characters ends the box where the line ends */
+.wall-404 .wall-copy h1 {
+  max-width: none;
+}
+
+.wall-404 .wall-copy p {
+  max-width: 28ch;
 }
 
 .wall-404 .wall-plate {
