@@ -12,6 +12,15 @@
           "/breakup-reset/reset-password",
           "/breakup-reset/reset-password/*"
         ]
+      },
+      {
+        "appIDs": ["M62HDC3N2V.com.athomelabs.byheart"],
+        "paths": [
+          "/by-heart/auth/callback",
+          "/by-heart/auth/callback/*",
+          "/by-heart/reset-password",
+          "/by-heart/reset-password/*"
+        ]
       }
     ]
   }
