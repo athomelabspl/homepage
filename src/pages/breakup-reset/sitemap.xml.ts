@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content';
+import { getPublishedBreakupPosts } from '../../utils/published';
 import { LOCALES } from '../../config/locales';
 import { getLegalPath } from '../../config/legal';
 import {
@@ -57,7 +57,7 @@ function marketingAlternates(
 }
 
 export const GET: APIRoute = async () => {
-  const posts = await getCollection('breakup-blog');
+  const posts = await getPublishedBreakupPosts();
   const entries: SitemapEntry[] = [];
 
   entries.push(...marketingAlternates((locale) => breakupHomeHref(locale)));

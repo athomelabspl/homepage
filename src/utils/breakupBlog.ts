@@ -1,5 +1,6 @@
 // Blog listing data for the Breakup Reset reskin: which posts a language shows, the "Start here" feature, and paging.
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { type CollectionEntry } from 'astro:content';
+import { getPublishedBreakupPosts } from './published';
 import type { Locale } from '../config/locales';
 import { FEATURED_TRANSLATION_KEY } from './blog';
 
@@ -9,7 +10,7 @@ export type BreakupPost = CollectionEntry<'breakup-blog'>;
 export const BLOG_PAGE_SIZE = 12;
 
 export async function getLocalePosts(locale: Locale): Promise<BreakupPost[]> {
-  return (await getCollection('breakup-blog'))
+  return (await getPublishedBreakupPosts())
     .filter((p) => p.data.locale === locale)
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }

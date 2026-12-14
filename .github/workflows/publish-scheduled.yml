@@ -1,0 +1,31 @@
+# The site is static, so a post dated in the future only appears after a new build on or after its date.
+# Each morning, if a breakup post is dated today, commit a stamp file so Netlify rebuilds.
+name: Publish scheduled posts
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trigger a rebuild if a post is dated today
+        run: |
+          today=$(date -u +%F)
+          if ! grep -rq "^pubDate: $today" src/content/breakup-blog; then
+            echo "No post dated $today"
+            exit 0
+          fi
+          echo "$today" > .github/last-scheduled-publish
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/last-scheduled-publish
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: publish posts dated $today"
+          git push

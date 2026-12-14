@@ -1,0 +1,17 @@
+---
+// Text in a post that depends on another post being published, so no link points at a page that is not out yet.
+// <IfLive slug="x">shown once x is live</IfLive>, <IfLive slug="x" not>shown until then</IfLive>
+import { getPublishedBreakupPosts } from '../../utils/published';
+import { articleFromPath } from '../../utils/breakupBlog';
+
+interface Props {
+  slug: string;
+  not?: boolean;
+}
+
+const { slug, not = false } = Astro.props;
+const id = `${articleFromPath(Astro.url.pathname).locale}/${slug}`;
+const live = (await getPublishedBreakupPosts()).some((p) => p.id === id);
+---
+
+{live !== not && <slot />}

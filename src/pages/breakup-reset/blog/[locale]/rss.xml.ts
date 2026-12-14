@@ -1,5 +1,5 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
+import { getPublishedBreakupPosts } from '../../../../utils/published';
 import type { APIRoute } from 'astro';
 import { LOCALES, type Locale } from '../../../../config/locales';
 
@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 
 export const GET: APIRoute = async (context) => {
   const locale = context.params.locale as Locale;
-  const posts = (await getCollection('breakup-blog'))
+  const posts = (await getPublishedBreakupPosts())
     .filter((p) => p.data.locale === locale)
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 

@@ -12,7 +12,7 @@ import IPhone from './breakup/IPhone.astro';
 import Screen from './breakup/Screen.astro';
 import BreakupTour from './breakup/BreakupTour.astro';
 import BreakupFaq from './breakup/BreakupFaq.astro';
-import { getCollection } from 'astro:content';
+import { getPublishedBreakupPosts } from '../utils/published';
 import { brands } from '../config/brands';
 import {
   getBreakupChrome,
@@ -57,7 +57,7 @@ const artFor = (href: string) => (href.includes('friends-with-ex') ? artFriends 
 
 // Blog: English shows the "Start here" guide plus the three newest; other languages show their own newest post
 // and point to the English blog.
-const all = await getCollection('breakup-blog');
+const all = await getPublishedBreakupPosts();
 const byDate = (a: (typeof all)[number], b: (typeof all)[number]) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
 const enPosts = all.filter((p) => p.data.locale === 'en').sort(byDate);
 const ownPosts = all.filter((p) => p.data.locale === L).sort(byDate);

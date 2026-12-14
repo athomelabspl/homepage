@@ -3,7 +3,7 @@ import BreakupLayout from '../../../../../layouts/BreakupLayout.astro';
 import OpenGraph from '../../../../../components/seo/OpenGraph.astro';
 import PostCard from '../../../../../components/breakup/PostCard.astro';
 import BreadcrumbSchema from '../../../../../components/breakup/BreadcrumbSchema.astro';
-import { getCollection } from 'astro:content';
+import { getPublishedBreakupPosts } from '../../../../../utils/published';
 import {
   BREAKUP_CLUSTERS,
   CLUSTER_META,
@@ -31,7 +31,7 @@ export function getStaticPaths() {
 const { cluster } = Astro.params as { cluster: BreakupCluster };
 const locale = 'en' as const;
 const meta = CLUSTER_META[cluster];
-const allPosts = await getCollection('breakup-blog');
+const allPosts = await getPublishedBreakupPosts();
 const posts = getClusterPosts(allPosts, cluster, locale) as BreakupPost[];
 const pillar = posts.find((p) => p.data.role === 'pillar');
 const rest = posts.filter((p) => p.data.translationKey !== pillar?.data.translationKey);

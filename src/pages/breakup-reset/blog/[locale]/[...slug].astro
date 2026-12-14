@@ -19,13 +19,15 @@ import BreakupYouTube from '../../../../components/breakup/BreakupYouTube.astro'
 import BreakupFaq from '../../../../components/breakup/BreakupFaq.astro';
 import BreadcrumbSchema from '../../../../components/breakup/BreadcrumbSchema.astro';
 import { CLUSTER_META, topicHubPath } from '../../../../config/breakup-clusters';
-import { getCollection, render } from 'astro:content';
+import IfLive from '../../../../components/mdx/IfLive.astro';
+import { render } from 'astro:content';
+import { getPublishedBreakupPosts } from '../../../../utils/published';
 import { getRelatedPosts, getTopicNav, postSlug } from '../../../../utils/blog';
 import { t } from '../../../../utils/breakupStrings';
 import type { Locale } from '../../../../config/locales';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('breakup-blog');
+  const posts = await getPublishedBreakupPosts();
   return posts.map((post) => {
     const parts = post.id.split('/');
     const locale = parts[0] as Locale;
@@ -40,7 +42,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { locale } = Astro.params as { locale: Locale; slug: string };
 
-const allPosts = await getCollection('breakup-blog');
+const allPosts = await getPublishedBreakupPosts();
 const relatedPosts = getRelatedPosts(allPosts, post);
 const topicNav = getTopicNav(allPosts, post);
 
@@ -125,6 +127,7 @@ const breadcrumbs = [
             AISummary: BreakupTakeaways,
             ArticlePromo: BreakupArticlePromo,
             BlogFigure: BreakupFigure,
+            IfLive,
             DownloadCTA: BreakupDownloadCta,
             FriendsWithExQuizPromo: BreakupFriendsQuizPromo,
             NoContactQuizPromo: BreakupNoContactQuizPromo,
