@@ -5,6 +5,7 @@ import { t } from '../../utils/breakupStrings';
 import { getBreakupChrome } from '../../config/breakup-chrome';
 import { getLegalPath } from '../../config/legal';
 import { languageLinks, type LanguagePage } from '../../utils/breakupLanguageLinks';
+import { consentStrings } from '../../config/consent-strings';
 import type { Locale } from '../../config/locales';
 
 interface Props {
@@ -28,6 +29,7 @@ const langs = languageLinks(page);
       <a href={getLegalPath('privacy', locale)} aria-current={current === 'privacy' ? 'page' : undefined}>{privacyLabel}</a>
       <a href={getLegalPath('terms', locale)} aria-current={current === 'terms' ? 'page' : undefined}>{t(locale, 'footer.terms')}</a>
       <a href={`mailto:${email}`}>{t(locale, 'footer.support', { email })}</a>
+      <button type="button" class="cookie-settings-link" data-cc="show-preferencesModal">{consentStrings[locale].settings}</button>
     </nav>
     <nav class="langs" aria-labelledby="br-langs-label">
       <p class="langs-k" id="br-langs-label">

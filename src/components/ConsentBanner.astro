@@ -1,0 +1,224 @@
+---
+// Cookie banner (vanilla-cookieconsent). Trackers never read the cookie themselves: they listen for the
+// 'ahl:consent' window event sent from here, so nothing optional runs until the visitor accepts it.
+---
+
+<script>
+  import 'vanilla-cookieconsent/dist/cookieconsent.css';
+  import * as CookieConsent from 'vanilla-cookieconsent';
+  import { consentStrings } from '../config/consent-strings';
+  import { getCookiePolicyPath } from '../config/cookie-policy';
+  import type { Locale } from '../config/locales';
+
+  const lang = document.documentElement.lang.slice(0, 2);
+  const locale = (lang in consentStrings ? lang : 'en') as Locale;
+  const s = consentStrings[locale];
+
+  const policyLink = `<a href="${getCookiePolicyPath(locale)}">${s.more}</a>`;
+
+  function apply() {
+    const detail = {
+      analytics: CookieConsent.acceptedCategory('analytics'),
+      marketing: CookieConsent.acceptedCategory('marketing'),
+    };
+    window.dispatchEvent(new CustomEvent('ahl:consent', { detail }));
+  }
+
+  // Record of the choice. Sent after apply(), so a visitor who rejected is recorded without cookies.
+  function record() {
+    (window as any).posthog?.capture('cookie_consent', {
+      consent_id: CookieConsent.getCookie('consentId'),
+      analytics: CookieConsent.acceptedCategory('analytics'),
+      marketing: CookieConsent.acceptedCategory('marketing'),
+    });
+  }
+
+  CookieConsent.run({
+    guiOptions: {
+      consentModal: { layout: 'box', position: 'bottom left', equalWeightButtons: true },
+    },
+    categories: {
+      necessary: { enabled: true, readOnly: true },
+      analytics: {
+        autoClear: { cookies: [{ name: /^_ga/ }, { name: '_gid' }, { name: /^ph_/ }] },
+      },
+      marketing: {
+        autoClear: { cookies: [{ name: /^_fb/ }, { name: /^_tt/ }, { name: /^_gcl/ }] },
+      },
+    },
+    onFirstConsent: record,
+    onConsent: apply,
+    onChange: ({ changedCategories }) => {
+      apply();
+      record();
+      // Scripts that already ran cannot be unloaded, so reload after a withdrawal.
+      if (changedCategories.some((c) => !CookieConsent.acceptedCategory(c))) {
+        setTimeout(() => window.location.reload(), 300);
+      }
+    },
+    language: {
+      default: locale,
+      translations: {
+        [locale]: {
+          consentModal: {
+            description: `${s.body} ${policyLink}`,
+            acceptAllBtn: s.bannerAccept,
+            acceptNecessaryBtn: s.bannerReject,
+            showPreferencesBtn: s.choose,
+          },
+          preferencesModal: {
+            title: s.settings,
+            acceptAllBtn: s.accept,
+            acceptNecessaryBtn: s.reject,
+            savePreferencesBtn: s.save,
+            closeIconLabel: s.close,
+            sections: [
+              { title: s.necessary, description: s.necessaryBody, linkedCategory: 'necessary' },
+              { title: s.analytics, description: s.analyticsBody, linkedCategory: 'analytics' },
+              { title: s.marketing, description: s.marketingBody, linkedCategory: 'marketing' },
+              { description: policyLink },
+            ],
+          },
+        },
+      },
+    },
+  });
+</script>
+
+<style is:global>
+  /* The library ships its own look. These rules replace it with each section's fonts, colours and buttons. */
+  #cc-main {
+    --cc-font-family: var(--font-body, system-ui, sans-serif);
+    --ck-bg: var(--bg, #fbfaf7);
+    --ck-ink: var(--text, #1c1a17);
+    --ck-line: rgba(28, 26, 23, 0.14);
+    --ck-fill: var(--ck-ink);
+    --ck-on-fill: var(--ck-bg);
+    --ck-btn-radius: 999px;
+  }
+  body[data-brand='breakup-reset'] #cc-main {
+    --cc-font-family: var(--br-font-ui);
+    --ck-bg: var(--br-color-surface);
+    --ck-ink: var(--br-color-ink);
+    --ck-line: var(--br-color-border-strong);
+    --ck-fill: var(--br-color-primary);
+    --ck-on-fill: var(--br-color-on-dark);
+  }
+  body.studio-wall #cc-main {
+    --cc-font-family: var(--wall-type);
+    --ck-bg: var(--slip);
+    --ck-ink: var(--wall-ink);
+    --ck-line: var(--wall-ink);
+    --ck-fill: var(--wall-ink);
+    --ck-on-fill: var(--slip);
+    --ck-btn-radius: 8px;
+  }
+  #cc-main {
+    --cc-bg: var(--ck-bg);
+    --cc-primary-color: var(--ck-ink);
+    --cc-secondary-color: var(--ck-ink);
+    --cc-link-color: var(--ck-ink);
+    --cc-modal-border-radius: 18px;
+    --cc-btn-border-radius: var(--ck-btn-radius);
+    --cc-btn-primary-bg: var(--ck-fill);
+    --cc-btn-primary-border-color: var(--ck-fill);
+    --cc-btn-primary-color: var(--ck-on-fill);
+    --cc-btn-primary-hover-bg: var(--ck-ink);
+    --cc-btn-primary-hover-border-color: var(--ck-ink);
+    --cc-btn-primary-hover-color: var(--ck-bg);
+    --cc-btn-secondary-bg: transparent;
+    --cc-btn-secondary-border-color: var(--ck-line);
+    --cc-btn-secondary-color: var(--ck-ink);
+    --cc-btn-secondary-hover-bg: transparent;
+    --cc-btn-secondary-hover-border-color: var(--ck-ink);
+    --cc-btn-secondary-hover-color: var(--ck-ink);
+    --cc-separator-border-color: var(--ck-line);
+    --cc-cookie-category-block-bg: transparent;
+    --cc-cookie-category-block-border: var(--ck-line);
+    --cc-cookie-category-block-hover-bg: transparent;
+    --cc-cookie-category-block-hover-border: var(--ck-ink);
+    --cc-toggle-on-bg: var(--ck-fill);
+    --cc-toggle-on-knob-bg: var(--ck-bg);
+    --cc-footer-bg: var(--ck-bg);
+    --cc-footer-border-color: var(--ck-line);
+  }
+  #cc-main .cm {
+    max-width: 23rem;
+    border: 1px solid var(--ck-line);
+    box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.45);
+  }
+  #cc-main .cm__texts {
+    padding: 18px 20px 0;
+  }
+  #cc-main .cm__desc {
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ck-ink);
+  }
+  #cc-main .cm__btns {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 20px 18px;
+    border: 0;
+  }
+  #cc-main .cm__btn-group {
+    display: contents;
+  }
+  #cc-main .cm__btn-group .cm__btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 40px;
+    margin: 0;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  #cc-main .cm__btn[data-role='show'] {
+    flex: 0 0 auto;
+    background: none;
+    border-color: transparent;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #cc-main .cm__desc a {
+    white-space: nowrap;
+  }
+  #cc-main .pm__section,
+  #cc-main .pm__section--toggle .pm__section-title {
+    border-radius: 14px;
+  }
+  /* On phones the library stacks everything into a tall block; keep one compact row instead. */
+  @media screen and (max-width: 640px) {
+    /* !important because the library's own phone rules use it. */
+    #cc-main .cm__btns {
+      flex-direction: row !important;
+      border-top: 0 !important;
+    }
+    #cc-main .cm__texts {
+      padding-inline: 0;
+    }
+    #cc-main .cm__btn-group {
+      display: contents !important;
+    }
+    #cc-main .cm__btns .cm__btn {
+      flex: 1 1 0 !important;
+      margin: 0 !important;
+    }
+    #cc-main .cm__btns .cm__btn[data-role='show'] {
+      flex: 0 0 auto !important;
+    }
+  }
+  .cookie-settings-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>

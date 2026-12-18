@@ -1,0 +1,44 @@
+---
+// Google tag for container GTM-W5FTJTJ2. Render it first inside <head>, once per page.
+// gtm.js is not requested until the visitor accepts analytics or advertising cookies (see ConsentBanner).
+interface Props {
+  disabled?: boolean;
+}
+
+const { disabled = false } = Astro.props;
+---
+
+{
+  !disabled && (
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+      });
+      (function () {
+        var loaded = false;
+        window.addEventListener('ahl:consent', function (e) {
+          var analytics = e.detail.analytics ? 'granted' : 'denied';
+          var marketing = e.detail.marketing ? 'granted' : 'denied';
+          gtag('consent', 'update', {
+            ad_storage: marketing,
+            ad_user_data: marketing,
+            ad_personalization: marketing,
+            analytics_storage: analytics,
+          });
+          if (loaded || (!e.detail.analytics && !e.detail.marketing)) return;
+          loaded = true;
+          gtag('js', new Date());
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-W5FTJTJ2';
+          document.head.appendChild(s);
+        });
+      })();
+    </script>
+  )
+}

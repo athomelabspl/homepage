@@ -19,6 +19,8 @@ if (disabled || (!metaPixelId && !tiktokPixelId)) {
   metaPixelId && (
     <>
       <script is:inline define:vars={{ metaPixelId }}>
+        window.addEventListener('ahl:consent', function (ev) {
+        if (!ev.detail.marketing) return;
         !(function (f, b, e, v, n, t, s) {
           if (f.fbq) return;
           n = f.fbq = function () {
@@ -42,18 +44,12 @@ if (disabled || (!metaPixelId && !tiktokPixelId)) {
           'script',
           'https://connect.facebook.net/en_US/fbevents.js'
         );
+        if (window.__metaStarted) return;
+        window.__metaStarted = true;
         fbq('init', metaPixelId);
         fbq('track', 'PageView');
+        });
       </script>
-      <noscript>
-        <img
-          height="1"
-          width="1"
-          style="display:none"
-          alt=""
-          src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
-        />
-      </noscript>
     </>
   )
 }
@@ -61,6 +57,9 @@ if (disabled || (!metaPixelId && !tiktokPixelId)) {
 {
   tiktokPixelId && (
     <script is:inline define:vars={{ tiktokPixelId }}>
+      window.addEventListener('ahl:consent', function (ev) {
+      if (!ev.detail.marketing || window.__tiktokStarted) return;
+      window.__tiktokStarted = true;
       !(function (w, d, t) {
         w.TiktokAnalyticsObject = t;
         var ttq = (w[t] = w[t] || []);
@@ -118,6 +117,7 @@ if (disabled || (!metaPixelId && !tiktokPixelId)) {
         ttq.load(tiktokPixelId);
         ttq.page();
       })(window, document, 'ttq');
+      });
     </script>
   )
 }

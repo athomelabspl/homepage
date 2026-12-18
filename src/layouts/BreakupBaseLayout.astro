@@ -10,6 +10,8 @@ import '../styles/breakup/site.css';
 import Canonical from '../components/seo/Canonical.astro';
 import Analytics from '../components/Analytics.astro';
 import MarketingPixels from '../components/MarketingPixels.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import GoogleTag from '../components/GoogleTag.astro';
 import type { BrandConfig } from '../config/brands';
 
 interface Props {
@@ -42,6 +44,7 @@ const deepLink = brand.stores?.deepLinkScheme;
 <!doctype html>
 <html lang={lang}>
   <head>
+    <GoogleTag disabled={disableAnalytics} />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
@@ -106,5 +109,6 @@ const deepLink = brand.stores?.deepLinkScheme;
         })();
       </script>
     )}
+    <ConsentBanner />
   </body>
 </html>

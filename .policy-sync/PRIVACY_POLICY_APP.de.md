@@ -1,6 +1,6 @@
 | Feld | Angabe |
 |---|---|
-| **Letzte Aktualisierung** | 18. November 2026 |
+| **Letzte Aktualisierung** | 18. Dezember 2026 |
 
 ## 1. Allgemeine Informationen
 
@@ -11,6 +11,8 @@
 Der Verantwortliche ist Verantwortlicher für Ihre personenbezogenen Daten in Bezug auf die Daten, die Sie freiwillig in der App angeben, oder die im Rahmen der Nutzung der App verarbeitet werden.
 
 Sofern der Verantwortliche eine*n Datenschutzbeauftragte*n (DSB) benennt, werden die Kontaktdaten des DSB in einer Aktualisierung dieser Richtlinie angegeben. Zum im Dokumentkopf genannten Zeitpunkt erfolgt die Kontaktaufnahme in Angelegenheiten personenbezogener Daten über die oben angegebene E-Mail-Adresse.
+
+Auf unserer Website erfasst PostHog Seitenaufrufe, Klicks und Ladezeiten ohne Cookies. Wenn du Analyse-Cookies akzeptierst, zeichnet es auch deinen Besuch auf, einschließlich Scrollen und dessen, was auf dem Bildschirm war. Cookies auf unserer Website beschreibt die [Cookie-Richtlinie](https://athomelabs.eu/cookies/de/).
 
 ---
 

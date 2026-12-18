@@ -1,6 +1,6 @@
 | Pole | Szczegóły |
 |---|---|
-| **Data ostatniej aktualizacji** | 18 listopada 2026 |
+| **Data ostatniej aktualizacji** | 18 grudnia 2026 |
 
 ## 1. Informacje ogólne
 
@@ -11,6 +11,8 @@
 Administrator jest Administratorem Twoich danych osobowych w zakresie danych, które podajesz dobrowolnie w aplikacji lub które są przetwarzane w trakcie korzystania z aplikacji.
 
 Jeżeli Administrator wyznaczy Inspektora Ochrony Danych (IOD), dane kontaktowe IOD zostaną podane w aktualizacji niniejszej polityki. Na dzień wskazany w nagłówku dokumentu kontakt w sprawach danych osobowych odbywa się poprzez adres e-mail podany powyżej.
+
+Na naszej stronie internetowej PostHog rejestruje odsłony, kliknięcia i szybkość ładowania bez plików cookie. Jeśli zaakceptujesz analityczne pliki cookie, nagrywa też Twoją wizytę, w tym przewijanie i to, co było na ekranie. Pliki cookie na naszej stronie internetowej opisuje [polityka cookie](https://athomelabs.eu/cookies/pl/).
 
 ---
 

@@ -1,6 +1,6 @@
 | Campo | Detalle |
 |---|---|
-| **Última actualización** | 18 de noviembre de 2026 |
+| **Última actualización** | 18 de diciembre de 2026 |
 
 ## 1. Información general
 
@@ -11,6 +11,8 @@
 El Responsable es el responsable del tratamiento de sus datos personales en lo que respecta a los datos que usted facilita voluntariamente en la aplicación o que se tratan durante el uso de la aplicación.
 
 Si el Responsable designa un Delegado de Protección de Datos (DPD), sus datos de contacto se indicarán en una actualización de esta política. En la fecha indicada en el encabezado del documento, los asuntos relativos a datos personales se gestionan a través del correo electrónico indicado arriba.
+
+En nuestro sitio web, PostHog registra las páginas vistas, los clics y la velocidad de carga sin cookies. Si aceptas las cookies de analítica, también graba tu visita, incluido el desplazamiento y lo que aparecía en pantalla. Las cookies de nuestro sitio web se describen en la [política de cookies](https://athomelabs.eu/cookies/es/).
 
 ---
 

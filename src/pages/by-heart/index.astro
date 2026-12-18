@@ -8,8 +8,6 @@ const recentPosts = (await getCollection('by-heart-blog'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
-const fontLink =
-  'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap';
 ---
 
 <ByHeartAppLayout
@@ -17,7 +15,6 @@ const fontLink =
   description="By Heart turns attention into a daily habit. A private, single-player app that learns what your partner needs, then gives you ideas worth trying, things worth learning about them, and small insights along the way."
   bodyClass="home"
 >
-  <link rel="stylesheet" href={fontLink} slot="head" />
   <ByHeartOpenGraph
     title="By Heart"
     description="By Heart turns attention into a daily habit. A private, single-player app that learns what your partner needs, then gives you ideas worth trying, things worth learning about them, and small insights along the way."

@@ -1,0 +1,31 @@
+---
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import Hreflang from '../../components/seo/Hreflang.astro';
+import { LOCALES, type Locale } from '../../config/locales';
+import { cookiePolicy, getCookiePolicyPath } from '../../config/cookie-policy';
+
+// /cookies/ is English, /cookies/{locale}/ are the translations.
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale: locale === 'en' ? undefined : locale } }));
+}
+
+const locale = (Astro.params.locale ?? 'en') as Locale;
+const policy = cookiePolicy[locale];
+const hreflangPaths = Object.fromEntries(LOCALES.map((l) => [l, getCookiePolicyPath(l)]));
+---
+
+<StudioLayout title={policy.title} description={policy.description} lang={locale}>
+  <Hreflang paths={hreflangPaths} slot="head" />
+  <h1>{policy.title}</h1>
+  <Fragment set:html={policy.html} />
+</StudioLayout>
+
+<style is:global>
+  main p,
+  main ul {
+    margin-bottom: 1rem;
+  }
+  main h2 {
+    margin: 2rem 0 0.5rem;
+  }
+</style>

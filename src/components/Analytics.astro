@@ -26,5 +26,13 @@ if (disabled || !analytics?.enabled || !analytics.posthogProjectKey) {
     api_host: host,
     defaults: '2026-01-30',
     person_profiles: 'identified_only',
+    // Cookieless until the visitor accepts analytics cookies. The PostHog project must have
+    // "cookieless tracking" enabled, or it discards these events.
+    cookieless_mode: 'on_reject',
+    opt_out_capturing_by_default: true,
+  });
+  window.addEventListener('ahl:consent', function (e) {
+    if (e.detail.analytics) posthog.opt_in_capturing({ captureEventName: false });
+    else posthog.opt_out_capturing();
   });
 </script>

@@ -3,14 +3,16 @@ import BaseLayout from './BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { brands } from '../config/brands';
+import type { Locale } from '../config/locales';
 
 interface Props {
   title: string;
   description: string;
   bodyClass?: string;
+  lang?: Locale;
 }
 
-const { title, description, bodyClass = 'page' } = Astro.props;
+const { title, description, bodyClass = 'page', lang = 'en' } = Astro.props;
 const brand = brands.studio;
 ---
 
@@ -19,7 +21,9 @@ const brand = brands.studio;
   description={description}
   brand={brand}
   bodyClass={bodyClass}
+  lang={lang}
 >
+  <slot name="head" slot="head" />
   <div class="layout">
     <div class="site-chrome">
       <SiteHeader brand={brand} homeHref="/" />
@@ -28,7 +32,7 @@ const brand = brands.studio;
       <main>
         <slot />
       </main>
-      <SiteFooter brand={brand} />
+      <SiteFooter brand={brand} locale={lang} />
     </div>
   </div>
 </BaseLayout>

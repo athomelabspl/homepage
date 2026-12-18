@@ -1,6 +1,6 @@
 | Field | Detail |
 |---|---|
-| **Last updated** | November 18, 2026 |
+| **Last updated** | December 18, 2026 |
 
 ## 1. General information
 
@@ -11,6 +11,8 @@
 The Controller is the controller of your personal data with regard to the data you provide voluntarily in the app or that is processed while you use the app.
 
 If the Controller appoints a Data Protection Officer (DPO), the DPO’s contact details will be provided in an update to this policy. As of the date indicated in the document header, personal data matters are handled via the e-mail address provided above.
+
+On our website, PostHog records page views, clicks and page loading speed without cookies. If you accept analytics cookies, it also records your visit, including scrolling and a replay of what was on screen. Cookies on our website are described in the [cookie policy](https://athomelabs.eu/cookies/).
 
 ---
 

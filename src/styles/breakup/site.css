@@ -468,8 +468,8 @@ html{scrollbar-color:var(--br-color-border-strong) transparent}
 .site-footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 40px;padding-block:64px 40px}
 .site-footer .word{grid-column:1 / -1;font:400 clamp(32px,11cqi,136px)/.9 var(--br-font-text);letter-spacing:-.045em;color:#33443A;user-select:none;white-space:nowrap}
 .site-footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
-.site-footer a{font:500 var(--br-text-sm)/18px var(--br-font-ui);display:inline-flex;align-items:center;min-height:var(--br-hit-min);color:var(--br-color-on-dark-muted);transition:color var(--br-dur-hover) var(--br-ease-out)}
-@media (hover:hover){.site-footer a:hover{color:var(--br-color-on-dark)}}
+.site-footer a,.site-footer nav .cookie-settings-link{text-decoration:none;font:500 var(--br-text-sm)/18px var(--br-font-ui);display:inline-flex;align-items:center;min-height:var(--br-hit-min);color:var(--br-color-on-dark-muted);transition:color var(--br-dur-hover) var(--br-ease-out)}
+@media (hover:hover){.site-footer a:hover,.site-footer nav .cookie-settings-link:hover{color:var(--br-color-on-dark)}}
 .site-footer a:focus-visible{outline-color:var(--br-color-primary-light)}
 .site-footer a[aria-current=page]{color:var(--br-color-on-dark);text-decoration:underline;text-underline-offset:4px}
 .site-footer .copy{font:400 var(--br-text-sm)/18px var(--br-font-ui);color:var(--br-color-on-dark-subtle)}

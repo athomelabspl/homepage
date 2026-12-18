@@ -6,6 +6,8 @@
 
 The Controller is the controller of your personal data with regard to the data you provide voluntarily in the app or that is processed while you use the app.
 
+Cookies on our website are described in the [cookie policy](https://athomelabs.eu/cookies/).
+
 ---
 
 ## 2. What data we process

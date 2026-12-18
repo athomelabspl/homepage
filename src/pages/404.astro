@@ -2,20 +2,19 @@
 import '../styles/global.css';
 import '../styles/studio-wall.css';
 import BellScribble from '../components/studio/BellScribble.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import GoogleTag from '../components/GoogleTag.astro';
 
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
+    <GoogleTag />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Page not found</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&family=Roboto:wght@400;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="/fonts/site.css" />
   </head>
   <body data-brand="studio">
     <script is:inline>
@@ -105,5 +104,6 @@ import BellScribble from '../components/studio/BellScribble.astro';
         }
       }
     </script>
+    <ConsentBanner />
   </body>
 </html>

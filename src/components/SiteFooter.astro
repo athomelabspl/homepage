@@ -1,17 +1,23 @@
 ---
 import type { BrandConfig } from '../config/brands';
+import type { Locale } from '../config/locales';
+import { consentStrings } from '../config/consent-strings';
+import { cookiePolicy, getCookiePolicyPath } from '../config/cookie-policy';
 
 interface Props {
   brand: BrandConfig;
   showStudioLink?: boolean;
+  locale?: Locale;
 }
 
-const { brand, showStudioLink = false } = Astro.props;
+const { brand, showStudioLink = false, locale = 'en' } = Astro.props;
 ---
 
 <footer class="site-footer">
   <span>© 2026 CommunicateIT</span>
   <a href="mailto:athomelabs.studio@gmail.com">athomelabs.studio@gmail.com</a>
+  <a href={getCookiePolicyPath(locale)}>{cookiePolicy[locale].title}</a>
+  <button type="button" class="cookie-settings-link" data-cc="show-preferencesModal">{consentStrings[locale].settings}</button>
   {
     showStudioLink && (
       <a href="/" class="studio-escape">
