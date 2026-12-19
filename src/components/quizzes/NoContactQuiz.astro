@@ -14,6 +14,7 @@ import FAQPageSchema from '../../components/seo/FAQPageSchema.astro';
 import BreakupFaq from '../breakup/BreakupFaq.astro';
 import PhosphorIcon from '../../components/icons/PhosphorIcon.astro';
 import { brands } from '../../config/brands';
+import { getBreakupPlayStoreUrl, storePlacements } from '../../utils/storeLinks';
 import { getNoContactQuizCopy, noContactImages } from '../../config/quizzes/no-contact';
 import { OG_LOCALE_MAP, ogLocaleAlternate, type QuizLocale } from '../../config/quizzes/shared';
 import {
@@ -28,6 +29,13 @@ interface Props {
 const { locale } = Astro.props;
 const copy = getNoContactQuizCopy(locale);
 const brand = brands['breakup-reset'];
+// BreakupHeader's store-link script swaps this in on Android phones.
+const androidUrl = getBreakupPlayStoreUrl(storePlacements.quizNoContact);
+// In some languages the footer link is a download link; in others it goes to the blog.
+const footerStoreAttrs =
+  copy.related.footerHref === copy.downloadUrl
+    ? { 'data-store-link': true, 'data-ios': copy.downloadUrl, 'data-android': androidUrl }
+    : {};
 const { landingIllustration, resultImages } = noContactImages;
 const chrome = getBreakupChrome(locale);
 
@@ -323,6 +331,9 @@ const announceQuestionsB = copy.questionsPathB.map((_, index) =>
         </p>
         <a
           href={copy.downloadUrl}
+          data-store-link
+          data-ios={copy.downloadUrl}
+          data-android={androidUrl}
           class="fc-btn fc-btn--primary fc-btn--cta"
           id="fc-download"
         >
@@ -344,7 +355,7 @@ const announceQuestionsB = copy.questionsPathB.map((_, index) =>
         }
       </ul>
       <p class="fc-related-back">
-        <a href={copy.related.footerHref}>{copy.related.footerLabel}</a>
+        <a href={copy.related.footerHref} {...footerStoreAttrs}>{copy.related.footerLabel}</a>
       </p>
     </nav>
 

@@ -1,4 +1,5 @@
 import { brands } from '../config/brands';
+import { setPlayStoreUtm } from './playReferrer';
 
 /** Stable placement ids for Play Console / analytics breakdowns. */
 export const storePlacements = {
@@ -44,8 +45,9 @@ function isAppStoreUrl(url: string): boolean {
 
 /**
  * Attach acquisition tracking to a store / CTA URL.
- * - Play Store: standard UTM params (+ `source` mirrored to utm_content)
- * - Other URLs (waitlist, App Store): `source` only
+ * - Play Store: UTM params, plain (Play Console) and inside `referrer` (the app's install attribution)
+ * - App Store: plain UTM params
+ * - Other URLs (waitlist): `source` only
  */
 export function withStoreTracking(
   url: string,
@@ -53,7 +55,9 @@ export function withStoreTracking(
 ): string {
   const parsed = new URL(url);
 
-  if (isPlayStoreUrl(url) || isAppStoreUrl(url)) {
+  if (isPlayStoreUrl(url)) {
+    setPlayStoreUtm(parsed, { ...DEFAULT_UTM, utm_content: content });
+  } else if (isAppStoreUrl(url)) {
     parsed.searchParams.set('utm_source', DEFAULT_UTM.utm_source);
     parsed.searchParams.set('utm_medium', DEFAULT_UTM.utm_medium);
     parsed.searchParams.set('utm_campaign', DEFAULT_UTM.utm_campaign);
