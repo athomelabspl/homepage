@@ -45,6 +45,15 @@ const hreflangPaths = marketingLandingHreflangPaths();
 const site = 'https://athomelabs.eu';
 const pageUrl = `${site}${hreflangPaths[locale]}`;
 const ogTitle = `${copy.title} | ${brand.name}`;
+// Share image, 1200 x 630 (public/breakup-reset/og). Polish shows the journal: its sky screenshot is in English.
+const ogImageAlt = {
+  en: 'Breakup Reset logo next to two app screens: What helps right now? and Your sky, with 6 of 13 constellations found',
+  de: 'Logo von Breakup Reset neben zwei App-Bildschirmen: Was hilft gerade? und Dein Himmel mit 6 von 13 gefundenen Sternbildern',
+  es: 'Logo de Breakup Reset junto a dos pantallas de la app: ¿Qué te ayuda ahora mismo? y Tu cielo, con 6 de 13 constelaciones encontradas',
+  fr: "Logo de Breakup Reset à côté de deux écrans de l'appli : Qu'est-ce qui t'aide, là, maintenant ? et Ton ciel, avec 6 constellations trouvées sur 13",
+  pl: 'Logo Breakup Reset obok dwóch ekranów aplikacji: Co mogłoby Ci teraz pomóc? oraz Dziennik',
+  pt: 'Logo do Breakup Reset ao lado de duas telas do app: O que ajuda agora? e Seu céu, com 6 de 13 constelações encontradas',
+}[L];
 
 // Store buttons (tracked).
 const heroIos = getBreakupDownloadUrl(storePlacements.homeHeroIos);
@@ -90,6 +99,10 @@ const arrow = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true
       title={ogTitle}
       description={copy.description}
       url={pageUrl}
+      image={`/breakup-reset/og/landing-${L}.jpg`}
+      imageWidth={1200}
+      imageHeight={630}
+      imageAlt={ogImageAlt}
       locale={chrome.ogLocale}
       localeAlternates={chrome.ogLocaleAlternates}
     />

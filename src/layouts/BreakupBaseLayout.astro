@@ -1,8 +1,9 @@
 ---
-// Breakup Reset reskin: the document shell. A copy of BaseLayout.astro with exactly two differences:
+// Breakup Reset reskin: the document shell. A copy of BaseLayout.astro with exactly three differences:
 //   1. it loads the Breakup stylesheets (src/styles/breakup/*) instead of global.css, so the studio and By Heart
 //      pages are untouched and no old Breakup rules leak in;
-//   2. fonts are self-hosted (public/breakup-reset/fonts), so there is no Google Fonts request.
+//   2. fonts are self-hosted (public/breakup-reset/fonts), so there is no Google Fonts request;
+//   3. it also credits the visit's source on App Store links (BaseLayout only serves the studio and By Heart now).
 // Everything else (title format, canonical, smart app banner, analytics, pixels, Play referrer script) is
 // identical to BaseLayout.astro. If BaseLayout's head or that script changes, make the same change here.
 import '../styles/breakup/fonts.css';
@@ -70,8 +71,10 @@ const deepLink = brand.stores?.deepLinkScheme;
 
     {brand.id === 'breakup-reset' && (
       <script>
+        import { creditVisitSourceOnAppStoreLinks } from '../utils/appStoreCampaign';
         import { creditVisitSourceOnPlayLinks } from '../utils/playReferrer';
         creditVisitSourceOnPlayLinks();
+        creditVisitSourceOnAppStoreLinks();
       </script>
     )}
     <ConsentBanner />

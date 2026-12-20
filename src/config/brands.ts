@@ -24,7 +24,7 @@ export interface BrandConfig {
     tiktokPixelId?: string;
   };
   stores?: {
-    ios: { appId?: string; url?: string };
+    ios: { appId?: string; url?: string; providerToken?: string };
     android: { packageId: string; url?: string };
     deepLinkScheme: string;
   };
@@ -74,7 +74,11 @@ export const brands: Record<BrandId, BrandConfig> = {
     stores: {
       ios: {
         appId: '6782842737',
-        url: 'https://apps.apple.com/pl/app/breakup-reset/id6782842737',
+        // No country in the link: Apple sends each visitor to their own storefront.
+        url: 'https://apps.apple.com/app/breakup-reset/id6782842737',
+        // App Store Connect provider token (`pt`, digits only). While empty, links carry no pt, ct or mt.
+        // To find it: Apps > Breakup Reset > Analytics > Acquisition > Campaigns > + (the number after pt= in the link).
+        providerToken: '',
       },
       android: {
         packageId: 'com.breakupreset',

@@ -1,4 +1,5 @@
 import { brands } from '../config/brands';
+import { toCampaignToken } from './appStoreCampaign';
 import { setPlayStoreUtm } from './playReferrer';
 
 /** Stable placement ids for Play Console / analytics breakdowns. */
@@ -46,7 +47,8 @@ function isAppStoreUrl(url: string): boolean {
 /**
  * Attach acquisition tracking to a store / CTA URL.
  * - Play Store: UTM params, plain (Play Console) and inside `referrer` (the app's install attribution)
- * - App Store: plain UTM params
+ * - App Store: `pt`, `ct` (the placement) and `mt` for App Store Connect, once the provider token is set in
+ *   brands.ts; plain UTM params for our own click analytics (Apple ignores them)
  * - Other URLs (waitlist): `source` only
  */
 export function withStoreTracking(
@@ -58,6 +60,12 @@ export function withStoreTracking(
   if (isPlayStoreUrl(url)) {
     setPlayStoreUtm(parsed, { ...DEFAULT_UTM, utm_content: content });
   } else if (isAppStoreUrl(url)) {
+    const providerToken = brands['breakup-reset'].stores?.ios.providerToken;
+    if (providerToken) {
+      parsed.searchParams.set('pt', providerToken);
+      parsed.searchParams.set('ct', toCampaignToken(content));
+      parsed.searchParams.set('mt', '8');
+    }
     parsed.searchParams.set('utm_source', DEFAULT_UTM.utm_source);
     parsed.searchParams.set('utm_medium', DEFAULT_UTM.utm_medium);
     parsed.searchParams.set('utm_campaign', DEFAULT_UTM.utm_campaign);

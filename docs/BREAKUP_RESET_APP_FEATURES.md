@@ -1,6 +1,6 @@
 # Breakup Reset — App features reference (content marketing)
 
-**Purpose:** Factual feature inventory for website copy, blog articles, launch materials, and CTAs. Sourced from the mobile app repo (`../breakup/`) as of June 2026.
+**Purpose:** Factual feature inventory for website copy, blog articles, launch materials, and CTAs. Sourced from the mobile app repo (`../breakup/`) as of June 2026. Progress, milestones, and points were checked again in December 2026 (app 1.1.1).
 
 **Related docs**
 
@@ -47,7 +47,7 @@ Breakup Reset is a calm daily companion for life after a breakup: a short quiz p
 | Tab | Screen | What the user does |
 |-----|--------|-------------------|
 | **Today** | `ChecklistScreen` | Daily hub: greeting, Today's Pulse, 3 challenges, stats, optional no-contact card, **“Help me right now”** |
-| **Progress** | `ProgressScreen` | Bamboo growth timeline, points, streaks, emotion history, challenge history |
+| **Progress** | `ProgressScreen` | Your sky (13 constellations), day streak, mood chart, challenge history |
 | **Journal** | `JournalScreen` | Prompted or freestyle writing; saved affirmations; device-only storage |
 | **Account** | `AccountScreen` | Profile, recovery type, language, notifications, no contact, donations, legal |
 
@@ -64,7 +64,6 @@ Breakup Reset is a calm daily companion for life after a breakup: a short quiz p
    - **Calm down first** → 3 guided breaths, then quiz
    - **Continue with your results** (returning guest who finished quiz)
    - **Log in**
-   - Bamboo watermark (`BambooLogoSvg`, transparent, no circle ring)
 
 2. **Quiz** (`QuizQuestionScreen.tsx`, `assets/data/recoveryQuiz.json`)
    - Step 1: your gender (Man / Woman / Non-binary / Skip)
@@ -174,16 +173,15 @@ Affirmation selection: personality + emotion + tone preferences; stored in daily
 | **Pool** | 200+ active challenges (Supabase); offline fallback: 3 starters |
 | **Selection** | Personality tags, journey day, completed one-time exclusions, repeat cooldown, user “don't show again,” adaptive selector |
 | **Categories** | **rebuilding**, **self-care**, **discovery**, **distraction** |
-| **Difficulty** | easy (10–15 pts), medium (15–25), hard (25–30); harder actions unlock over journey days |
+| **Difficulty** | easy, medium, hard; harder actions unlock over journey days |
 | **Types** | One-time (e.g. block number, delete photos) vs repeatable (walk, treat yourself) |
-| **Bonus** | +50 points when all 3 completed |
 | **After complete** | Optional journal reflection; rate repeatable challenges 1–5 stars |
 
 **Example challenge flavors:** walk, music break, declutter, social step, digital boundaries (unlock later).
 
 **Completion copy:** “One more step done.” / “That counts.” / “Small step, real progress.”
 
-**30-day framing:** UI shows “Day X of 30” as structure — **not** a promise to be “over it” in 30 days.
+**Day counter:** the daily welcome shows “Day X”, with no end day. The old “Day X of 30” is gone, so do not describe a 30-day program.
 
 ### 4. No-contact card (optional)
 
@@ -229,7 +227,7 @@ Opens support hub. De-emphasized on day 1. See § Crisis / in-the-moment support
 | **Framing** | Boundary for your peace, not punishment |
 | **Sync** | `no_contact_start_date` in user progress (cloud when logged in) |
 
-Timeline also celebrates no-contact at 7 and 14 days.
+Your sky also has a constellation for 7 days and one for 14 days of no contact.
 
 ---
 
@@ -276,38 +274,40 @@ Copy: **“Something different”** — “Small breaks that are not about your 
 
 ## Progress tab
 
-### Stats tracked
+### What the tab shows
 
-- Total points, day streak, days completed / **days showing up**
-- Days no contact (if tracking)
-- Challenge history (filterable by difficulty)
-- Emotion check-in color timeline
-- Recovery personality type
+- Three numbers: **Day streak**, **Challenges done**, **Constellations**
+- **Recent days:** a mood chart from the check-ins, with the selected day's mood and challenges
+- **Your sky:** the constellations found so far
+- Challenge history
 
-### Bamboo growth timeline
+**There are no points.** The app does not show or award them (`totalPoints` is a frozen legacy field). Do not mention points, scores, or bonuses.
 
-Milestones by **days with activity** (not perfection):
+### Your sky (constellations)
 
-| Days showing up | Stage |
-|-----------------|--------|
-| Start | Seed of Change |
-| 1 | Sprouting |
-| 5 | First Growth |
-| 9 | Nurturing |
-| 14 | Thriving |
-| 20 | Blooming |
-| 28 | Full Bloom |
+**13 constellations** on a sphere the user can turn. Each one lights up when a milestone is reached. This replaced the bamboo growth timeline. **Do not mention bamboo, a plant, or growth stages.**
 
-### Other timeline events
+Accounts created from **2026-11-26** on follow slower rules (v2). Older accounts keep v1, and nothing already found is taken away. Articles are read by new users, so describe v2, or use only the milestones that are the same in both.
 
-- First challenge, first full day (all 3 challenges)
-- Streaks: **3, 7, 14, 30** days (+25 / +50 / +100 point bonuses)
-- First journal entry, 10 journal entries
-- No contact 7 / 14 days
-- First 5-star challenge, three 5-star favorites
-- First hearted inspiration
+| Constellation | New accounts (v2) | Older accounts (v1) |
+|---------------|-------------------|---------------------|
+| Equuleus | Complete a challenge | Same |
+| Sagitta | Heart an inspiration on 3 different days | Heart an inspiration |
+| Corona Borealis | Give 5 challenges five stars | Give a challenge five stars |
+| Lyra | Write in the journal on 3 different days | Write a first journal note |
+| Triangulum | 3-day streak | Same |
+| Orion's Belt and Sword | Complete all 3 challenges on 3 different days | Complete all 3 challenges in one day |
+| Summer Triangle | Complete 10 challenges | Give 3 challenges five stars |
+| Delphinus | Write 10 journal notes | Same |
+| The Pleiades | 7-day streak | Same |
+| Ursa Minor | 7 days of no contact tracked in the app | 7 days of no contact |
+| Cygnus | 14-day streak | Same |
+| Phoenix | 14 days of no contact tracked in the app | 14 days of no contact |
+| Hercules | 30-day streak | Same |
 
-Copy: **“SMALL STEPS ADD UP”** — “Complete a challenge, write a note, or open the app. Every step counts.”
+A streak counts days in a row with a completed challenge.
+
+Copy: **“A new constellation has appeared in your sky.”** / “Another step toward feeling like yourself again.”
 
 ---
 
@@ -386,7 +386,7 @@ Breakup Reset is a self-help wellness tool, not medical care, therapy, or crisis
 
 - Today's Challenges
 - One more step done.
-- SMALL STEPS ADD UP
+- A new constellation has appeared in your sky.
 
 **No contact**
 
@@ -430,11 +430,12 @@ breakup/
   src/types/Journal.ts
   src/components/pulse/YourPulseSlot.tsx
   src/components/DailyWelcomeAndEmotionOverlay.tsx
-  src/components/common/BambooLogoSvg.tsx
   src/features/supportHub/SupportHub.tsx
   src/features/distraction/DistractionFlow.tsx
   src/components/support/BreathingFlowModal.tsx
-  src/components/GrowthTimeline.tsx
+  src/features/constellations/data.ts
+  src/features/constellations/ruleSet.ts
+  src/components/progressHub/
   src/utils/noContactUtils.ts
   src/utils/timelineDerivation.ts
   src/utils/journalMoods.ts
@@ -448,4 +449,5 @@ breakup/
 
 | Date | Change |
 |------|--------|
+| 2026-12-20 | Replaced the bamboo timeline with Your sky; removed points and the 30-day counter |
 | 2026-06-11 | Initial version from app repo analysis for homepage content marketing |
