@@ -2,25 +2,25 @@
 
 Checked 23 December 2026 against the `by-heart` repo at `6c64ee60`, by reading code. Nothing was run on a phone. No page wording was changed.
 
-## Needs a decision before release
+## Open items
 
-### 1. The daily check-in answer is sent to analytics
+### 1. Landing page sentence: changed
 
-The page says: "Your notes, your daily answers and the memories you save stay on your phone. We never receive them."
+It now says: "Your notes and the memories you save stay on your phone. We never receive them." The daily answers were dropped from it, because the app sends each check-in to PostHog (`daily_gate_completed`).
 
-The app sends each check-in to PostHog as `daily_gate_completed`, with the answer (`vibe_score`, 0 to 3), the follow-up chip (including "stressed" and "fighting"), whether they are seeing their partner, and the living arrangement.
+This holds only if session replay hides the notes, and that is not verified. The app's `PRE_RELEASE_CHECKLIST.md` says names and Notes answers shown as plain text are probably captured, and `ANALYTICS.md` says to treat replay as able to show text. To settle it: watch one recording from a real phone, then mask Notes and Today (`ReplayMask`) or turn replay off.
 
-- `src/store/useUserStore.ts`, `trackDailyGateCompleted(...)`
-- `src/services/analytics/featureTracks.ts`
-- I found no setting that turns analytics off.
+### 2. Privacy policy: proposed wording, not applied
 
-Notes and memories do stay on the phone. The privacy policy has the same problem: section 2.2 lists daily check-ins as "never transmitted to our servers".
+`PRIVACY_POLICY_PROPOSED.md` is the app's `docs/compliance/PRIVACY_POLICY_APP.md` with check-in answers, quiz results, relationship length and subscriptions added, and the "never transmitted" sentences corrected. Needed before launch. The app repo and `.policy-sync/` are unchanged, so the live policy still says check-ins are never sent and that there are no subscriptions.
 
-Options: change the app to stop sending the answer, or change the sentence on the page and in the policy. A shorter true sentence would be: "Your notes and the memories you save stay on your phone."
+Still open in that wording:
 
-### 2. The privacy policy says there are no subscriptions
-
-Policy section 2.4: "By Heart does not currently process in-app purchases or subscriptions." The app has a paywall with monthly and yearly plans and a 30-day free trial, and the page says "It'll be a monthly or yearly subscription." The page matches the app. The policy needs updating in the app repo before the store listing.
+- "All on-screen text and images are masked" (section 2.3) depends on the replay check above.
+- Sentry (error reports) and marketing email (Resend) are not in the policy.
+- Section 4 does not say whether deleting an account removes the PostHog data. The app removes it only if two PostHog variables are set on the server.
+- The "Last updated" date is written in `src/pages/by-heart/legal/privacy/index.astro`.
+- The site's copy has a cookie policy sentence that the app's file lacks. Keep it when copying the file to `.policy-sync/`.
 
 ## Matches the app
 
