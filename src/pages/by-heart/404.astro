@@ -1,0 +1,25 @@
+---
+// Netlify shows this for any missing address under /by-heart/ (see public/_redirects).
+import ByHeartLayout from '../../layouts/ByHeartLayout.astro';
+---
+
+<ByHeartLayout title="Page not found" description="We can't find that page.">
+  <meta name="robots" content="noindex" slot="head" />
+
+  <div class="byh-404-head" slot="header">
+    <h1>We can't find that page.</h1>
+    <p class="byh-lead">The link may be old, or the address mistyped.</p>
+  </div>
+
+  <div class="byh-wrap byh-404-links">
+    <a class="byh-btn" href="/by-heart/">Go to By Heart</a>
+    <a class="byh-link" href="/by-heart/blog/">Read the blog</a>
+  </div>
+</ByHeartLayout>
+
+<style is:global>
+  .byh-404-head { padding-block: 48px 80px; }
+  .byh-404-head h1 { font-size: clamp(36px, 5vw, 72px); }
+  .byh-404-head p { margin-top: 20px; }
+  .byh-404-links { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding-block: 64px 96px; }
+</style>

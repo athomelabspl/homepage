@@ -37,6 +37,9 @@
 /terms-of-service-pt/  /breakup-reset/legal/terms/pt/      301
 /terms-of-service-pl/  /breakup-reset/legal/terms/pl/      301
 
+# By Heart: any missing page under /by-heart/ shows the By Heart 404
+/by-heart/*    /by-heart/404/    404
+
 # Breakup Reset: any missing page under /breakup-reset/ shows the Breakup 404 (keep this the LAST line)
 /breakup-reset/*    /breakup-reset/404/    404
 

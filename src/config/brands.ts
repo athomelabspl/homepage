@@ -100,10 +100,10 @@ export const brands: Record<BrandId, BrandConfig> = {
     description:
       'A private, single-player app that helps you show up for the person you love — with ideas worth trying, things worth learning about them, and small insights along the way.',
     nav: [
-      { label: 'Home', href: '/by-heart/' },
+      { label: 'How it works', href: '/by-heart/#how' },
+      { label: 'Learn', href: '/by-heart/#learn' },
+      { label: 'Privacy', href: '/by-heart/#private' },
       { label: 'Blog', href: '/by-heart/blog/' },
-      { label: 'Privacy', href: '/by-heart/legal/privacy/' },
-      { label: 'Terms', href: '/by-heart/legal/terms/' },
     ],
     analytics: {
       posthogProjectKey: import.meta.env.PUBLIC_POSTHOG_BYHEART_KEY,
