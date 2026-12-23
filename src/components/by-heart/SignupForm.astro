@@ -1,0 +1,93 @@
+---
+import ComingSoon from './ComingSoon.astro';
+
+interface Props {
+  placement: 'hero' | 'end' | 'blog' | 'article';
+  endpoint: string;
+}
+
+const { placement, endpoint } = Astro.props;
+const stacked = placement === 'end' || placement === 'blog';
+const id = `byh-email-${placement}`;
+---
+
+<form class:list={['byh-signup', stacked ? 'byh-signup-stacked' : 'byh-signup-row', 'ph-no-capture']} method="post" novalidate data-endpoint={endpoint}>
+  {stacked && <label class="byh-signup-label" for={id}>Your email</label>}
+  <input
+    class="byh-input"
+    id={id}
+    name="email"
+    type="email"
+    required
+    autocomplete="email"
+    maxlength="254"
+    aria-label={stacked ? undefined : 'Your email'}
+    placeholder={stacked ? 'name@example.com' : 'Your email'}
+  />
+  <div class="byh-trap" aria-hidden="true">
+    <label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <button class="byh-btn" type="submit">Keep me posted</button>
+  <p class="byh-signup-status" role="status"></p>
+  <small class="byh-signup-small">We'll send launch news, plus the odd tip or offer. Unsubscribe any time. <a href="/by-heart/legal/privacy/">Privacy policy</a></small>
+</form>
+<noscript>
+  <style>.byh-signup { display: none !important; }</style>
+  <ComingSoon placement={placement} />
+</noscript>
+
+<script>
+  const BAD_EMAIL = "That email doesn't look right. Check it and try again.";
+  const FAILED = 'Something went wrong on our side. Try again in a minute.';
+
+  document.querySelectorAll<HTMLFormElement>('form.byh-signup').forEach((form) => {
+    const input = form.querySelector<HTMLInputElement>('input[name="email"]')!;
+    const trap = form.querySelector<HTMLInputElement>('input[name="website"]')!;
+    const status = form.querySelector<HTMLElement>('[role="status"]')!;
+    let sending = false;
+
+    const invalid = (bad: boolean) => input.setAttribute('aria-invalid', String(bad));
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sending) return;
+      status.textContent = '';
+      invalid(false);
+      if (!input.value.trim() || !input.validity.valid) {
+        status.textContent = BAD_EMAIL;
+        invalid(true);
+        input.focus();
+        return;
+      }
+      sending = true;
+      const abort = new AbortController();
+      const timer = setTimeout(() => abort.abort(), 10000);
+      try {
+        const reply = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: input.value.trim(), signup_page: location.pathname, website: trap.value }),
+          signal: abort.signal,
+        });
+        if (reply.status === 200) {
+          const strong = document.createElement('strong');
+          strong.textContent = 'Check your inbox.';
+          status.replaceChildren(strong, ' Tap the link we sent to confirm your spot.');
+          input.value = '';
+          // The page path only. Never the address.
+          (window as any).posthog?.capture('waitlist_submitted', { page: location.pathname });
+        } else if (reply.status === 400) {
+          status.textContent = BAD_EMAIL;
+          invalid(true);
+        } else {
+          status.textContent = FAILED;
+        }
+      } catch {
+        status.textContent = FAILED;
+      } finally {
+        clearTimeout(timer);
+        sending = false;
+      }
+    });
+  });
+</script>

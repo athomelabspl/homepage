@@ -1,0 +1,15 @@
+---
+// One component for all four signup spots. PUBLIC_BYHEART_WAITLIST_URL decides what is built:
+// without it, "coming soon" and a link; with it, the email form.
+import ComingSoon from './ComingSoon.astro';
+import SignupForm from './SignupForm.astro';
+
+interface Props {
+  placement: 'hero' | 'end' | 'blog' | 'article';
+}
+
+const { placement } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_BYHEART_WAITLIST_URL;
+---
+
+{endpoint ? <SignupForm placement={placement} endpoint={endpoint} /> : <ComingSoon placement={placement} />}

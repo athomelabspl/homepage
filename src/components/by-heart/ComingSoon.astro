@@ -1,0 +1,15 @@
+---
+interface Props {
+  placement: 'hero' | 'end' | 'blog' | 'article';
+}
+
+const { placement } = Astro.props;
+const [label, href] = placement === 'hero' || placement === 'end'
+  ? ['Read the blog', '/by-heart/blog/']
+  : ['See how it works', '/by-heart/#how'];
+---
+
+<div class="byh-comingsoon">
+  <p class="byh-soon">Coming soon to iPhone and Android.</p>
+  <a class="byh-btn" href={href}>{label}</a>
+</div>
