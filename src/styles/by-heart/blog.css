@@ -1,0 +1,44 @@
+/* Blog index. Sizes from the mock. */
+/* The heart is bigger than the petrol area, which cuts it off at the bottom edge. */
+.byh-header:has(.byh-blog-head) { overflow: clip; }
+.byh-blog-head { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .7fr); align-items: center; padding-block: 36px 72px; }
+.byh-blog-head h1 { font-size: clamp(40px, 5.4vw, 80px); }
+.byh-blog-head p { margin-top: 20px; text-wrap: balance; }
+.byh-blog-heart { margin-block: -20px -190px; pointer-events: none; }
+
+.byh-blog-list { padding-block: clamp(40px, 5vw, 72px) clamp(64px, 8vw, 120px); }
+.byh-topics { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px; }
+.byh-topics[hidden] { display: none; }
+.byh-topics button { min-height: 46px; padding: 0 20px; border: 1px solid #728589; border-radius: 23px; background: #fff; color: var(--ink); font: 600 16px Manrope, sans-serif; cursor: pointer; }
+.byh-topics button[aria-pressed='true'] { border-color: var(--petrol); background: var(--petrol); color: #fff; }
+
+.byh-posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
+.byh-post { display: block; overflow-wrap: anywhere; text-decoration: none; }
+.byh-post[hidden] { display: none; }
+.byh-post .byh-photo { margin-bottom: 18px; border-radius: 20px; }
+.byh-post h2 { font-size: 22px; line-height: 1.28; letter-spacing: -.01em; }
+.byh-post:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.byh-post-meta { color: var(--ink2); font-size: 15px; }
+.byh-post .byh-post-meta { margin-top: 8px; }
+.byh-post-dek, .byh-post-date { display: none; }
+
+.byh-post-lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; margin-bottom: clamp(0px, calc(6vw - 48px), 40px); }
+.byh-post-lead .byh-photo { margin: 0; border-radius: 28px; }
+.byh-post-lead h2 { font-size: clamp(27px, 2.7vw, 40px); line-height: 1.1; }
+.byh-post-lead .byh-post-dek { display: block; margin-top: 14px; color: var(--ink2); }
+.byh-post.byh-post-lead .byh-post-meta { margin-top: 16px; }
+.byh-post-lead .byh-post-date { display: inline; }
+
+.byh-blog-sign { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.byh-blog-sign h2 span { display: inline-block; }
+.byh-blog-sign .byh-lead { margin-top: 16px; }
+
+@media (max-width: 860px) {
+  .byh-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .byh-post-lead, .byh-blog-sign { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .byh-posts, .byh-blog-head { grid-template-columns: minmax(0, 1fr); }
+  .byh-blog-head { padding-bottom: 48px; }
+  .byh-blog-heart { display: none; }
+}

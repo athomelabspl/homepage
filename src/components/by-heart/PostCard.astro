@@ -1,0 +1,29 @@
+---
+// One post on the blog index. The first visible card is styled as the lead story (see blog.css),
+// which also shows the description and date.
+import type { CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
+import { postSlug } from '../../utils/blog';
+import { formatByHeartBlogDate } from '../../utils/byHeartBlog';
+
+interface Props {
+  post: CollectionEntry<'by-heart-blog'>;
+  lead?: boolean;
+  leadSizes: string;
+  cardSizes: string;
+}
+
+const { post, lead = false, leadSizes, cardSizes } = Astro.props;
+const { title, description, category, pubDate, cover } = post.data;
+---
+
+<a class:list={['byh-post', { 'byh-post-lead': lead }]} href={`/by-heart/blog/${postSlug(post.id)}/`} data-category={category}>
+  {cover && <Photo src={cover.src} alt="" ratio={3 / 2} sizes={lead ? leadSizes : cardSizes} eager={lead} />}
+  <div>
+    <h2>{title}</h2>
+    <p class="byh-post-dek">{description}</p>
+    <p class="byh-post-meta">
+      {category}<span class="byh-post-date">, <time datetime={pubDate.toISOString()}>{formatByHeartBlogDate(pubDate)}</time></span>
+    </p>
+  </div>
+</a>

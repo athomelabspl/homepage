@@ -1,48 +1,101 @@
 ---
-import ByHeartAppLayout from '../../../layouts/ByHeartAppLayout.astro';
-import ByHeartBlogCard from '../../../components/blog/ByHeartBlogCard.astro';
-import ByHeartOpenGraph from '../../../components/seo/ByHeartOpenGraph.astro';
 import { getCollection } from 'astro:content';
+import ByHeartLayout from '../../../layouts/ByHeartLayout.astro';
+import ByHeartOpenGraph from '../../../components/seo/ByHeartOpenGraph.astro';
+import Heart from '../../../components/by-heart/Heart.astro';
+import PostCard from '../../../components/by-heart/PostCard.astro';
+import Signup from '../../../components/by-heart/Signup.astro';
+import { sortPosts } from '../../../utils/byHeartBlog';
+import '../../../styles/by-heart/blog.css';
 
-const posts = (await getCollection('by-heart-blog')).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+const posts = sortPosts(await getCollection('by-heart-blog'));
+const categories = [...new Set(posts.map((post) => post.data.category))];
+const description = 'Short, practical writing on relationships, communication, and habits that last, from By Heart.';
+const signupOpen = Boolean(import.meta.env.PUBLIC_BYHEART_WAITLIST_URL);
 
+const leadSizes = '(max-width: 860px) 100vw, 55vw';
+const cardSizes = '(max-width: 600px) 100vw, (max-width: 860px) 50vw, 400px';
+
+// Photo credits, grouped by the library they come from.
+const libraries = new Map<string, Map<string, string>>();
+for (const { data: { cover } } of posts) {
+  if (!cover) continue;
+  const library = cover.source ?? 'Unsplash';
+  libraries.set(library, (libraries.get(library) ?? new Map()).set(cover.credit, cover.creditUrl));
+}
 ---
 
-<ByHeartAppLayout
-  title="Blog"
-  description="Short, practical writing on relationships, communication, and habits that last, from By Heart."
-  bodyClass="page"
->
-  <ByHeartOpenGraph
-    title="Blog"
-    description="Short, practical writing on relationships, communication, and habits that last, from By Heart."
-    slot="head"
-  />
+<ByHeartLayout title="Blog" description={description}>
+  <ByHeartOpenGraph title="Blog" description={description} slot="head" />
 
-  <div class="byh-blog-header">
-    <div class="byh-eyebrow">Blog</div>
-    <h1>Notes on staying close</h1>
-    <p>Short, practical writing on relationships, communication, and habits that last.</p>
+  <div class="byh-blog-head" slot="header">
+    <div>
+      <h1>Notes on staying close</h1>
+      <p class="byh-lead">Short, practical writing on relationships, communication and habits that last.</p>
+    </div>
+    <div class="byh-blog-heart"><Heart arrive glow /></div>
   </div>
 
-  {
-    posts.length === 0 ? (
-      <p class="byh-blog-empty">No articles yet. Check back soon.</p>
-    ) : (
-      <div class="byh-blog-grid">
-        {posts.map((post) => (
-          <ByHeartBlogCard
-            id={post.id}
-            title={post.data.title}
-            description={post.data.description}
-            pubDate={post.data.pubDate}
-            body={post.body}
-            cover={post.data.cover}
-          />
-        ))}
+  <div class="byh-blog-list">
+    <div class="byh-wrap">
+      {posts.length === 0 ? (
+        <p>No articles yet. Check back soon.</p>
+      ) : (
+        <>
+          <div class="byh-topics" role="group" aria-label="Topics" hidden>
+            {['All', ...categories].map((name, i) => (
+              <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>
+            ))}
+          </div>
+          <div class="byh-posts" data-lead-sizes={leadSizes} data-card-sizes={cardSizes}>
+            {posts.map((post, i) => <PostCard post={post} lead={i === 0} leadSizes={leadSizes} cardSizes={cardSizes} />)}
+          </div>
+        </>
+      )}
+    </div>
+  </div>
+
+  <section class="byh-section byh-petrol">
+    <div class="byh-wrap byh-blog-sign">
+      <div>
+        <h2><span>Be a better partner,</span> <span>day by day.</span></h2>
+        <p class="byh-lead">By Heart is a private app that helps you show the person you love how much you care, with three small ideas a day.{signupOpen && ' Coming soon to iPhone and Android.'}</p>
       </div>
-    )
+      <Signup placement="blog" />
+    </div>
+  </section>
+
+  <Fragment slot="credits">
+    {[...libraries].map(([library, people]) => (
+      <span class="byh-credit">
+        Photos on {library}: {[...people].map(([name, url], i) => (
+          <>{i > 0 && ', '}<a href={url} rel="noopener noreferrer" target="_blank">{name}</a></>
+        ))}.{' '}
+      </span>
+    ))}
+  </Fragment>
+</ByHeartLayout>
+
+<script>
+  const topics = document.querySelector<HTMLElement>('.byh-topics');
+  const list = document.querySelector<HTMLElement>('.byh-posts');
+  if (topics && list) {
+    const cards = [...list.querySelectorAll<HTMLElement>('.byh-post')];
+    const buttons = [...topics.querySelectorAll('button')];
+    topics.hidden = false;
+    buttons.forEach((button, b) =>
+      button.addEventListener('click', () => {
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        let lead = true;
+        for (const card of cards) {
+          const show = b === 0 || card.dataset.category === button.textContent;
+          card.hidden = !show;
+          card.classList.toggle('byh-post-lead', show && lead);
+          const photo = card.querySelector('img');
+          if (photo?.srcset) photo.sizes = (show && lead ? list.dataset.leadSizes : list.dataset.cardSizes)!;
+          if (show) lead = false;
+        }
+      }),
+    );
   }
-</ByHeartAppLayout>
+</script>
