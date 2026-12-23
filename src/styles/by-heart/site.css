@@ -127,6 +127,8 @@
 .byh-footer-owner { margin-right: auto; }
 .byh-footer-credits { flex-basis: 100%; font-size: 14px; }
 
+.byh-photo { width: 100%; height: auto; object-fit: cover; }
+
 /* Heart */
 .byh-heart { display: block; width: 100%; height: auto; overflow: visible; }
 
