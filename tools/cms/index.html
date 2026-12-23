@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>By Heart editor</title>
+<style>
+  :root { --bg:#fbfaf7; --side:#f1eee8; --line:#e2ded6; --text:#1c1a17; --muted:#77726a; --accent:#0c8c7e; --warn:#a4491f; }
+  * { box-sizing: border-box; }
+  body { margin:0; height:100vh; display:grid; grid-template-columns:300px 1fr; font:14px/1.45 system-ui,sans-serif; color:var(--text); background:var(--bg); }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  button { background:#fff; border:1px solid var(--line); border-radius:6px; padding:6px 12px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  input, select, textarea { width:100%; background:#fff; border:1px solid var(--line); border-radius:6px; padding:8px 10px; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  aside { background:var(--side); border-right:1px solid var(--line); overflow:auto; padding:14px 10px; min-height:0; }
+  aside h2 { font-size:12px; color:var(--muted); margin:18px 8px 6px; font-weight:600; }
+  .item { display:block; width:100%; text-align:left; background:none; border:1px solid transparent; padding:8px; margin-bottom:2px; }
+  .item.on { background:#fff; border-color:var(--line); }
+  .item small { display:block; color:var(--muted); margin-top:2px; }
+  main { display:flex; flex-direction:column; min-width:0; min-height:0; }
+  header { display:flex; gap:8px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header .status { flex:1; color:var(--muted); min-width:160px; }
+  header .status.bad { color:var(--warn); }
+  .panes { flex:1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); min-height:0; }
+  .panes.write { grid-template-columns:minmax(0,860px); justify-content:center; }
+  .panes.write iframe { display:none; }
+  .panes.read { grid-template-columns:1fr; }
+  .panes.read form { display:none; }
+  form { overflow:auto; padding:16px 20px 60px; min-height:0; }
+  iframe { width:100%; height:100%; border:0; border-left:1px solid var(--line); background:var(--bg); }
+  label { display:block; font-weight:600; margin:14px 0 4px; }
+  label span { font-weight:400; color:var(--muted); margin-left:6px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  textarea { resize:vertical; }
+  #body { font:17px/1.7 Georgia,serif; padding:16px 18px; resize:none; overflow:hidden; min-height:300px; }
+  #summary, #note { font:15px/1.6 Georgia,serif; }
+  #note { background:#fff8e6; }
+  .tools { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; position:sticky; top:-16px; background:var(--bg); padding:8px 0; }
+  details { margin-top:16px; border-top:1px solid var(--line); padding-top:10px; }
+  summary { cursor:pointer; font-weight:600; }
+  .faq { border:1px solid var(--line); border-radius:8px; padding:10px; margin:10px 0; }
+  .faq input { margin-bottom:6px; font-weight:600; }
+  #problems { color:var(--warn); margin:12px 0 0; padding-left:18px; }
+  .empty { margin:auto; color:var(--muted); }
+  [hidden] { display:none !important; }
+  @media (max-width:900px) { body { grid-template-columns:220px 1fr; } .panes, .panes.write { grid-template-columns:1fr; } iframe { display:none; } .panes.read iframe { display:block; } }
+</style>
+</head>
+<body>
+<aside>
+  <input id="search" type="search" placeholder="Search titles" aria-label="Search titles">
+  <div id="list"></div>
+</aside>
+<main>
+  <header>
+    <div class="status" id="status" role="status">Pick an article on the left.</div>
+    <select id="view" aria-label="Layout" style="width:auto">
+      <option value="">Write and preview</option><option value="write">Write only</option><option value="read">Preview only</option>
+    </select>
+    <button id="move" hidden></button>
+    <button id="save" class="primary" disabled>Save (Ctrl+S)</button>
+  </header>
+  <div class="panes" id="panes" hidden>
+    <form id="form" autocomplete="off">
+      <label for="note">Notes for Claude <span>private, never published</span></label>
+      <textarea id="note" rows="2" placeholder="e.g. too long, add the story about..."></textarea>
+      <ul id="problems"></ul>
+      <label for="title">Title <span id="titleCount"></span></label>
+      <input id="title">
+      <label for="description">Description <span id="descriptionCount"></span></label>
+      <textarea id="description" rows="2"></textarea>
+      <div class="row">
+        <div><label for="pubDate">Publish date</label><input id="pubDate" type="date"></div>
+        <div><label for="category">Category</label><input id="category" list="categories"><datalist id="categories"></datalist></div>
+      </div>
+      <label for="summary">Key takeaways <span>one per line, starting with "- "</span></label>
+      <textarea id="summary" rows="6"></textarea>
+      <label for="body">Article <span id="words"></span></label>
+      <div class="tools">
+        <button type="button" data-wrap="**">Bold (Ctrl+B)</button>
+        <button type="button" data-wrap="_">Italic (Ctrl+I)</button>
+        <button type="button" data-line="## ">Heading</button>
+        <button type="button" data-line="### ">Subheading</button>
+        <button type="button" data-line="- ">List</button>
+        <button type="button" data-line="> ">Quote</button>
+        <button type="button" id="link">Link (Ctrl+K)</button>
+        <select id="internal" aria-label="Link to another article" style="width:auto;max-width:220px"></select>
+      </div>
+      <textarea id="body" spellcheck="true"></textarea>
+      <details>
+        <summary>Questions and answers (<span id="faqCount">0</span>)</summary>
+        <div id="faq"></div>
+        <button type="button" id="addFaq">Add a question</button>
+      </details>
+    </form>
+    <iframe id="preview" title="Preview" sandbox="allow-same-origin"></iframe>
+  </div>
+  <p class="empty" id="empty">No article open.</p>
+</main>
+
+<script type="module">
+import { marked } from '/marked.js';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const today = new Date().toLocaleDateString('sv');
+let articles = [], current = null, dirty = false;
+
+async function api(url, payload) {
+  const res = await fetch(url, payload && { method:'POST', headers:{ 'X-CMS':'1', 'Content-Type':'application/json' }, body:JSON.stringify(payload) });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.error);
+  return json;
+}
+function say(text, bad) { $('status').textContent = text; $('status').classList.toggle('bad', Boolean(bad)); }
+function setDirty(value) { dirty = value; $('save').disabled = !value; document.title = (value ? '• ' : '') + 'By Heart editor'; }
+
+function state(a) {
+  if (a.place === 'draft') return 'Proposal';
+  if (a.git === '??') return 'In blog folder, not committed';
+  if (a.git.trim()) return 'Has changes not committed';
+  return a.pubDate > today ? 'Committed, dated ahead' : 'Published';
+}
+
+function renderList() {
+  const term = $('search').value.toLowerCase();
+  const group = (place, heading) => {
+    const items = articles.filter((a) => a.place === place && a.title.toLowerCase().includes(term));
+    if (place === 'blog') items.reverse();
+    return `<h2>${heading} (${items.length})</h2>` + items.map((a) => `
+      <button class="item ${current && current.slug === a.slug && current.place === a.place ? 'on' : ''}" data-place="${a.place}" data-slug="${a.slug}">
+        ${esc(a.title)}<small>${esc(a.pubDate.slice(0, 10))} · ${state(a)}${a.note ? ' · has a note' : ''}</small>
+      </button>`).join('');
+  };
+  $('list').innerHTML = group('draft', 'Proposals') + group('blog', 'Blog');
+}
+async function refreshList() { articles = await api('/api/articles'); renderList(); }
+
+async function open(place, slug) {
+  if (dirty && !confirm('Discard your unsaved changes?')) return;
+  try { show(await api(`/api/article/${place}/${slug}`)); say(current.place === 'draft' ? 'Proposal. Not on the website.' : 'In the blog folder. Edits go live after commit and push.'); }
+  catch (error) { say(error.message, true); }
+}
+
+function show(article) {
+  current = article;
+  const d = article.data;
+  $('panes').hidden = false; $('empty').hidden = true;
+  $('title').value = d.title ?? ''; $('description').value = d.description ?? '';
+  $('pubDate').value = String(d.pubDate ?? '').slice(0, 10); $('category').value = d.category ?? '';
+  $('summary').value = article.summary; $('body').value = article.body; $('note').value = article.note;
+  $('faq').innerHTML = ''; (d.faq ?? []).forEach(addFaq);
+  $('move').hidden = !(article.place === 'draft' || article.isNew);
+  $('move').textContent = article.place === 'draft' ? 'Approve: move to blog' : 'Move back to proposals';
+  $('categories').innerHTML = [...new Set(articles.map((a) => a.category).filter(Boolean))].map((c) => `<option value="${esc(c)}">`).join('');
+  $('internal').innerHTML = '<option value="">Link to an article…</option>' + articles.filter((a) => a.slug !== article.slug)
+    .map((a) => `<option value="${a.slug}">${a.place === 'draft' ? '(proposal) ' : ''}${esc(a.title)}</option>`).join('');
+  setDirty(false); renderList(); update(); $('form').scrollTop = 0;
+}
+
+function addFaq(item = { question:'', answer:'' }) {
+  const box = document.createElement('div');
+  box.className = 'faq';
+  box.innerHTML = '<input aria-label="Question" placeholder="Question"><textarea aria-label="Answer" placeholder="Answer" rows="3"></textarea><button type="button">Remove</button>';
+  box.querySelector('input').value = item.question;
+  box.querySelector('textarea').value = item.answer;
+  box.dataset.elaboration = item.elaboration ?? '';
+  box.querySelector('button').onclick = () => { box.remove(); setDirty(true); update(); };
+  $('faq').append(box);
+}
+
+function collect() {
+  const data = { ...current.data, title:$('title').value, description:$('description').value };
+  // Keep the original date text when the day is unchanged.
+  if (String(current.data.pubDate ?? '').slice(0, 10) !== $('pubDate').value) data.pubDate = $('pubDate').value;
+  if ($('category').value || 'category' in current.data) data.category = $('category').value;
+  const faq = [...$('faq').children].map((box) => ({
+    question: box.querySelector('input').value, answer: box.querySelector('textarea').value,
+    ...(box.dataset.elaboration && { elaboration: box.dataset.elaboration }),
+  })).filter((f) => f.question.trim() || f.answer.trim());
+  if (faq.length) data.faq = faq; else delete data.faq;
+  return { data, summary:$('summary').value, body:$('body').value, note:$('note').value, version:current.version };
+}
+
+function problems({ data, body }) {
+  const found = [];
+  for (const [, slug] of body.matchAll(/\]\(\/by-heart\/blog\/([a-z0-9-]+)\/?\)/g)) {
+    const target = articles.find((a) => a.slug === slug && a.place === 'blog');
+    if (!target) found.push(`Links to "${slug}", which is not in the blog yet.`);
+    else if (target.pubDate.slice(0, 10) > String(data.pubDate).slice(0, 10)) found.push(`Links to "${slug}", which is dated later than this article.`);
+  }
+  if (!data.cover?.src) found.push('No cover image yet.');
+  if (body.includes('\u2014') || $('summary').value.includes('\u2014')) found.push('Contains a long dash.');
+  return found;
+}
+
+let timer;
+function update() {
+  const payload = collect();
+  $('body').style.height = 'auto'; const scroll = $('form').scrollTop;
+  $('body').style.height = `${$('body').scrollHeight + 4}px`; $('form').scrollTop = scroll;
+  $('words').textContent = `${payload.body.split(/\s+/).filter(Boolean).length} words`;
+  $('titleCount').textContent = `${payload.data.title.length} characters, about 60 show in Google`;
+  $('descriptionCount').textContent = `${payload.data.description.length} characters, about 155 show in Google`;
+  $('faqCount').textContent = $('faq').children.length;
+  $('problems').innerHTML = problems(payload).map((p) => `<li>${esc(p)}</li>`).join('');
+  clearTimeout(timer); timer = setTimeout(() => preview(payload), 200);
+}
+
+function preview({ data, summary, body }) {
+  const figures = body.replace(/<BlogFigure[\s\S]*?\/>/g, (tag) => {
+    const src = tag.match(/src:\s*'([^']+)'/)?.[1];
+    return src ? `<figure><img src="${src}" alt="" style="max-width:100%;border-radius:12px"></figure>` : '';
+  });
+  const faq = (data.faq ?? []).map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('');
+  const html = `<div class="byh-article-page"><article class="byh-article"><header class="byh-article-header">
+    <div class="byh-eyebrow">${esc(data.category)}</div><h1>${esc(data.title)}</h1><p class="byh-article-dek">${esc(data.description)}</p></header>
+    ${data.cover?.src ? `<img src="${esc(data.cover.src)}" alt="" style="width:100%;border-radius:16px">` : ''}
+    <div class="byh-article-body">${summary.trim() ? `<div class="ai-summary"><h2>Key takeaways</h2>${marked.parse(summary)}</div>` : ''}${marked.parse(figures)}
+    ${faq ? `<h2>Frequently asked questions</h2>${faq}` : ''}</div></article></div>`;
+  const doc = $('preview').contentDocument;
+  if (!doc.getElementById('root')) {
+    doc.open();
+    doc.write('<!doctype html><link rel="stylesheet" href="/fonts/site.css"><link rel="stylesheet" href="/styles/global.css"><body data-brand="by-heart" class="page"><div id="root"></div>');
+    doc.close();
+    doc.addEventListener('click', (e) => e.target.closest('a') && e.preventDefault());
+  }
+  doc.getElementById('root').innerHTML = html;
+}
+
+// execCommand keeps Ctrl+Z working in the text box.
+function insert(text, selectFrom, selectLength) {
+  const box = $('body'), start = box.selectionStart;
+  box.focus();
+  document.execCommand('insertText', false, text);
+  if (selectFrom !== undefined) box.setSelectionRange(start + selectFrom, start + selectFrom + selectLength);
+}
+const selected = () => $('body').value.slice($('body').selectionStart, $('body').selectionEnd);
+function wrap(mark) { const s = selected() || 'text'; insert(`${mark}${s}${mark}`, mark.length, s.length); }
+function prefix(mark) {
+  const box = $('body');
+  const from = box.value.lastIndexOf('\n', box.selectionStart - 1) + 1;
+  let to = box.value.indexOf('\n', box.selectionEnd);
+  if (to < 0) to = box.value.length;
+  box.setSelectionRange(from, to);
+  insert(box.value.slice(from, to).split('\n').map((l) => mark + l.replace(/^(#{1,6} |- |> )/, '')).join('\n'));
+}
+function link(url = 'https://') { const s = selected() || 'link text'; insert(`[${s}](${url})`, s.length + 3, url.length); }
+
+async function save() {
+  if (!current || !dirty) return;
+  try {
+    const saved = await api(`/api/article/${current.place}/${current.slug}`, collect());
+    current = saved; setDirty(false); await refreshList(); update();
+    say(`Saved at ${new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })}.`);
+  } catch (error) { say(error.message, true); }
+}
+
+$('move').onclick = async () => {
+  if (dirty) return say('Save your changes first.', true);
+  const toBlog = current.place === 'draft';
+  const warning = problems(collect()).join('\n');
+  if (toBlog && !confirm(`Move this into the blog folder? It will appear on the website after the next commit and push, whatever its date.${warning ? '\n\n' + warning : ''}`)) return;
+  try {
+    const moved = await api(`/api/move/${current.place}/${current.slug}`, {});
+    await refreshList(); show(moved); say(toBlog ? 'Moved to the blog folder. Not live until committed and pushed.' : 'Back in proposals.');
+  } catch (error) { say(error.message, true); }
+};
+$('save').onclick = save;
+$('list').onclick = (e) => { const b = e.target.closest('.item'); if (b) open(b.dataset.place, b.dataset.slug); };
+$('search').oninput = renderList;
+$('form').oninput = (e) => { if (e.target.id !== 'internal') { setDirty(true); update(); } };
+$('form').onsubmit = (e) => e.preventDefault();
+$('addFaq').onclick = () => { addFaq(); setDirty(true); update(); };
+document.querySelectorAll('[data-wrap]').forEach((b) => b.onclick = () => wrap(b.dataset.wrap));
+document.querySelectorAll('[data-line]').forEach((b) => b.onclick = () => prefix(b.dataset.line));
+$('link').onclick = () => link();
+$('internal').onchange = (e) => { if (e.target.value) link(`/by-heart/blog/${e.target.value}/`); e.target.value = ''; };
+$('view').onchange = (e) => { $('panes').className = `panes ${e.target.value}`; if (current) update(); };
+addEventListener('keydown', (e) => {
+  if (!(e.ctrlKey || e.metaKey)) return;
+  const key = e.key.toLowerCase();
+  if (key === 's') { e.preventDefault(); save(); }
+  if (document.activeElement !== $('body')) return;
+  if (key === 'b') { e.preventDefault(); wrap('**'); }
+  if (key === 'i') { e.preventDefault(); wrap('_'); }
+  if (key === 'k') { e.preventDefault(); link(); }
+});
+addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
+// Picks up files changed outside the editor when you come back to the tab.
+addEventListener('focus', async () => {
+  await refreshList();
+  if (current && !dirty) {
+    try {
+      const fresh = await api(`/api/article/${current.place}/${current.slug}`);
+      if (fresh.version !== current.version) { show(fresh); say('Reloaded: this file changed outside the editor.'); }
+    } catch (error) { say(error.message, true); }
+  }
+});
+refreshList().catch((error) => say(error.message, true));
+</script>
+</body>
+</html>

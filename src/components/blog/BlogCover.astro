@@ -5,6 +5,7 @@ export interface BlogCoverData {
   credit: string;
   creditUrl: string;
   photoUrl: string;
+  source?: string;
 }
 
 interface Props {
@@ -30,6 +31,6 @@ const { cover } = Astro.props;
       {cover.credit}
     </a>
     on
-    <a href={cover.photoUrl} rel="noopener noreferrer" target="_blank">Unsplash</a>
+    <a href={cover.photoUrl} rel="noopener noreferrer" target="_blank">{cover.source ?? 'Unsplash'}</a>
   </figcaption>
 </figure>

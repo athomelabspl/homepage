@@ -14,6 +14,8 @@ const coverSchema = z.object({
   credit: z.string(),
   creditUrl: z.string().url(),
   photoUrl: z.string().url(),
+  /** Photo library named in the caption. Leave out for Unsplash. */
+  source: z.string().optional(),
 });
 
 const breakupBlog = defineCollection({

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "cms": "node tools/cms/server.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.13",
@@ -17,5 +18,8 @@
     "marked": "^15.0.12",
     "vanilla-cookieconsent": "^3.3.1",
     "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "js-yaml": "^4.2.0"
   }
 }
