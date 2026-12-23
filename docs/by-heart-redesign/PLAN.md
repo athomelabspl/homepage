@@ -1,6 +1,6 @@
 # By Heart redesign: implementation plan
 
-Written 23 December 2026. Status: planned, not started.
+Written 23 December 2026. Status: built (T00 to T10, and T11's local checks), not released. Waiting for the owner's go-ahead. See CLAIMS_CHECK.md first. The saved baseline is from 23 December, so Breakup Reset posts published since then make `verify.mjs` report changed pages.
 
 This moves the approved By Heart mock onto the real site (`/by-heart/**`). Work through the tickets in order, one commit per ticket. A ticket is finished when every box in its "Done when" list is ticked.
 
