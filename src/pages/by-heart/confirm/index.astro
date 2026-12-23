@@ -2,6 +2,7 @@
 // Where the link in a "confirm your email" message lands. Opening the page changes nothing (mail
 // scanners open every link); the button posts the token to the marketing-confirm function.
 import ByHeartLayout from '../../../layouts/ByHeartLayout.astro';
+import Heart from '../../../components/by-heart/Heart.astro';
 
 const endpoint =
   import.meta.env.PUBLIC_BYHEART_CONFIRM_URL ||
@@ -14,25 +15,43 @@ const endpoint =
     <meta name="referrer" content="no-referrer" />
   </Fragment>
 
-  <div class="byh-confirm-head" slot="header">
-    <h1 data-title>Confirm your email</h1>
-    <p class="byh-lead" data-text>One more tap and you're on the list.</p>
-  </div>
-
-  <div class="byh-wrap byh-confirm-actions" data-endpoint={endpoint}>
-    <button class="byh-btn" type="button" data-confirm hidden>Confirm my email</button>
-    <a class="byh-link" href="/by-heart/" data-home hidden>Go to By Heart</a>
-    <p role="status" data-status></p>
-    <noscript><p>Turn on JavaScript to confirm your email.</p></noscript>
+  <div class="byh-confirm" slot="header" data-endpoint={endpoint} data-state="ready">
+    <div class="byh-confirm-copy">
+      <h1 data-title>One more tap</h1>
+      <p class="byh-lead" data-text>Confirm your email and we’ll send you news from By Heart, plus the odd tip or offer.</p>
+      <div class="byh-confirm-actions">
+        <button class="byh-btn" type="button" data-confirm hidden>Confirm my email</button>
+        <a class="byh-btn" href="/by-heart/blog/" data-next hidden>Read the blog</a>
+        <a class="byh-confirm-home" href="/by-heart/" data-home hidden>Go to By Heart</a>
+      </div>
+      <p class="byh-confirm-status" role="status" data-status></p>
+      <noscript><p>Turn on JavaScript to confirm your email.</p></noscript>
+    </div>
+    <div class="byh-confirm-heart" data-heart><Heart glow arrive /></div>
   </div>
 </ByHeartLayout>
 
 <style is:global>
-  .byh-confirm-head { padding-block: 48px 80px; }
-  .byh-confirm-head h1 { font-size: clamp(36px, 5vw, 72px); }
-  .byh-confirm-head p { margin-top: 20px; }
-  .byh-confirm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding-block: 64px 96px; }
-  .byh-confirm-actions [hidden] { display: none; }
+  /* The petrol area fills the screen: there is nothing under it but the footer. */
+  .byh-page:has(.byh-confirm) > .byh-header { flex: 1 0 auto; overflow: clip; }
+  .byh-page:has(.byh-confirm) > main { flex: 0; }
+  .byh-confirm { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 6vw, 100px); padding-block: clamp(40px, 8vh, 96px) clamp(72px, 12vh, 136px); }
+  .byh-confirm h1 { font-size: clamp(42px, 6vw, 88px); }
+  .byh-confirm .byh-lead { max-width: 36ch; margin-top: 24px; }
+  .byh-confirm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
+  .byh-confirm [hidden] { display: none; }
+  .byh-confirm-home { padding-block: 10px; font-weight: 600; text-underline-offset: 5px; }
+  .byh-page .byh-confirm-status { margin-top: 16px; color: #fff; font-weight: 600; }
+  .byh-confirm-heart { width: min(100%, 460px); justify-self: end; }
+  /* Faint until confirmed; then it lights up. */
+  .byh-confirm-heart .byh-heart { opacity: .45; transition: opacity .5s ease-out; }
+  .byh-confirm-heart .byh-heart image { opacity: 0; }
+  .byh-confirm[data-state='done'] .byh-heart { opacity: 1; }
+  .byh-confirm[data-state='done'] .byh-heart image { opacity: .45; }
+  @media (max-width: 800px) {
+    .byh-confirm { grid-template-columns: minmax(0, 1fr); padding-block: 24px 72px; }
+    .byh-confirm-heart { order: -1; width: min(52%, 220px); justify-self: start; }
+  }
 </style>
 
 <script>
@@ -41,6 +60,8 @@ const endpoint =
   const text = document.querySelector<HTMLElement>('[data-text]')!;
   const button = root.querySelector<HTMLButtonElement>('[data-confirm]')!;
   const home = root.querySelector<HTMLAnchorElement>('[data-home]')!;
+  const next = root.querySelector<HTMLAnchorElement>('[data-next]')!;
+  const heart = root.querySelector<HTMLElement>('[data-heart]')!;
   const status = root.querySelector<HTMLElement>('[data-status]')!;
 
   const token = new URLSearchParams(location.search).get('token')?.trim();
@@ -52,11 +73,12 @@ const endpoint =
     text.textContent = message;
     button.hidden = true;
     home.hidden = false;
+    next.hidden = false;
     title.tabIndex = -1;
     title.focus();
   };
   const expired = () =>
-    finish('This link has expired', "If you already used it, you're on the list. If not, it is too old to work: sign up again for a new one.");
+    finish('This link has expired', "If you already used it, you’re on the list. If not, it is too old to work: sign up again for a new one.");
 
   if (!token) {
     expired();
@@ -71,7 +93,12 @@ const endpoint =
           headers: { Accept: 'application/json' },
           signal: AbortSignal.timeout(10000),
         });
-        if (reply.status === 200) return finish("You're on the list", 'Thanks for confirming. You can close this page.');
+        if (reply.status === 200) {
+          root.dataset.state = 'done';
+          // Put back in place, the heart's pieces arrive again.
+          heart.replaceChildren(...heart.children);
+          return finish('You’re on the list', 'Thanks for confirming. You’re on the list for By Heart emails.');
+        }
         if (reply.status === 400 || reply.status === 404 || reply.status === 410) return expired();
         throw new Error(String(reply.status));
       } catch {
