@@ -2,6 +2,7 @@
 import ByHeartLayout from '../../layouts/ByHeartLayout.astro';
 import ByHeartOpenGraph from '../../components/seo/ByHeartOpenGraph.astro';
 import Heart from '../../components/by-heart/Heart.astro';
+import HeroHeart from '../../components/by-heart/landing/HeroHeart.astro';
 import Signup from '../../components/by-heart/Signup.astro';
 import Worry from '../../components/by-heart/landing/Worry.astro';
 import Try from '../../components/by-heart/landing/Try.astro';
@@ -25,7 +26,7 @@ const signupOpen = Boolean(import.meta.env.PUBLIC_BYHEART_WAITLIST_URL);
       {signupOpen && <p class="byh-hero-soon">Coming soon. A single-player way to a better relationship.</p>}
       <Signup placement="hero" />
     </div>
-    <div class="byh-hero-heart"><Heart arrive glow /></div>
+    <div class="byh-hero-heart"><HeroHeart /></div>
   </div>
 
   <Worry />

@@ -5,23 +5,69 @@ import { notes } from './notes';
 const [first] = notes;
 ---
 
+{/* ph-no-capture: analytics must never record the partner's name, which ends up in the idea text. */}
 <section class="byh-section" id="how">
-  <div class="byh-wrap byh-try">
+  <div class="byh-wrap byh-try ph-no-capture">
     <div>
       <h2>Remember the little things.</h2>
-      <p class="byh-lead">You already know plenty about the person you love. The hard part is thinking of it on a busy Wednesday. Save a detail once, and it comes back as something you can do.</p>
-      <ul class="byh-notes" aria-label="Notes about your partner">
+      <p class="byh-lead">You already know plenty about the person you love. The hard part is thinking of it on a busy Wednesday. Save a detail once, and it comes back as something you can do.<span class="byh-needs-js"> Try one.</span></p>
+      <div class="byh-notes" role="group" aria-label="Notes about your partner">
         {notes.map((note, i) => (
-          <li class:list={['byh-note', { 'byh-note-picked': i === 0 }]}>
+          <button type="button" class="byh-note" data-note={i} aria-pressed={i === 0 ? 'true' : 'false'}>
             <NoteArt id={note.id} />{note.label}
-          </li>
+          </button>
         ))}
-      </ul>
+      </div>
     </div>
     <div class="byh-stage">
-      <p class="byh-stage-noted">You noted: {first.detail}</p>
-      <div class="byh-card"><p class="byh-idea">{first.idea.replace('{n}', 'Alex')}</p></div>
+      <label class="byh-stage-label byh-needs-js">
+        Your partner’s first name
+        <input class="byh-input" data-who value="Alex" maxlength="18" autocomplete="off" />
+      </label>
+      <p class="byh-stage-noted">You noted: <span data-detail>{first.detail}</span></p>
+      <div class="byh-card"><p class="byh-idea" data-idea>{first.idea.replace('{n}', 'Alex')}</p></div>
       <p class="byh-stage-small">These are real ideas from the app, with made-up details.</p>
+      <p class="byh-sr" role="status" data-announce></p>
     </div>
   </div>
 </section>
+<noscript><style>.byh-needs-js { display: none !important; }</style></noscript>
+
+<script>
+  import { notes } from './notes';
+
+  const demo = document.querySelector<HTMLElement>('.byh-try');
+  if (demo) {
+    const buttons = demo.querySelectorAll<HTMLButtonElement>('[data-note]');
+    const who = demo.querySelector<HTMLInputElement>('[data-who]')!;
+    const detail = demo.querySelector<HTMLElement>('[data-detail]')!;
+    const idea = demo.querySelector<HTMLElement>('[data-idea]')!;
+    const announce = demo.querySelector<HTMLElement>('[data-announce]')!;
+    let picked = 0;
+    let pause: ReturnType<typeof setTimeout>;
+
+    // textContent only: what the visitor types is never read as HTML, stored or sent.
+    const show = () => {
+      const note = notes[picked];
+      detail.textContent = note.detail;
+      idea.textContent = note.idea.split('{n}').join(who.value.trim() || 'your partner');
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === picked)));
+      // Screen readers hear the idea once typing stops, not on every letter.
+      clearTimeout(pause);
+      pause = setTimeout(() => (announce.textContent = idea.textContent), 700);
+    };
+
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        picked = Number(button.dataset.note);
+        show();
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          idea.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        }
+      }),
+    );
+    who.addEventListener('input', show);
+    // A reload can restore what was typed, so draw from the field once.
+    if (who.value !== 'Alex') show();
+  }
+</script>

@@ -32,18 +32,21 @@
 /* "Remember the little things." */
 .byh-try { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .byh-try .byh-lead { margin: 20px 0 28px; color: var(--ink2); }
-.byh-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.byh-note { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px; border: 1px solid var(--stroke); border-radius: 20px; background: #fff; color: var(--ink); font: 600 16px/22px Manrope, sans-serif; text-align: left; }
+.byh-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.byh-note { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px; border: 1px solid var(--stroke); border-radius: 20px; background: #fff; color: var(--ink); font: 600 16px/22px Manrope, sans-serif; text-align: left; cursor: pointer; transition: background-color .2s, border-color .2s, transform .16s ease-out; }
+.byh-note:active { transform: scale(.98); }
 .byh-note-art { width: 60px; height: 60px; }
 .byh-note-art g { transition: opacity .35s; }
-.byh-art-saved, .byh-note-picked .byh-art-unsaved { opacity: 0; }
-.byh-note-picked .byh-art-saved { opacity: 1; }
-.byh-note-picked { border-color: #0B8C80; background: var(--sel); }
+.byh-art-saved, .byh-note[aria-pressed='true'] .byh-art-unsaved { opacity: 0; }
+.byh-note[aria-pressed='true'] .byh-art-saved { opacity: 1; }
+.byh-note[aria-pressed='true'] { border-color: #0B8C80; background: var(--sel); }
 .byh-stage { position: relative; display: grid; align-content: center; gap: 18px; min-height: 460px; overflow: hidden; padding: clamp(24px, 3.4vw, 48px); border-radius: 36px; background: var(--petrol); }
+.byh-stage-label { display: block; color: #fff; font-weight: 600; font-size: 16px; }
+.byh-stage-label .byh-input { display: block; margin-top: 8px; }
 .byh-page .byh-stage-noted { color: var(--lit); font-weight: 500; font-size: 18px; line-height: 26px; }
 .byh-page .byh-stage-small { color: var(--on); font-size: 16px; }
 .byh-card { padding: 28px; border: 1px solid var(--stroke); border-radius: 24px; background: #fff; color: var(--ink); }
-.byh-idea { min-height: 3.9em; font: 600 clamp(23px, 2vw, 29px)/1.3 Lora, Georgia, serif; letter-spacing: -.015em; text-wrap: balance; }
+.byh-idea { max-width: none; overflow-wrap: anywhere; min-height: 3.9em; font: 600 clamp(23px, 2vw, 29px)/1.3 Lora, Georgia, serif; letter-spacing: -.015em; text-wrap: balance; }
 
 /* "Know what to do today." */
 .byh-day { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 120px); align-items: end; padding-top: clamp(56px, 7vw, 96px); }

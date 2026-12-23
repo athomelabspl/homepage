@@ -1,0 +1,40 @@
+---
+// The hero heart. Once its pieces have arrived, its corners catch the light, one time.
+import Heart from '../Heart.astro';
+import data from '../heart-data.json';
+
+// The last group starts 90ms after the one before it and takes 420ms.
+const arrived = (data.groups.filter((group) => group.length).length - 1) * 90 + 420;
+const timing = data.landing.map(({ at, peak }) => ({ delay: arrived + at, peak }));
+---
+
+<Heart arrive glow class="byh-hero-flash">
+  {data.landing.map((spark) => (
+    <g class="byh-flash" opacity="0">
+      <radialGradient id={`byh-flash-${spark.corner}`} gradientUnits="userSpaceOnUse" cx={spark.x} cy={spark.y} r={spark.radius}>
+        <stop offset="0" stop-color="#FFFFFF" />
+        <stop offset=".3" stop-color="#DFFFFA" stop-opacity=".82" />
+        <stop offset=".68" stop-color="#8AF0E0" stop-opacity=".3" />
+        <stop offset="1" stop-color="#5FD9C8" stop-opacity="0" />
+      </radialGradient>
+      {spark.pieces.map((i) => <polygon points={data.logo[i].points} fill={`url(#byh-flash-${spark.corner})`} />)}
+      {spark.glints.map((points) => <polygon points={points} fill="#FFFFFF" fill-opacity=".9" />)}
+    </g>
+  ))}
+</Heart>
+<span hidden data-flash={JSON.stringify({ ms: data.sparkMs, timing })}></span>
+
+<script>
+  const source = document.querySelector<HTMLElement>('[data-flash]');
+  if (source && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const { ms, timing } = JSON.parse(source.dataset.flash!) as { ms: number; timing: { delay: number; peak: number }[] };
+    const easing = 'cubic-bezier(.25,.46,.45,.94)';
+    document.querySelectorAll('.byh-hero-flash .byh-flash').forEach((flash, i) => {
+      const { delay, peak } = timing[i];
+      flash.animate(
+        [[0, 0], [0.09, 1], [0.17, 0.86], [0.42, 0.34], [1, 0]].map(([offset, v]) => ({ offset, opacity: v * peak, easing })),
+        { duration: ms, delay },
+      );
+    });
+  }
+</script>
