@@ -4,7 +4,7 @@
 - **Data controller**: CommunicateIT Agnieszka Twardosz, os. Piastów 5/41, 31-623 Kraków, NIP: 9512512357
 - **Contact e-mail**: athomelabs.studio@gmail.com
 
-The Controller is the controller of your personal data with regard to the data you provide voluntarily in the app or that is processed while you use the app.
+The Controller is the controller of your personal data with regard to the data you provide voluntarily in the app or that is processed while you use the app, and of the data you enter in the By Heart sign-up form on our website.
 
 Cookies on our website are described in the [cookie policy](https://athomelabs.eu/cookies/).
 
@@ -20,18 +20,18 @@ By Heart is a private, single-player app. One person uses it — your partner do
 - authentication data: password (in non-plain form), or, if you sign in with Google or Apple, the identifier and profile data those providers share under OAuth/Sign in with Apple
 - session data (e.g., timestamps; infrastructure logs may include technical information such as IP address and user agent)
 
-**Where we store it**: on the server side, with Supabase Auth. Beyond authentication, Supabase also stores your **progress** within the app (§2.2a below) — it does not store your profile, vault, or daily-log content, which stays on your device only (§2.2).
+**Where we store it**: on the server side, with Supabase Auth. Beyond authentication, Supabase also stores your **progress** within the app (§2.2a below) — it does not store your profile, vault, or daily-log content, which stays on your device (§2.2). Some details taken from it are sent to our analytics provider, as listed in §2.3.
 
 ### 2.2 Your profile, vault, and daily logs (local only, device-backed-up)
 
-Everything about you and your partner is stored **only on your device**, in a local database (SQLite), and is never transmitted to our servers. This includes:
+Your profile, vault and daily logs are stored in a local database (SQLite) **on your device**. They are not synced to our backend. A few details taken from them, listed in §2.3, are sent to our analytics provider. The local data includes:
 
 - your name, your partner's name, and other profile details, including what you tell the app about your partner: preferences, what tends to help or make things worse, notable dates (birthday, anniversary), gift/date ideas, and similar notes (the "vault")
 - your daily check-ins (how things feel that day)
 - any photos you attach to a vault entry or a memory
 - app settings, such as whether App Lock or Discrete Mode is enabled
 
-We cannot access this data, and it is never uploaded to our servers or seen by us in any form. Instead, it is protected the same way any other data on your phone is: through your device's own backup system (iCloud Backup on iOS, or your Android device's backup to your Google account), if you have that enabled. If you lose your device, delete the app, or move to a new device without that backup enabled, this data cannot be recovered — by you or by us. Deleting your account (see §4) also deletes this local data from the device you delete it on.
+Apart from the details listed in §2.3, and what may be visible in a session recording (also §2.3), we do not receive this data. It is protected the same way any other data on your phone is: through your device's own backup system (iCloud Backup on iOS, or your Android device's backup to your Google account), if you have that enabled. If you lose your device, delete the app, or move to a new device without that backup enabled, this data cannot be recovered — by you or by us. Deleting your account (see §4) also deletes this local data from the device you delete it on.
 
 ### 2.2a What is different: your progress
 
@@ -39,13 +39,46 @@ A separate, smaller set of information — which daily actions you've completed,
 
 ### 2.3 Analytics data
 
-We use PostHog for product analytics on the mobile app (this is not active on web). This may include event data such as which screens you view and how often you open the app, together with basic technical information (app version, platform). We do not send vault content, notes, or other free-text you enter to analytics.
+We use PostHog for product analytics on the mobile app (this is not active on web). This includes event data such as which screens you view and how often you open the app, together with basic technical information (app version, platform). The data is linked to your account identifier.
 
-**Where we process it**: with our analytics provider, PostHog.
+It also includes some information about you and your relationship:
+
+- **check-in answers**: each time you complete a daily check-in, we send your answer (close, steady, distant or strained), any follow-up option you pick (for example that one of you is stressed, or that you have been arguing), whether you are seeing your partner, and your living arrangement
+- **quiz results**: what the quiz found matters most in your relationship, whether you completed it, and for each quiz step whether you answered, chose "not sure" or skipped
+- **relationship length**: a range only (under 1 year, 1 to 3 years, 3 to 10 years, or 10 years or more), not your anniversary date
+- **subscription**: your plan (monthly, yearly or none), whether you are in the free trial, and trial and renewal events
+- **app setup**: your living arrangement, whether your time zones differ if you are long distance, how many occasions you have set up (as a range), your reminder pace, whether you allowed notifications or signed up for email, and whether App Lock, Discrete Mode or crisis mode is on
+- **failed sign-ins**: the sign-in method, the step that failed and the domain part of your email address
+
+Our analytics events do not include vault content, notes, or other free text you enter. Session recordings are described below.
+
+We may also use **session replay** on the mobile app for a sample of sessions: a recording of how you move through the app. Text fields and images are masked. Other text shown on screen, which can include names and text from your notes and check-ins, may be visible in a recording. We do not record while you enter your app-lock PIN, while you delete your account, or while Discrete Mode or crisis mode is on. Replay is used to improve the product, not for advertising.
+
+**Where we process it**: with our analytics provider, PostHog (EU cloud).
 
 ### 2.4 Purchases
 
-By Heart does not currently process in-app purchases or subscriptions. If that changes, this policy will be updated to describe what is collected and by which provider before the feature is enabled.
+By Heart offers a free trial followed by a monthly or yearly subscription. Purchases are made through the Apple App Store or Google Play, which process your payment. We do not receive your card details.
+
+We use RevenueCat to manage subscriptions. It receives your account identifier and information about your purchases, such as the product, purchase and renewal dates and subscription status. We also store the date your free trial started with your account.
+
+### 2.5 Error reports
+
+We use Sentry to find and fix crashes and errors in the mobile app. A report can include your account identifier, your device model and operating system, the app version, the screens and network activity that led up to the error, and the error message. Email addresses are removed from error messages before they are sent, and Sentry's collection of default personal information is turned off. Sentry stores these reports in the EU (Germany).
+
+### 2.6 Email
+
+We send the emails needed to run your account, such as confirming your address or resetting your password.
+
+We also send **optional emails** about By Heart: news, features, ideas and offers. You can unsubscribe at any time. How you join the list depends on where you are, which the app reads from your phone's time zone:
+
+- **United States**: creating an account in the app adds you to the list, and the sign-up screen says so.
+- **United Kingdom**: creating an account in the app adds you to the list unless you tick "Don't email me".
+- **Everywhere else**: you are added only if you tick the box and then confirm from the email we send you.
+
+If you turn email on later in the app, or sign up on our website, we always ask you to confirm from an email.
+
+We store your email address, your subscription status, the wording you saw, where and when you signed up, your phone's time zone and, for the United States and United Kingdom, the country, the dates you confirmed or unsubscribed, which newsletters were sent to you, and your account identifier if you have an account. We rely on your consent, or, in the United States and United Kingdom, on the local rules that allow these emails with a notice and a way to opt out.
 
 ---
 
@@ -55,7 +88,10 @@ We process data for the following purposes:
 
 - **creating and operating your account** (registration, sign-in, session management, password reset)
 - **providing the app's features**, including the daily suggestion, your vault, check-ins, and reminders — most of this happens entirely on your device
+- **managing your free trial and subscription**
 - **product analytics**: understanding how the app is used so we can improve it
+- **finding and fixing errors**
+- **sending account emails**, and optional emails about By Heart if you are on the list
 - **security and abuse prevention**
 
 ---
@@ -71,6 +107,14 @@ You can delete your account at any time from the app's Account screen. Deleting 
 1. removes your account and all associated rows from our backend (Supabase), including the cascading deletion of the `auth.users` record itself; and
 2. wipes the local data on the device you deleted it from — your local database rows, any attachments, scheduled notifications, and app settings.
 
+Deleting your account also unsubscribes you from our emails. We keep your address on the list, marked as unsubscribed, so that we do not email it again. If you want it erased, contact us.
+
+Analytics data (PostHog), error reports (Sentry) and purchase records (RevenueCat) may not be removed automatically when you delete your account. Contact us and we will delete them.
+
+Deleting your account does not cancel a subscription. Cancel it in the App Store or Google Play.
+
+If you joined the list on our website without an account, we keep your address until you unsubscribe or ask us to delete it.
+
 If you request deletion by e-mail instead of through the app, we will delete your backend account; local data on any device you no longer have access to cannot be remotely wiped, since it never reaches our servers in the first place.
 
 ---
@@ -79,7 +123,11 @@ If you request deletion by e-mail instead of through the app, we will delete you
 
 - **Supabase** (authentication and backend hosting): processes your account and session data, and your progress data (§2.2a).
 - **PostHog** (product analytics): processes analytics event data, as described in §2.3.
-- **Apple / Google**: process Sign in with Apple / Google sign-in data if you use those options, and handle app distribution through the App Store / Google Play.
+- **RevenueCat** (subscription management): processes your account identifier and purchase information, as described in §2.4.
+- **Sentry** (error reports): processes the data described in §2.5.
+- **Resend** (email delivery): processes your email address and the emails we send you (§2.6).
+- **Expo** (app updates): receives technical information such as your IP address, platform and app version when the app checks for an update.
+- **Apple / Google**: process Sign in with Apple / Google sign-in data if you use those options, handle app distribution through the App Store / Google Play, and process subscription payments.
 - **Authorized persons** acting on behalf of the Controller may access data to the extent necessary to operate and maintain the app.
 
 ---
@@ -92,7 +140,7 @@ We apply technical and organizational measures appropriate to the risk. Data sen
 
 ## 7. Your rights
 
-For data we hold about you (account data on our servers), you have the right to access, rectify, erase, restrict, or port it, and to object to processing to the extent provided by law. Contact us at **athomelabs.studio@gmail.com** to exercise these rights; local data can be exported or erased directly from the app.
+For data we or our providers hold about you (such as your account, progress, analytics and email data), you have the right to access, rectify, erase, restrict, or port it, to object to processing, and to withdraw consent, to the extent provided by law. Contact us at **athomelabs.studio@gmail.com** to exercise these rights; local data can be exported or erased directly from the app.
 
 You have the right to lodge a complaint with the President of the Personal Data Protection Office (UODO) in Poland, or with your local supervisory authority.
 
@@ -106,7 +154,7 @@ The app is not directed at children and requires users to be at least 18 years o
 
 ## 9. Changes to this policy
 
-We may update this policy as the app changes — for example, before introducing purchases or a new analytics provider. We will update the "Last updated" date when we do.
+We may update this policy as the app changes — for example, before introducing a new analytics provider. We will update the "Last updated" date when we do.
 
 ---
 

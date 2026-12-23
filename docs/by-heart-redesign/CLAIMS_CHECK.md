@@ -10,17 +10,16 @@ It now says: "Your notes and the memories you save stay on your phone. We never 
 
 This holds only if session replay hides the notes, and that is not verified. The app's `PRE_RELEASE_CHECKLIST.md` says names and Notes answers shown as plain text are probably captured, and `ANALYTICS.md` says to treat replay as able to show text. To settle it: watch one recording from a real phone, then mask Notes and Today (`ReplayMask`) or turn replay off.
 
-### 2. Privacy policy: proposed wording, not applied
+### 2. Privacy policy: updated, not yet pushed
 
-`PRIVACY_POLICY_PROPOSED.md` is the app's `docs/compliance/PRIVACY_POLICY_APP.md` with check-in answers, quiz results, relationship length and subscriptions added, and the "never transmitted" sentences corrected. Needed before launch. The app repo and `.policy-sync/` are unchanged, so the live policy still says check-ins are never sent and that there are no subscriptions.
+The app's `docs/compliance/PRIVACY_POLICY_APP.md` (not committed there) and the site's copy in `.policy-sync/by-heart/` now match, dated December 23, 2026. Added: check-in answers, quiz results, relationship length, subscriptions (RevenueCat), error reports (Sentry), email (Resend, app and website), app updates (Expo), and what account deletion leaves behind.
 
-Still open in that wording:
+Still open:
 
-- "All on-screen text and images are masked" (section 2.3) depends on the replay check above.
-- Sentry (error reports) and marketing email (Resend) are not in the policy.
-- Section 4 does not say whether deleting an account removes the PostHog data. The app removes it only if two PostHog variables are set on the server.
-- The "Last updated" date is written in `src/pages/by-heart/legal/privacy/index.astro`.
-- The site's copy has a cookie policy sentence that the app's file lacks. Keep it when copying the file to `.policy-sync/`.
+- The policy now says text from notes and check-ins may be visible in a session recording. That contradicts "We never receive them" on the landing page until the app masks that text or replay is turned off. Then update section 2.3 and the sentence in section 2.2.
+- Section 4 says analytics data, error reports and purchase records may not be removed automatically on account deletion. PostHog removal becomes automatic once `POSTHOG_PERSONAL_API_KEY` and `POSTHOG_PROJECT_ID` are set; the sentence can then change.
+- The website sign-up form is switched off and its backend is not built. The policy describes it as planned in `BY_HEART_WAITLIST_PLAN.md` (email confirmation).
+- No legal review.
 
 ## Matches the app
 
