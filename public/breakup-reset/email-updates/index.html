@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Breakup Reset: email updates</title>
+    <style>
+      /* Self-hosted fonts only. No third-party requests on this page until the confirm button is pressed. */
+      @font-face{font-family:'Sora';font-style:normal;font-weight:100 800;font-display:swap;src:url(/breakup-reset/fonts/sora-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+      @font-face{font-family:'Sora';font-style:normal;font-weight:100 800;font-display:swap;src:url(/breakup-reset/fonts/sora-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+      @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400;font-display:swap;src:url(/breakup-reset/fonts/bricolage-grotesque-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+      @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400;font-display:swap;src:url(/breakup-reset/fonts/bricolage-grotesque-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+      html,body{margin:0;height:100%}
+      .eu{--bg:#F3F0E6;--ink:#1C2620;--muted:#5A6459;--btn:#3F5A2A;--on-btn:#F7F4EA;--lime:#8FBF7A;--focus:#3F5A2A;
+        color-scheme:light;background:var(--bg);color:var(--ink);min-height:100%;display:flex;align-items:center;justify-content:center;padding:40px 20px;box-sizing:border-box;
+        font-family:Sora,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+      .eu *{box-sizing:border-box}
+      .eu [hidden]{display:none}
+      .eu main{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+      .eu .mark{color:var(--ink);display:flex;align-items:center;gap:10px;margin:0 0 18px;font:600 13px/1 Sora,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+      .eu .check{color:var(--btn)}
+      .eu h1{margin:0;font:400 28px/1.15 'Bricolage Grotesque',Sora,system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+      .eu main>p:not(.mark){margin:0;font-size:16px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+      .eu form{width:100%;margin:10px 0 0}
+      .eu .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:14px 20px;border:0;border-radius:999px;background:var(--btn);color:var(--on-btn);font:600 16px/1.2 Sora,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(.23,1,.32,1),opacity 160ms ease}
+      .eu .btn:active{transform:scale(.97)}
+      .eu .btn:disabled{opacity:.55;cursor:default;transform:none}
+      .eu .btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+      @media (prefers-reduced-motion:reduce){.eu .btn{transition:none}}
+      @media (prefers-color-scheme:dark){.eu{--bg:#141C17;--ink:#F7F4EA;--muted:#B8C0AE;--btn:#8FBF7A;--on-btn:#1C2620;--focus:#D6EBBE;color-scheme:dark}}
+    </style>
+  </head>
+  <body class="eu">
+    <main>
+      <p class="mark"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="27" r="4.2" fill="currentColor"/><circle cx="19" cy="20" r="3.2" fill="currentColor" opacity=".7"/><circle cx="28" cy="11" r="6.2" fill="var(--lime)"/></svg><span>Breakup Reset</span></p>
+      <svg class="check" id="check" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="28" cy="28" r="25"/><path d="M17 29l8 8 15-17"/></svg>
+      <h1 id="title"></h1>
+      <p id="body"></p>
+      <form id="form" method="POST" action="https://jvcbqrogtyqkcfpiwgtd.supabase.co/functions/v1/marketing-confirm" hidden>
+        <input type="hidden" name="token" value="" />
+        <button type="submit" class="btn" id="button"></button>
+      </form>
+      <noscript><p>Please turn on JavaScript to confirm your email updates.</p></noscript>
+    </main>
+    <script>
+      (function () {
+        // Each entry is [title, text], plus the button label for "confirm".
+        var T = {
+          en: {
+            confirm: ['Confirm email updates', 'Tap the button to confirm that you want occasional tips and product news from Breakup Reset.', 'Confirm subscription'],
+            confirmed: ['You’re subscribed', 'Thanks! You’re confirmed for Breakup Reset email updates. You can close this page.'],
+            unsubscribed: ['You’re unsubscribed', 'You won’t receive marketing emails from Breakup Reset anymore. You can close this page.'],
+            expired: ['Link expired or invalid', 'This link is no longer valid. Open Breakup Reset and request email updates again if you still want them.'],
+            error: ['Something went wrong', 'Please open the link in your email again in a few minutes.']
+          },
+          pl: {
+            confirm: ['Potwierdź zapis', 'Kliknij przycisk, aby potwierdzić, że chcesz otrzymywać okazjonalne wskazówki i nowości od Breakup Reset.', 'Potwierdź zapis'],
+            confirmed: ['Zapis potwierdzony', 'Dziękujemy! Twój zapis na aktualizacje e-mail jest potwierdzony. Możesz zamknąć tę stronę.'],
+            unsubscribed: ['Wypisano z listy', 'Nie będziesz już otrzymywać wiadomości marketingowych od Breakup Reset. Możesz zamknąć tę stronę.'],
+            expired: ['Link wygasł lub jest nieprawidłowy', 'Ten link nie jest już ważny. Otwórz Breakup Reset i ponów zapis na aktualizacje e-mail, jeśli nadal chcesz je otrzymywać.'],
+            error: ['Coś poszło nie tak', 'Otwórz link z e-maila ponownie za kilka minut.']
+          },
+          es: {
+            confirm: ['Confirma tu suscripción', 'Pulsa el botón para confirmar que quieres recibir consejos y novedades de Breakup Reset de vez en cuando.', 'Confirmar suscripción'],
+            confirmed: ['Suscripción confirmada', '¡Gracias! Ya estás en la lista de actualizaciones por correo. Puedes cerrar esta página.'],
+            unsubscribed: ['Suscripción cancelada', 'Ya no recibirás correos de marketing de Breakup Reset. Puedes cerrar esta página.'],
+            expired: ['Enlace caducado o no válido', 'Este enlace ya no es válido. Abre Breakup Reset y vuelve a solicitar actualizaciones por correo si aún las quieres.'],
+            error: ['Algo salió mal', 'Vuelve a abrir el enlace del correo en unos minutos.']
+          },
+          fr: {
+            confirm: ['Confirme ton abonnement', 'Appuie sur le bouton pour confirmer que tu veux recevoir de temps en temps des conseils et des nouveautés de Breakup Reset.', 'Confirmer l’abonnement'],
+            confirmed: ['Abonnement confirmé', 'Merci ! Tes mises à jour par e-mail sont confirmées. Tu peux fermer cette page.'],
+            unsubscribed: ['Désabonnement confirmé', 'Tu ne recevras plus d’e-mails marketing de Breakup Reset. Tu peux fermer cette page.'],
+            expired: ['Lien expiré ou invalide', 'Ce lien n’est plus valide. Ouvre Breakup Reset et redemande les mises à jour par e-mail si tu les veux encore.'],
+            error: ['Un problème est survenu', 'Ouvre à nouveau le lien de l’e-mail dans quelques minutes.']
+          },
+          de: {
+            confirm: ['E-Mail-Updates bestätigen', 'Tippe auf die Schaltfläche, um zu bestätigen, dass du gelegentlich Tipps und Neuigkeiten von Breakup Reset erhalten möchtest.', 'Abonnement bestätigen'],
+            confirmed: ['Abonnement bestätigt', 'Danke! Deine E-Mail-Updates sind bestätigt. Du kannst diese Seite schließen.'],
+            unsubscribed: ['Abgemeldet', 'Du erhältst keine Marketing-E-Mails mehr von Breakup Reset. Du kannst diese Seite schließen.'],
+            expired: ['Link abgelaufen oder ungültig', 'Dieser Link ist nicht mehr gültig. Öffne Breakup Reset und fordere E-Mail-Updates erneut an, wenn du sie noch möchtest.'],
+            error: ['Etwas ist schiefgelaufen', 'Öffne den Link in der E-Mail in ein paar Minuten noch einmal.']
+          },
+          pt: {
+            confirm: ['Confirme sua inscrição', 'Toque no botão para confirmar que você quer receber, de vez em quando, dicas e novidades do Breakup Reset.', 'Confirmar inscrição'],
+            confirmed: ['Inscrição confirmada', 'Agradecemos! Suas atualizações por e-mail estão confirmadas. Você pode fechar esta página.'],
+            unsubscribed: ['Inscrição cancelada', 'Você não receberá mais e-mails de marketing do Breakup Reset. Pode fechar esta página.'],
+            expired: ['Link expirado ou inválido', 'Este link não é mais válido. Abra o Breakup Reset e solicite atualizações por e-mail novamente, se ainda quiser.'],
+            error: ['Algo deu errado', 'Abra o link do e-mail novamente em alguns minutos.']
+          }
+        };
+        var has = function (object, key) { return Object.prototype.hasOwnProperty.call(object, key); };
+        var query = new URLSearchParams(window.location.search);
+
+        var lang = query.get('lang');
+        if (!has(T, lang)) {
+          var preferred = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+          lang = 'en';
+          for (var i = 0; i < preferred.length; i++) {
+            var code = String(preferred[i] || '').slice(0, 2).toLowerCase();
+            if (has(T, code)) { lang = code; break; }
+          }
+        }
+
+        var status = query.get('status');
+        if (!has(T[lang], status)) status = 'error';
+
+        // The token stays in the hash so it never reaches server logs. It only goes into the form field.
+        var token = new URLSearchParams(window.location.hash.slice(1)).get('token') || '';
+        if (status === 'confirm' && !/^[0-9a-f]{64}$/.test(token)) status = 'expired';
+
+        var text = T[lang][status];
+        document.documentElement.lang = lang;
+        document.title = 'Breakup Reset: ' + text[0];
+        document.getElementById('title').textContent = text[0];
+        document.getElementById('body').textContent = text[1];
+        if (status === 'confirmed' || status === 'unsubscribed') document.getElementById('check').removeAttribute('hidden');
+        if (status !== 'confirm') return;
+
+        // Only a person may submit this form: email scanners open links. Never submit it from code.
+        var form = document.getElementById('form');
+        var button = document.getElementById('button');
+        form.elements.token.value = token;
+        button.textContent = text[2];
+        form.hidden = false;
+        form.addEventListener('submit', function () { button.disabled = true; });
+        // Back button: the browser may restore the page with the button still disabled.
+        window.addEventListener('pageshow', function () { button.disabled = false; });
+      })();
+    </script>
+  </body>
+</html>

@@ -7,6 +7,7 @@
 /reset-password    /breakup-reset/reset-password/    301
 /reset-password/*    /breakup-reset/reset-password/:splat    301
 /breakup-reset/reset-password    /breakup-reset/reset-password/    301
+/breakup-reset/email-updates    /breakup-reset/email-updates/    301
 
 # EN landing stays at brand root (never /breakup-reset/en/)
 /breakup-reset/en    /breakup-reset/    301
