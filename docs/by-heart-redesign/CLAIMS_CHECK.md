@@ -16,7 +16,7 @@ The app's `docs/compliance/PRIVACY_POLICY_APP.md` (not committed there) and the 
 
 Still open:
 
-- Session replay is turned off in the app (not committed, not on a phone yet), and the policy says the screen is not recorded. Also turn it off in PostHog's project settings, for builds already installed.
+- Session replay is turned off in the app (not committed, not on a phone yet), and the policy says the screen is not recorded. Installed builds are test copies only, so nothing else is needed (owner, December 23).
 - Section 4 says analytics data, error reports and purchase records may not be removed automatically on account deletion. PostHog removal becomes automatic once `POSTHOG_PERSONAL_API_KEY` and `POSTHOG_PROJECT_ID` are set; the sentence can then change.
 - The website sign-up form is switched off and its backend is not built. The policy describes it as planned in `BY_HEART_WAITLIST_PLAN.md` (email confirmation).
 - No legal review.
