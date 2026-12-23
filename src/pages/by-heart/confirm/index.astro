@@ -1,0 +1,83 @@
+---
+// Where the link in a "confirm your email" message lands. Opening the page changes nothing (mail
+// scanners open every link); the button posts the token to the marketing-confirm function.
+import ByHeartLayout from '../../../layouts/ByHeartLayout.astro';
+
+const endpoint =
+  import.meta.env.PUBLIC_BYHEART_CONFIRM_URL ||
+  'https://ohjlpfpgcaoailfgjoka.supabase.co/functions/v1/marketing-confirm';
+---
+
+<ByHeartLayout title="Confirm your email" description="Confirm your By Heart emails." disableAnalytics>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+  </Fragment>
+
+  <div class="byh-confirm-head" slot="header">
+    <h1 data-title>Confirm your email</h1>
+    <p class="byh-lead" data-text>One more tap and you're on the list.</p>
+  </div>
+
+  <div class="byh-wrap byh-confirm-actions" data-endpoint={endpoint}>
+    <button class="byh-btn" type="button" data-confirm hidden>Confirm my email</button>
+    <a class="byh-link" href="/by-heart/" data-home hidden>Go to By Heart</a>
+    <p role="status" data-status></p>
+    <noscript><p>Turn on JavaScript to confirm your email.</p></noscript>
+  </div>
+</ByHeartLayout>
+
+<style is:global>
+  .byh-confirm-head { padding-block: 48px 80px; }
+  .byh-confirm-head h1 { font-size: clamp(36px, 5vw, 72px); }
+  .byh-confirm-head p { margin-top: 20px; }
+  .byh-confirm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding-block: 64px 96px; }
+  .byh-confirm-actions [hidden] { display: none; }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-endpoint]')!;
+  const title = document.querySelector<HTMLElement>('[data-title]')!;
+  const text = document.querySelector<HTMLElement>('[data-text]')!;
+  const button = root.querySelector<HTMLButtonElement>('[data-confirm]')!;
+  const home = root.querySelector<HTMLAnchorElement>('[data-home]')!;
+  const status = root.querySelector<HTMLElement>('[data-status]')!;
+
+  const token = new URLSearchParams(location.search).get('token')?.trim();
+  // The token is not left in the address bar or the history.
+  history.replaceState(null, '', location.pathname);
+
+  const finish = (heading: string, message: string) => {
+    title.textContent = heading;
+    text.textContent = message;
+    button.hidden = true;
+    home.hidden = false;
+    title.tabIndex = -1;
+    title.focus();
+  };
+  const expired = () =>
+    finish('This link has expired', "If you already used it, you're on the list. If not, it is too old to work: sign up again for a new one.");
+
+  if (!token) {
+    expired();
+  } else {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      status.textContent = '';
+      try {
+        const reply = await fetch(`${root.dataset.endpoint}?token=${encodeURIComponent(token)}`, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(10000),
+        });
+        if (reply.status === 200) return finish("You're on the list", 'Thanks for confirming. You can close this page.');
+        if (reply.status === 400 || reply.status === 404 || reply.status === 410) return expired();
+        throw new Error(String(reply.status));
+      } catch {
+        status.textContent = 'Something went wrong on our side. Try again in a minute.';
+        button.disabled = false;
+      }
+    });
+  }
+</script>
