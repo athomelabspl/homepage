@@ -65,7 +65,7 @@ const recentPosts = (await getCollection('by-heart-blog'))
     </div>
   </section>
 
-  <section class="byh-features">
+  <section class="byh-features" id="how">
     <div class="byh-features-header">
       <div class="byh-eyebrow">HOW BY HEART IMPROVES YOUR RELATIONSHIP</div>
       <h2>Never forget about everyday romance.<br />Or your anniversary.</h2>
@@ -144,7 +144,7 @@ const recentPosts = (await getCollection('by-heart-blog'))
           No streaks to lose. Skip a day and nothing resets.
         </p>
       </div>
-      <div class="byh-feature-card byh-feature-card--wide">
+      <div class="byh-feature-card byh-feature-card--wide" id="private">
         <svg class="byh-feature-icon" viewBox="0 0 256 256" fill="currentColor" style="color: #0FAE9D" aria-hidden="true">
           <path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"></path>
         </svg>
@@ -161,7 +161,7 @@ const recentPosts = (await getCollection('by-heart-blog'))
 
   {
     recentPosts.length > 0 && (
-      <section class="byh-home-blog">
+      <section class="byh-home-blog" id="learn">
         <div class="byh-home-blog-header">
           <h2>From the blog</h2>
           <a href="/by-heart/blog/">Read the blog</a>

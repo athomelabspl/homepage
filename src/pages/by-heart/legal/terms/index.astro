@@ -1,9 +1,10 @@
 ---
-import ByHeartAppLayout from '../../../../layouts/ByHeartAppLayout.astro';
+import ByHeartLayout from '../../../../layouts/ByHeartLayout.astro';
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderMarkdown } from '../../../../utils/markdown';
 import { BYHEART_LEGAL_FILE_MAP } from '../../../../config/byHeartLegal';
+import '../../../../styles/by-heart/legal.css';
 
 const filePath = path.join(
   process.cwd(),
@@ -14,14 +15,20 @@ const html = renderMarkdown(fs.readFileSync(filePath, 'utf-8'));
 const title = 'Terms of Service';
 ---
 
-<ByHeartAppLayout
+<ByHeartLayout
   title={title}
   description={`${title} for By Heart.`}
   disableAnalytics
 >
-  <div class="byh-legal-wrap">
-    <h1 class="page-title page-title--legal">{title}</h1>
-    <div class="byh-legal-updated">Last updated September 1, 2026</div>
-    <div class="legal-content" set:html={html} />
+  <div class="byh-legal-head" slot="header">
+    <h1>{title}</h1>
+    <p>Last updated September 1, 2026</p>
   </div>
-</ByHeartAppLayout>
+  <div class="byh-legal">
+    <div class="byh-wrap">
+      <div class="byh-legal-column">
+        <div class="legal-content" set:html={html} />
+      </div>
+    </div>
+  </div>
+</ByHeartLayout>
