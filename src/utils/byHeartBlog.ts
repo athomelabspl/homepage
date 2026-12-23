@@ -3,6 +3,11 @@
 // locale parameter to that file's locale-keyed helpers. Pure, locale-agnostic
 // helpers (readingTimeMinutes, postSlug) are reused directly from there.
 
+/** Newest first. Ties are settled by id, so the order never changes between builds. */
+export function sortPosts<T extends { id: string; data: { pubDate: Date } }>(posts: T[]): T[] {
+  return [...posts].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
+}
+
 export function formatByHeartBlogDate(date: Date): string {
   return date.toLocaleDateString('en-GB', {
     year: 'numeric',

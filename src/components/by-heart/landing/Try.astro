@@ -1,0 +1,27 @@
+---
+import NoteArt from './NoteArt.astro';
+import { notes } from './notes';
+
+const [first] = notes;
+---
+
+<section class="byh-section" id="how">
+  <div class="byh-wrap byh-try">
+    <div>
+      <h2>Remember the little things.</h2>
+      <p class="byh-lead">You already know plenty about the person you love. The hard part is thinking of it on a busy Wednesday. Save a detail once, and it comes back as something you can do.</p>
+      <ul class="byh-notes" aria-label="Notes about your partner">
+        {notes.map((note, i) => (
+          <li class:list={['byh-note', { 'byh-note-picked': i === 0 }]}>
+            <NoteArt id={note.id} />{note.label}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="byh-stage">
+      <p class="byh-stage-noted">You noted: {first.detail}</p>
+      <div class="byh-card"><p class="byh-idea">{first.idea.replace('{n}', 'Alex')}</p></div>
+      <p class="byh-stage-small">These are real ideas from the app, with made-up details.</p>
+    </div>
+  </div>
+</section>

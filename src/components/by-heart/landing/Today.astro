@@ -1,0 +1,33 @@
+---
+import Heart from '../Heart.astro';
+
+const answers = [
+  ['close', 'Close'],
+  ['steady', 'Steady'],
+  ['distant', 'Distant'],
+  ['strained', 'Strained'],
+] as const;
+---
+
+<section class="byh-petrol">
+  <div class="byh-wrap byh-day">
+    <div class="byh-phone" role="img" aria-label="The Today screen with three ideas: one from a note, one about listening and one article to read">
+      <div class="byh-mast"><b>Today</b><Heart level="steady" /></div>
+      <div class="byh-sheet">
+        <div class="byh-item">Order her iced oat latte, extra shot, from memory, and get every detail right.<i>From your notes</i></div>
+        <div class="byh-item">Ask her if there’s anything to vent about, then listen for 15 minutes without offering solutions.<i>Being heard</i></div>
+        <div class="byh-item">Read why laughing at the same thing brings people closer.<i>Food for thought</i></div>
+      </div>
+    </div>
+    <div class="byh-day-text">
+      <h2>Know what to do today.</h2>
+      <p>You want to do something nice, and your mind goes blank. So you start with one easy question: how is your connection with your partner today?</p>
+      <ul class="byh-moods">
+        {answers.map(([level, label]) => (
+          <li><Heart level={level} />{label}</li>
+        ))}
+      </ul>
+      <p>Your answer shapes three ideas, on good days and bad ones. One is plenty. Skip them all if you need to, and nobody will make you feel guilty about it.</p>
+    </div>
+  </div>
+</section>

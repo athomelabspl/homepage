@@ -1,0 +1,21 @@
+---
+// One note drawing from the app: pale glass until picked, full color once picked.
+import data from '../heart-data.json';
+
+interface Props {
+  id: keyof typeof data.notes;
+}
+
+const { id } = Astro.props;
+const { x, y, width, height } = data.noteBox;
+---
+
+<svg class="byh-note-art" viewBox={`${x} ${y} ${width} ${height}`} aria-hidden="true">
+  {(['unsaved', 'saved'] as const).map((state) => (
+    <g class={`byh-art-${state}`}>
+      {data.notes[id][state].map((p) => (
+        <polygon points={p.points} fill={p.fill} stroke={p.fill} stroke-width=".5" stroke-linejoin="round" />
+      ))}
+    </g>
+  ))}
+</svg>
