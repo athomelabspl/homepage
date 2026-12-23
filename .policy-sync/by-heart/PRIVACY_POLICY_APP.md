@@ -31,7 +31,7 @@ Your profile, vault and daily logs are stored in a local database (SQLite) **on 
 - any photos you attach to a vault entry or a memory
 - app settings, such as whether App Lock or Discrete Mode is enabled
 
-Apart from the details listed in §2.3, and what may be visible in a session recording (also §2.3), we do not receive this data. It is protected the same way any other data on your phone is: through your device's own backup system (iCloud Backup on iOS, or your Android device's backup to your Google account), if you have that enabled. If you lose your device, delete the app, or move to a new device without that backup enabled, this data cannot be recovered — by you or by us. Deleting your account (see §4) also deletes this local data from the device you delete it on.
+Apart from the details listed in §2.3, we do not receive this data. It is protected the same way any other data on your phone is: through your device's own backup system (iCloud Backup on iOS, or your Android device's backup to your Google account), if you have that enabled. If you lose your device, delete the app, or move to a new device without that backup enabled, this data cannot be recovered — by you or by us. Deleting your account (see §4) also deletes this local data from the device you delete it on.
 
 ### 2.2a What is different: your progress
 
@@ -50,9 +50,7 @@ It also includes some information about you and your relationship:
 - **app setup**: your living arrangement, whether your time zones differ if you are long distance, how many occasions you have set up (as a range), your reminder pace, whether you allowed notifications or signed up for email, and whether App Lock, Discrete Mode or crisis mode is on
 - **failed sign-ins**: the sign-in method, the step that failed and the domain part of your email address
 
-Our analytics events do not include vault content, notes, or other free text you enter. Session recordings are described below.
-
-We may also use **session replay** on the mobile app for a sample of sessions: a recording of how you move through the app. Text fields and images are masked. Other text shown on screen, which can include names and text from your notes and check-ins, may be visible in a recording. We do not record while you enter your app-lock PIN, while you delete your account, or while Discrete Mode or crisis mode is on. Replay is used to improve the product, not for advertising.
+We do not send vault content, notes, or other free text you enter to analytics. We do not record your screen.
 
 **Where we process it**: with our analytics provider, PostHog (EU cloud).
 

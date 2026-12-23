@@ -8,7 +8,7 @@ Checked 23 December 2026 against the `by-heart` repo at `6c64ee60`, by reading c
 
 It now says: "Your notes and the memories you save stay on your phone. We never receive them." The daily answers were dropped from it, because the app sends each check-in to PostHog (`daily_gate_completed`).
 
-This holds only if session replay hides the notes, and that is not verified. The app's `PRE_RELEASE_CHECKLIST.md` says names and Notes answers shown as plain text are probably captured, and `ANALYTICS.md` says to treat replay as able to show text. To settle it: watch one recording from a real phone, then mask Notes and Today (`ReplayMask`) or turn replay off.
+Session replay, which could have broken this, was turned off in the app on December 23, 2026.
 
 ### 2. Privacy policy: updated, not yet pushed
 
@@ -16,7 +16,7 @@ The app's `docs/compliance/PRIVACY_POLICY_APP.md` (not committed there) and the 
 
 Still open:
 
-- The policy now says text from notes and check-ins may be visible in a session recording. That contradicts "We never receive them" on the landing page until the app masks that text or replay is turned off. Then update section 2.3 and the sentence in section 2.2.
+- Session replay is turned off in the app (not committed, not on a phone yet), and the policy says the screen is not recorded. Also turn it off in PostHog's project settings, for builds already installed.
 - Section 4 says analytics data, error reports and purchase records may not be removed automatically on account deletion. PostHog removal becomes automatic once `POSTHOG_PERSONAL_API_KEY` and `POSTHOG_PROJECT_ID` are set; the sentence can then change.
 - The website sign-up form is switched off and its backend is not built. The policy describes it as planned in `BY_HEART_WAITLIST_PLAN.md` (email confirmation).
 - No legal review.
