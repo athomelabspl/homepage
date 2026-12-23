@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>By Heart site redesign</title>
+<meta name="claude:search" content="Design proposal for the By Heart website: working mock-ups of a new landing page and blog, matched to the app's petrol green, Lora and Manrope type and faceted heart. Compares the current site with the proposal, lists copy that no longer matches the app, and ends with build order and open decisions. Also a redesign plan or before and after.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Manrope:wght@400;600;700&family=Work+Sans&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#E9F1EE,#0A1A1D);--ink:light-dark(#0F3A40,#E6F2F0);--ink2:light-dark(#46605D,#A9C4C1);--card:light-dark(#fff,#142A2E);--link:light-dark(#175F66,#6EE7D8);--warm:light-dark(#A6452F,#E8926A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.b{padding:clamp(40px,5vw,80px) max(5vw,16px)}.b>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}h1{font-size:clamp(34px,4.4vw,52px)}h2{font-size:clamp(27px,3vw,38px);margin-bottom:12px}h3{font-size:20px;line-height:1.3}
+p{max-width:66ch;margin:0 0 14px}a{color:var(--link);font-weight:600;text-underline-offset:4px}
+.top{background:#0F3A40;color:#fff}.top p{color:#D6ECEA;margin-top:16px;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}.bar a{color:#fff;margin-left:auto;padding:10px 0}
+.bar button{min-height:46px;border-radius:23px;padding:0 20px;border:1px solid #8BAFB3;background:transparent;color:#fff;font:600 16px Manrope,sans-serif;cursor:pointer}.bar button[aria-pressed=true]{background:#fff;color:#0F3A40;border-color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #10B5A3;outline-offset:3px}
+#view{margin-top:20px;height:min(76vh,780px);background:#175F66;border-radius:20px;overflow:hidden;position:relative}
+#view iframe,#view img{border:0;display:block;transform-origin:0 0;position:absolute;left:0;top:0;background:#E9F1EE}#view .pic{position:absolute;inset:0;overflow:auto}#view .pic img{position:static;width:100%}
+.cmp{display:grid;gap:12px;margin-top:28px}.cmp>div{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border-radius:20px;padding:20px 24px}
+.sw{display:inline-block;width:44px;height:44px;border-radius:12px;margin:0 6px 6px 0;box-shadow:inset 0 0 0 1px #0F3A4026}.cmp small{display:block;color:var(--ink2);font-size:15px}
+.fix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,72px);margin-top:28px}.fix q{display:block;color:var(--warm);font-weight:600;margin-bottom:6px;quotes:"“" "”"}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:26px;margin-top:28px}.steps li{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:8px 40px}.steps p{margin:0}
+.dec{background:#175F66;color:#fff}.dec p{color:#D6ECEA}.dec .fix h3{margin-bottom:8px}
+@media(max-width:720px){.cmp>div,.steps li,.fix{grid-template-columns:minmax(0,1fr);gap:12px}.bar a{margin-left:0}}
+.icons{display:flex;align-items:flex-end;gap:32px;margin-top:28px}.icons img{border-radius:22.5%}
+</style></head><body>
+<section class="b top"><div><h1>Make the site look like the app it’s selling</h1><p>The app is petrol green with a faceted turquoise heart. The site is cream, black and full of empty phones. This is a working mock of the site in the app’s own look. Pick a note in the second section and type a name.</p>
+<div class="bar" role="group" aria-label="Preview"><button data-v="landing" aria-pressed="true">Landing</button><button data-v="phone" aria-pressed="false">Landing on a phone</button><button data-v="blog" aria-pressed="false">Blog</button><button data-v="article" aria-pressed="false">Article</button><button data-v="before" aria-pressed="false">Landing today</button><button data-v="beforeblog" aria-pressed="false">Blog today</button><a id="full" href="landing.html">Open this page full size</a></div>
+<div id="view"><iframe src="landing.html" title="Landing page mock"></iframe></div></div></section>
+<section class="b"><div><h2>One idea: the heart runs the whole site</h2><p>The app now has one heart, made of 24 flat turquoise pieces, and small drawings cut the same way that turn full color when you save a note. The site uses neither, apart from a thin line logo. In the mock the heart opens and closes the landing page and heads the blog. The note drawings become the thing visitors can try.</p>
+<div class="cmp" id="cmp"></div></div></section>
+<section class="b" id="appicon" style="padding-top:0"><div><h2>The app icon</h2><p>Decided, and already in the app’s code: the same heart on a night tile. Shown large and at about phone size.</p><div class="icons"><img src="img/icon.png" alt="The app icon, large" width="180" height="180"><img src="img/icon.png" alt="The app icon at phone size" width="56" height="56"></div></div></section>
+<section class="b" style="padding-top:0"><div><h2>Copy that no longer matches the app</h2><p>I checked the landing page against the app’s code and product docs. These need fixing even if you keep the current design.</p><div class="fix">
+<div><q>Tap how you’re feeling and get something to do for them that fits your mood.</q><p>The app asks how your connection is, not your mood. The mock uses the real question and its four answers.</p></div>
+<div><q>You get a two-week countdown before every big date.</q><p>The length depends on the plan someone picks. The mock shows three steps from one real plan and says each comes up when it’s time.</p></div>
+<div><q>Only your face or thumbprint gets you in.</q><p>App Lock is something you turn on, and a PIN works too.</p></div>
+<div><q>Free to download.</q><p>True, but the app has a free month and then a subscription. The mock says it’s a subscription you can try before you pay. Your marketing facts file says not to use “free” until the store listing is live.</p></div>
+<div><q>Tell it her coffee order once.</q><p>The app never assumes a partner’s gender. The mock uses a name, or mixes “her” and “him”.</p></div>
+<div><q>Turn your life into a rom-com, with you as the lead.</q><p>It’s charming, but it doesn’t say what the app is. “Be a better partner, day by day” says it straight away.</p></div></div></div></section>
+<section class="b" style="padding-top:0"><div><h2>The worries the copy answers</h2><p>The page now starts with the reader: someone who cares, and worries it doesn’t show. Each worry is paired with something the app really does. The worries come from your product brief and my own judgment, since there are no users to ask yet.</p><div class="fix">
+<div><h3>I’m bad at showing it, or my mind goes blank</h3><p>Three ideas a day, each with how to do it. Some have example wording.</p></div>
+<div><h3>I forget the details</h3><p>Notes that come back inside ideas. Visitors can try this on the page.</p></div>
+<div><h3>I make it worse when things are tense</h3><p>Gentler ideas after a strained check-in.</p></div>
+<div><h3>I leave big days too late</h3><p>Heads-ups, step-by-step plans and a last-minute birthday plan.</p></div>
+<div><h3>We’re drifting</h3><p>Ideas that break the routine, and check-ins that show the last 60 days.</p></div>
+<div><h3>Everyone else knows how this works</h3><p>Food for thought, and a reason behind every idea.</p></div>
+<div><h3>Needing an app for this is embarrassing</h3><p>A direct answer in the questions section, plus App Lock and discreet reminders.</p></div>
+<div><h3>What the copy doesn’t promise</h3><p>It never says the app will fix a relationship, and it has no reviews or user numbers, because there aren’t any yet.</p></div></div></div></section>
+<section class="b" style="padding-top:0"><div><h2>What changes on each page</h2><ul class="steps">
+<li><h3>Landing</h3><p>The three empty phones and seven matching cards go. The page opens with the reader’s worries, then each benefit gets its own section with something to see: notes to try, the Today screen with its three ideas, a Food for thought section for the learning content, a short privacy section and answers to likely questions.</p></li>
+<li><h3>Main button</h3><p>Four “Coming soon” buttons lead nowhere today. One “Keep me posted” signup replaces them, then store buttons at launch.</p></li>
+<li><h3>Blog</h3><p>Same articles and addresses. A lead story, topic filters from your existing categories, and titles in Lora. Topic pages from your SEO plan can take over from the filters later.</p></li>
+<li><h3>Articles</h3><p>Same new type and colors, a wider reading size, related articles, a contents list, and the signup in place of “Coming soon”. The mock shows your gift ideas article with its text unchanged.</p></li>
+<li><h3>Shared links</h3><p>The landing page’s preview image is an SVG file, which most social apps won’t show. The new one should be a 1200 x 630 PNG with the heart about 420 px wide, centered, on a gradient from #175F66 to #0F3A40.</p></li>
+<li><h3>Menu and footer</h3><p>Privacy policy and terms move to the footer. On phones today the menu wraps onto two lines.</p></li></ul></div></section>
+<section class="b" style="padding-top:0"><div><h2>Build order</h2><ul class="steps">
+<li><h3>First, colors, type, menu and footer</h3><p>This brings every By Heart page into line at once, legal pages included. By Heart gets its own menu and footer, because today’s are shared with the studio pages. Manrope joins the self-hosted fonts.</p></li>
+<li><h3>With them, the logo files</h3><p>From the app: the logo for light and for dark backgrounds, its favicon as the tab icon on By Heart pages only, and the new share picture. The logo has no tile and no empty space around it, so check its size everywhere it’s used, above all in the round author picture on blog posts, where the circle can cut its corners.</p></li>
+<li><h3>Then the landing page</h3><p>New sections, corrected copy, the note demo and the learning section.</p></li>
+<li><h3>Then the blog</h3><p>Index and article template. No article text changes.</p></li>
+<li><h3>Last, the small pages</h3><p>The email confirmation and password reset pages get matching colors only. The app depends on their addresses and scripts, so those stay as they are.</p></li></ul></div></section>
+<section class="b dec"><div><h2>Three things to decide</h2><div class="fix">
+<div><h3>Which headline?</h3><p>I recommend “Be a better partner, day by day”, because it says what the app is for before anyone reads another word. The app’s own line, “Know your partner by heart”, now closes the page. The rom-com line could move to social posts.</p></div>
+<div><h3>Do you want the email signup now?</h3><p>I recommend yes, since blog readers currently have no way to hear about the launch. It needs an email service, a consent step and a line in the privacy policy.</p></div>
+<div><h3>When can we use real screenshots?</h3><p>The Today screen in the mock is drawn by hand with real idea wording. The site should wait for the store captures, which haven’t been taken yet.</p></div>
+</div></div></section>
+<script>{
+const T=(f,s)=>`<span style="font:${f};display:block;line-height:1.25">${s}</span>`,S=a=>a.map(c=>`<i class="sw" style="background:${c}"></i>`).join('');
+document.getElementById('cmp').innerHTML=[
+['Colors',S(['#FBFAF7','#EDEAE4','#1C1A17','#0FAE9D','#FF8A65'])+'<small>Site today: cream, black, bright teal</small>',S(['#E9F1EE','#FFFFFF','#175F66','#0F3A40','#1FC4B0','#E8926A'])+'<small>App: petrol, pale mint, sea glass, copper</small>'],
+['Small text',T("400 19px 'Work Sans',sans-serif",'Work Sans')+'<small>Mostly 14.5 px on the landing page</small>',T('600 19px Manrope','Manrope')+'<small>17 px and up for sentences</small>'],
+['Links','<span style="background:#FBFAF7;color:#0FAE9D;font-weight:700;padding:6px 14px;border-radius:10px">Read the blog</span><small style="margin-top:10px">2.7:1 contrast, hard to read (4.5:1 is the minimum)</small>','<span style="background:#E9F1EE;color:#175F66;font-weight:700;padding:6px 14px;border-radius:10px">All articles</span><small style="margin-top:10px">6.4:1 contrast</small>'],
+['Logo','<img src="img/logo-old.svg" alt="Current thin line logo" width="64" style="background:#F7F8F7;border-radius:15px"><small>Thin line heart</small>','<img src="img/icon.png" alt="New app icon" width="64" style="border-radius:15px"><small>The new app icon</small>']
+].map(r=>`<div><h3>${r[0]}</h3><div>${r[1]}</div><div>${r[2]}</div></div>`).join('');
+const v=document.getElementById('view'),full=document.getElementById('full');let cur='landing';
+const fit=()=>{const f=v.querySelector('iframe');if(!f)return;const W=v.clientWidth,H=v.clientHeight,w=cur==='phone'?390:Math.max(1280,W),s=cur==='phone'?Math.min(1,W/390):W/w;f.style.width=w+'px';f.style.height=H/s+'px';f.style.transform=`scale(${s})`;f.style.left=cur==='phone'?Math.max(0,(W-390*s)/2)+'px':0};
+const M={landing:'landing.html',phone:'landing.html',blog:'blog.html',article:'article.html',before:'img/before.jpg',beforeblog:'img/before-blog.jpg'};
+const show=k=>{cur=k;const p=k.startsWith('before');v.innerHTML=p?`<div class="pic" tabindex="0"><img src="${M[k]}" alt="The current page, first screen"></div>`:`<iframe src="${M[k]}" title="Page mock"></iframe>`;full.href=M[k];document.querySelectorAll('.bar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));fit()};
+document.querySelector('.bar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+const ro=new ResizeObserver(fit);ro.observe(v);show(innerWidth<640?'phone':'landing');
+}</script></body></html>

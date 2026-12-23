@@ -1,0 +1,24 @@
+/* By Heart site mock. Values are the app's light tokens (src/constants/theme.ts). */
+:root{color-scheme:light;--petrol:#175F66;--deep:#0F3A40;--ground:#E9F1EE;--card:#fff;--stroke:#C3D3D0;--ink:#0F3A40;--ink2:#46605D;--lit:#C9FFF6;--on:#D6ECEA;--teal:#07756A;--pill:#E3ECEA;--sel:#DDF7F5;--g:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.idea-title{font-family:Lora,Georgia,serif;font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(42px,6.6vw,100px);line-height:1.04;letter-spacing:-.025em}h2{font-size:clamp(31px,3.9vw,56px);line-height:1.1}h3{font-size:22px;line-height:1.28;letter-spacing:-.01em}
+p{margin:0;max-width:56ch}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:var(--g)}section{padding-block:clamp(72px,9vw,136px)}
+.petrol{background:var(--petrol);color:#fff}.deep{background:var(--deep);color:#fff}.petrol p,.deep p{color:var(--on)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:28px;background:var(--petrol);color:#fff;font:700 16px/22px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:transform .16s ease-out,background-color .16s}
+.petrol .btn,.deep .btn{background:#fff;color:var(--deep)}.btn:active{transform:scale(.97)}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.55}
+.link{font-weight:600;color:var(--petrol);text-underline-offset:4px}.link:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #10B5A3;outline-offset:3px;border-radius:8px}
+nav{display:flex;align-items:center;gap:32px;padding-block:20px;color:#fff;font-weight:600;font-size:16px}
+nav .name{display:flex;align-items:center;gap:12px;margin-right:auto;font:600 21px Lora,serif;text-decoration:none}nav img{width:38px}
+nav a:not(.name){text-decoration:none;padding-block:10px}nav a:not(.name):hover{text-decoration:underline;text-underline-offset:6px}
+.brand{display:block;width:100%;height:auto;overflow:visible}
+footer{background:var(--deep);color:var(--on);font-size:16px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;padding-block:36px}footer a{padding-block:6px}footer span{margin-right:auto}
+input{font:500 17px/24px Manrope,sans-serif;color:var(--ink);background:#fff;border:1px solid #7C8D92;border-radius:16px;min-height:56px;padding:0 18px;width:100%}
+.mock{background:#0A1A1D;color:#E6F2F0;font-size:14px;text-align:center;padding:8px 16px}
+@media(max-width:640px){nav{gap:18px}nav .how{display:none}}
+@media(prefers-reduced-motion:no-preference){.brand .group{animation:arrive .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d);transform-box:view-box;transform-origin:120px 122px}@keyframes arrive{from{opacity:0;transform:scale(.92)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
