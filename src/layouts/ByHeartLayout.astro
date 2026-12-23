@@ -1,0 +1,29 @@
+---
+import ByHeartBaseLayout from './ByHeartBaseLayout.astro';
+import ByHeartHeader from '../components/by-heart/ByHeartHeader.astro';
+import ByHeartFooter from '../components/by-heart/ByHeartFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  bodyClass?: string;
+  disableAnalytics?: boolean;
+  showSmartBanner?: boolean;
+  lang?: string;
+}
+---
+
+<ByHeartBaseLayout {...Astro.props}>
+  <slot name="head" slot="head" />
+  <div class="byh-page">
+    <ByHeartHeader>
+      <slot name="header" />
+    </ByHeartHeader>
+    <main>
+      <slot />
+    </main>
+    <ByHeartFooter>
+      <Fragment slot="credits">{Astro.slots.has('credits') && <slot name="credits" />}</Fragment>
+    </ByHeartFooter>
+  </div>
+</ByHeartBaseLayout>

@@ -1,0 +1,21 @@
+---
+// Logo and menu in the petrol area. Whatever the page puts in the slot sits under it.
+const onBlogIndex = Astro.url.pathname.replace(/\/?$/, '/') === '/by-heart/blog/';
+---
+
+<header class="byh-header byh-petrol">
+  <a class="byh-skip" href="#content">Skip to content</a>
+  <div class="byh-wrap">
+    <nav class="byh-nav" aria-label="Main">
+      <a class="byh-name" href="/by-heart/">
+        <img src="/by-heart/logo-on-dark.svg" alt="" width="38" height="38" />By Heart
+      </a>
+      <a class="byh-menu-link byh-menu-how" href="/by-heart/#how">How it works</a>
+      <a class="byh-menu-link byh-menu-how" href="/by-heart/#learn">Learn</a>
+      <a class="byh-menu-link byh-menu-how" href="/by-heart/#private">Privacy</a>
+      <a class="byh-menu-link" href="/by-heart/blog/" aria-current={onBlogIndex ? 'page' : undefined}>Blog</a>
+    </nav>
+    <span id="content" tabindex="-1"></span>
+    <slot />
+  </div>
+</header>

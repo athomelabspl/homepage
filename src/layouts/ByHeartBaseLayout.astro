@@ -1,0 +1,66 @@
+---
+// BaseLayout.astro for By Heart's new look: its own styles and fonts instead of global.css.
+import '../styles/by-heart/fonts.css';
+import '../styles/by-heart/site.css';
+import Canonical from '../components/seo/Canonical.astro';
+import Analytics from '../components/Analytics.astro';
+import MarketingPixels from '../components/MarketingPixels.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import GoogleTag from '../components/GoogleTag.astro';
+import { brands } from '../config/brands';
+
+interface Props {
+  title: string;
+  description: string;
+  bodyClass?: string;
+  disableAnalytics?: boolean;
+  showSmartBanner?: boolean;
+  lang?: string;
+}
+
+const {
+  title,
+  description,
+  bodyClass,
+  disableAnalytics = false,
+  showSmartBanner = false,
+  lang = 'en',
+} = Astro.props;
+
+const brand = brands['by-heart'];
+const iosAppId = brand.stores?.ios?.appId;
+const deepLink = brand.stores?.deepLinkScheme;
+---
+
+<!doctype html>
+<html lang={lang} class="byh-root">
+  <head>
+    <GoogleTag disabled={disableAnalytics} />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{`${title} | ${brand.name}`}</title>
+    <meta name="description" content={description} />
+    <meta name="p:domain_verify" content="27c471e43d38fdb3c9e0961e1b8ec191" />
+    <link rel="preload" href="/by-heart/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/by-heart/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <Canonical />
+    <link rel="icon" href="/by-heart/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/by-heart/icon-512.png" />
+    <meta name="theme-color" content="#175F66" />
+    {
+      showSmartBanner && brand.smartAppBanner && iosAppId && (
+        <meta
+          name="apple-itunes-app"
+          content={`app-id=${iosAppId}${deepLink ? `, app-argument=${deepLink}` : ''}`}
+        />
+      )
+    }
+    <slot name="head" />
+    <Analytics brand={brand} disabled={disableAnalytics} />
+    <MarketingPixels brand={brand} disabled={disableAnalytics} />
+  </head>
+  <body data-brand={brand.id} class:list={['byh-site', bodyClass]}>
+    <slot />
+    <ConsentBanner />
+  </body>
+</html>

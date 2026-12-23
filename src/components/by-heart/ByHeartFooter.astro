@@ -1,0 +1,17 @@
+---
+import { consentStrings } from '../../config/consent-strings';
+import { cookiePolicy, getCookiePolicyPath } from '../../config/cookie-policy';
+---
+
+<footer class="byh-footer">
+  <div class="byh-wrap">
+    <span class="byh-footer-owner">© 2026 CommunicateIT</span>
+    <a href="mailto:athomelabs.studio@gmail.com">Contact</a>
+    <a href="/by-heart/legal/privacy/">Privacy policy</a>
+    <a href="/by-heart/legal/terms/">Terms</a>
+    <a href={getCookiePolicyPath('en')}>{cookiePolicy.en.title}</a>
+    <button type="button" class="cookie-settings-link" data-cc="show-preferencesModal">{consentStrings.en.settings}</button>
+    <a href="/">At Home Labs</a>
+    {Astro.slots.has('credits') && <small class="byh-footer-credits"><slot name="credits" /></small>}
+  </div>
+</footer>

@@ -1,0 +1,134 @@
+/* By Heart. Colors are the app's light tokens (by-heart repo, src/constants/theme.ts).
+   Every rule starts with a .byh- class, so nothing reaches the cookie banner, which sits outside .byh-page. */
+.byh-root { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+.byh-site {
+  --petrol: #175F66;
+  --deep: #0F3A40;
+  --ground: #E9F1EE;
+  --card: #fff;
+  --stroke: #C3D3D0;
+  --ink: #0F3A40;
+  --ink2: #46605D;
+  --lit: #C9FFF6;
+  --on: #D6ECEA;
+  --teal: #07756A;
+  --pill: #E3ECEA;
+  --sel: #DDF7F5;
+  --g: clamp(20px, 5vw, 72px);
+  color-scheme: light;
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 17px/1.6 Manrope, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+/* Type. :where() keeps these weak, so any component class can override them. */
+.byh-page, .byh-page *, .byh-page *::before, .byh-page *::after { box-sizing: border-box; min-width: 0; }
+.byh-page :where(h1, h2, h3) {
+  margin: 0;
+  font-family: Lora, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.byh-page :where(h1) { font-size: clamp(42px, 6.6vw, 100px); line-height: 1.04; letter-spacing: -.025em; }
+.byh-page :where(h2) { font-size: clamp(31px, 3.9vw, 56px); line-height: 1.1; }
+.byh-page :where(h3) { font-size: 22px; line-height: 1.28; letter-spacing: -.01em; }
+.byh-page :where(p) { margin: 0; max-width: 56ch; }
+.byh-page :where(a) { color: inherit; }
+.byh-page :where(img) { display: block; max-width: 100%; }
+
+.byh-wrap { max-width: 1360px; margin: 0 auto; padding-inline: var(--g); }
+.byh-section { padding-block: clamp(72px, 9vw, 136px); }
+.byh-petrol { background: var(--petrol); color: #fff; }
+.byh-deep { background: var(--deep); color: #fff; }
+.byh-petrol :where(p), .byh-deep :where(p) { color: var(--on); }
+.byh-lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; }
+.byh-link { font-weight: 600; color: var(--petrol); text-underline-offset: 4px; }
+.byh-link:hover { text-decoration-thickness: 2px; }
+
+.byh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--petrol);
+  color: #fff;
+  font: 700 16px/22px Manrope, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .16s ease-out, background-color .16s;
+}
+.byh-btn:active { transform: scale(.97); }
+.byh-petrol .byh-btn, .byh-deep .byh-btn { background: #fff; color: var(--deep); }
+
+.byh-page :focus-visible { outline: 3px solid #10B5A3; outline-offset: 3px; border-radius: 8px; }
+.byh-page .byh-petrol :focus-visible, .byh-page .byh-deep :focus-visible { outline-color: var(--lit); }
+
+.byh-page { display: flex; flex-direction: column; min-height: 100vh; }
+.byh-page > main { flex: 1 0 auto; }
+
+/* Menu */
+.byh-skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 10;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--deep);
+  font-weight: 700;
+}
+.byh-skip:focus { top: 12px; }
+.byh-nav { display: flex; align-items: center; gap: 32px; padding-block: 20px; color: #fff; font-weight: 600; font-size: 16px; }
+.byh-name { display: flex; align-items: center; gap: 12px; margin-right: auto; font: 600 21px Lora, serif; text-decoration: none; }
+.byh-name img { width: 38px; height: auto; }
+.byh-menu-link { padding-block: 10px; text-decoration: none; }
+.byh-menu-link:hover, .byh-menu-link[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; }
+
+/* Footer */
+.byh-footer { background: var(--deep); color: var(--on); font-size: 16px; }
+.byh-footer .byh-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding-block: 36px; }
+.byh-footer a, .byh-footer button { padding-block: 6px; }
+.byh-footer button { text-underline-offset: auto; }
+.byh-footer-owner { margin-right: auto; }
+.byh-footer-credits { flex-basis: 100%; font-size: 14px; }
+
+/* Heart */
+.byh-heart { display: block; width: 100%; height: auto; overflow: visible; }
+
+@media (max-width: 640px) {
+  .byh-nav { gap: 18px; }
+  .byh-nav .byh-menu-how { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .byh-heart-group {
+    animation: byh-arrive .42s cubic-bezier(.2, .8, .2, 1) both;
+    animation-delay: var(--d);
+    transform-box: view-box;
+    transform-origin: 120px 122px;
+  }
+  @keyframes byh-arrive {
+    from { opacity: 0; transform: scale(.92); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .byh-root { scroll-behavior: auto; }
+  .byh-page * { transition: none !important; }
+}
+
+/* Cookie banner colors. Kept here because ConsentBanner.astro's styles are inlined into every page on the site. */
+.byh-site #cc-main {
+  --cc-font-family: Manrope, system-ui, sans-serif;
+  --ck-bg: #fff;
+  --ck-ink: #0F3A40;
+  --ck-line: #C3D3D0;
+  --ck-fill: #175F66;
+  --ck-on-fill: #fff;
+}

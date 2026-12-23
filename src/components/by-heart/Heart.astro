@@ -1,0 +1,40 @@
+---
+// The app's heart, drawn at build time from shapes exported from the app's code,
+// so the browser never downloads the data.
+import data from './heart-data.json';
+
+interface Props {
+  /** A check-in answer. Leave out for the heart in the logo. */
+  level?: 'close' | 'steady' | 'distant' | 'strained';
+  glow?: boolean;
+  /** Fade the pieces in, group by group. */
+  arrive?: boolean;
+  class?: string;
+}
+
+const { level, glow = false, arrive = false, class: className } = Astro.props;
+const pieces = level ? data.levels[level] : data.logo;
+const { x, y, width, height } = data.boxes.logo;
+const groups = arrive
+  ? data.groups.filter((group) => group.length)
+  : [pieces.map((_, index) => index)];
+---
+
+<svg class:list={['byh-heart', className]} viewBox={`${x} ${y} ${width} ${height}`} aria-hidden="true">
+  {glow && <image href="/by-heart/heart-glow.png" x="-80" y="-78" width="400" height="400" opacity=".3" />}
+  {groups.map((group, k) => (
+    <g class={arrive ? 'byh-heart-group' : undefined} style={arrive ? `--d:${k * 90}ms` : undefined}>
+      {group.map((i) => (
+        <polygon
+          points={pieces[i].points}
+          fill={pieces[i].fill}
+          stroke={pieces[i].fill}
+          stroke-width="1"
+          stroke-linejoin="round"
+          opacity={pieces[i].opacity < 1 ? pieces[i].opacity : undefined}
+        />
+      ))}
+    </g>
+  ))}
+  <slot />
+</svg>

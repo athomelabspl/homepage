@@ -20,7 +20,7 @@ const {
   title,
   description,
   url = `${site}${pathname}`,
-  image = '/by-heart/logo.svg',
+  image = '/by-heart/share.png',
   imageAlt = 'By Heart',
   type = 'website',
 } = Astro.props;
@@ -35,7 +35,7 @@ const imageUrl = image.startsWith('http') ? image : `${site}${image}`;
 <meta property="og:url" content={url} />
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:alt" content={imageAlt} />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />
