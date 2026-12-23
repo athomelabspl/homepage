@@ -16,3 +16,10 @@ export function formatByHeartBlogDate(date: Date): string {
     timeZone: 'UTC',
   });
 }
+
+/** Posts to read next: the same category first, then the newest. Never the current one. */
+export function relatedPosts<T extends { id: string; data: { pubDate: Date; category: string } }>(posts: T[], current: T, count = 3): T[] {
+  const others = sortPosts(posts.filter((post) => post.id !== current.id));
+  const same = (post: T) => post.data.category === current.data.category;
+  return [...others.filter(same), ...others.filter((post) => !same(post))].slice(0, count);
+}

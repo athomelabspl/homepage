@@ -210,20 +210,29 @@ function update() {
 }
 
 function preview({ data, summary, body }) {
+  // The same classes as the site's article page, so its stylesheets apply.
   const figures = body.replace(/<BlogFigure[\s\S]*?\/>/g, (tag) => {
-    const src = tag.match(/src:\s*'([^']+)'/)?.[1];
-    return src ? `<figure><img src="${src}" alt="" style="max-width:100%;border-radius:12px"></figure>` : '';
+    const field = (name) => tag.match(new RegExp(`${name}:\\s*'([^']*)'`))?.[1] ?? '';
+    const src = field('src');
+    return src ? `<figure><img class="byh-photo" src="${src}" alt="" style="aspect-ratio:16/9"><figcaption>Photo by ${esc(field('credit'))} on ${esc(field('source') || 'Unsplash')}</figcaption></figure>` : '';
   });
-  const faq = (data.faq ?? []).map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('');
-  const html = `<div class="byh-article-page"><article class="byh-article"><header class="byh-article-header">
-    <div class="byh-eyebrow">${esc(data.category)}</div><h1>${esc(data.title)}</h1><p class="byh-article-dek">${esc(data.description)}</p></header>
-    ${data.cover?.src ? `<img src="${esc(data.cover.src)}" alt="" style="width:100%;border-radius:16px">` : ''}
-    <div class="byh-article-body">${summary.trim() ? `<div class="ai-summary"><h2>Key takeaways</h2>${marked.parse(summary)}</div>` : ''}${marked.parse(figures)}
-    ${faq ? `<h2>Frequently asked questions</h2>${faq}` : ''}</div></article></div>`;
+  const faq = (data.faq ?? []).map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>${f.elaboration ? `<p>${esc(f.elaboration)}</p>` : ''}`).join('');
+  const cover = data.cover?.src;
+  const html = `<div class="byh-page">
+    <header class="byh-petrol"><div class="byh-wrap"><div class="byh-article-head ${cover ? '' : 'byh-article-head-plain'}">
+      <div><h1>${esc(data.title)}</h1><p class="byh-lead">${esc(data.description)}</p><p class="byh-article-meta">${esc(data.category)}</p></div>
+      ${cover ? `<img class="byh-photo" src="${esc(cover)}" alt="" style="aspect-ratio:3/2">` : ''}
+    </div></div></header>
+    <div class="byh-article"><div class="byh-wrap byh-article-cols byh-article-cols-plain"><article class="byh-article-column">
+      <div class="byh-article-body">${summary.trim() ? `<div class="byh-takeaways"><h2>Key takeaways</h2>${marked.parse(summary)}</div>` : ''}${marked.parse(figures)}</div>
+      ${faq ? `<section class="byh-faq"><h2>Frequently asked questions</h2>${faq}</section>` : ''}
+    </article></div></div>
+  </div>`;
   const doc = $('preview').contentDocument;
   if (!doc.getElementById('root')) {
+    const sheets = ['fonts', 'site', 'article'].map((name) => `<link rel="stylesheet" href="/styles/by-heart/${name}.css">`).join('');
     doc.open();
-    doc.write('<!doctype html><link rel="stylesheet" href="/fonts/site.css"><link rel="stylesheet" href="/styles/global.css"><body data-brand="by-heart" class="page"><div id="root"></div>');
+    doc.write(`<!doctype html>${sheets}<body class="byh-site"><div id="root"></div>`);
     doc.close();
     doc.addEventListener('click', (e) => e.target.closest('a') && e.preventDefault());
   }

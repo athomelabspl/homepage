@@ -1,113 +1,107 @@
 ---
-import ByHeartAppLayout from '../../../layouts/ByHeartAppLayout.astro';
+import { getCollection, render } from 'astro:content';
+import ByHeartLayout from '../../../layouts/ByHeartLayout.astro';
 import ByHeartOpenGraph from '../../../components/seo/ByHeartOpenGraph.astro';
 import ByHeartBlogPostingSchema from '../../../components/seo/ByHeartBlogPostingSchema.astro';
 import FAQPageSchema from '../../../components/seo/FAQPageSchema.astro';
-import FAQ from '../../../components/mdx/FAQ.astro';
-import AISummary from '../../../components/mdx/AISummary.astro';
-import BlogCover from '../../../components/blog/BlogCover.astro';
-import BlogFigure from '../../../components/blog/BlogFigure.astro';
-import { getCollection, render } from 'astro:content';
+import Photo from '../../../components/by-heart/Photo.astro';
+import Figure from '../../../components/by-heart/Figure.astro';
+import Takeaways from '../../../components/by-heart/Takeaways.astro';
+import Faq from '../../../components/by-heart/Faq.astro';
+import Related from '../../../components/by-heart/Related.astro';
+import Signup from '../../../components/by-heart/Signup.astro';
 import { readingTimeMinutes, postSlug } from '../../../utils/blog';
-import { formatByHeartBlogDate } from '../../../utils/byHeartBlog';
+import { formatByHeartBlogDate, relatedPosts } from '../../../utils/byHeartBlog';
+import '../../../styles/by-heart/article.css';
 
 export async function getStaticPaths() {
   const posts = await getCollection('by-heart-blog');
   return posts.map((post) => ({
     params: { slug: postSlug(post.id) },
-    props: { post },
+    props: { post, related: relatedPosts(posts, post) },
   }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post, related } = Astro.props;
+const { title, description, category, pubDate, cover, faq = [] } = post.data;
+const { Content, headings } = await render(post);
 const minutes = readingTimeMinutes(post.body);
-const faqItems = post.data.faq ?? [];
+
+const contents = [
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text })),
+  ...(faq.length ? [{ id: 'faq', text: 'Frequently asked questions' }] : []),
+];
+const hasContents = contents.length >= 3;
 
 const site = Astro.site?.href.replace(/\/$/, '') ?? 'https://athomelabs.eu';
-const pagePath = `/by-heart/blog/${postSlug(post.id)}/`;
-const pageUrl = `${site}${pagePath}`;
-
+const pageUrl = `${site}/by-heart/blog/${postSlug(post.id)}/`;
+const signupOpen = Boolean(import.meta.env.PUBLIC_BYHEART_WAITLIST_URL);
 ---
 
-<ByHeartAppLayout title={post.data.title} description={post.data.description} bodyClass="page">
+<ByHeartLayout title={title} description={description}>
   <ByHeartOpenGraph
-    title={post.data.title}
-    description={post.data.description}
+    title={title}
+    description={description}
     url={pageUrl}
-    image={post.data.cover?.src}
-    imageAlt={post.data.cover?.alt}
+    image={cover?.src}
+    imageAlt={cover?.alt}
     type="article"
     slot="head"
   />
-  <ByHeartBlogPostingSchema
-    title={post.data.title}
-    description={post.data.description}
-    url={pageUrl}
-    datePublished={post.data.pubDate}
-    slot="head"
-  />
-  {faqItems.length > 0 && <FAQPageSchema items={faqItems} slot="head" />}
+  <ByHeartBlogPostingSchema title={title} description={description} url={pageUrl} datePublished={pubDate} slot="head" />
+  {faq.length > 0 && <FAQPageSchema items={faq} slot="head" />}
 
-  <div class="byh-article-page">
-    <a class="byh-back-link" href="/by-heart/blog/">
-      <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-        <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z" />
-      </svg>
-      Blog
-    </a>
-
-    <article class="byh-article">
-      <header class="byh-article-header">
-        <div class="byh-eyebrow">{post.data.category}</div>
-        <h1>{post.data.title}</h1>
-        <p class="byh-article-dek">{post.data.description}</p>
-        <div class="byh-byline">
-          <img
-            class="byh-byline-avatar"
-            src="/by-heart/logo.svg"
-            alt=""
-            width="34"
-            height="34"
-            aria-hidden="true"
-          />
-          <div class="byh-byline-text">
-            <div class="byh-byline-name">{post.data.author}</div>
-            <div class="byh-byline-meta">
-              <time datetime={post.data.pubDate.toISOString()}>
-                {formatByHeartBlogDate(post.data.pubDate)}
-              </time>
-              <span aria-hidden="true"> · </span>
-              <span>{minutes} min read</span>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {
-        post.data.cover ? (
-          <BlogCover cover={post.data.cover} />
-        ) : (
-          <div class="byh-article-hero" role="img" aria-label="Article image">
-            <span>Article image</span>
-          </div>
-        )
-      }
-
-      <div class="byh-article-body">
-        <Content components={{ AISummary, BlogFigure }} />
-      </div>
-
-      {
-        faqItems.length > 0 && (
-          <FAQ items={faqItems} heading="Frequently asked questions" class="byh-faq" />
-        )
-      }
-
-      <div class="byh-article-cta">
-        <p>By Heart is coming soon.</p>
-        <a href="/by-heart/">Learn more</a>
-      </div>
-    </article>
+  <div class:list={['byh-article-head', { 'byh-article-head-plain': !cover }]} slot="header">
+    <div>
+      <h1>{title}</h1>
+      <p class="byh-lead">{description}</p>
+      <p class="byh-article-meta">
+        {category}, <time datetime={pubDate.toISOString()}>{formatByHeartBlogDate(pubDate)}</time>, {minutes} min read
+      </p>
+      <a class="byh-back" href="/by-heart/blog/">Back to the blog</a>
+    </div>
+    {cover && <Photo src={cover.src} alt={cover.alt} ratio={3 / 2} sizes="(max-width: 900px) 100vw, 560px" eager />}
   </div>
-</ByHeartAppLayout>
+
+  <div class="byh-article">
+    <div class:list={['byh-wrap', 'byh-article-cols', { 'byh-article-cols-plain': !hasContents }]}>
+      {hasContents && (
+        <nav class="byh-toc" aria-label="In this article">
+          <b>In this article</b>
+          {contents.map((item) => <a href={`#${item.id}`}>{item.text}</a>)}
+        </nav>
+      )}
+      <article class="byh-article-column">
+        <div class="byh-article-body">
+          <Content components={{ AISummary: Takeaways, BlogFigure: Figure }} />
+        </div>
+
+        {faq.length > 0 && <Faq items={faq} />}
+
+        <aside class="byh-article-sign byh-petrol">
+          <h2>Be a better partner, day by day.</h2>
+          <p>By Heart is a private app that helps you keep track of the little things, with three small ideas a day.{signupOpen && ' Coming soon to iPhone and Android.'}</p>
+          <Signup placement="article" />
+        </aside>
+      </article>
+    </div>
+  </div>
+
+  <Related posts={related} />
+
+  <Fragment slot="credits">
+    {cover && (
+      <>
+        Cover photo by <a href={cover.creditUrl} rel="noopener noreferrer" target="_blank">{cover.credit}</a> on{' '}
+        <a href={cover.photoUrl} rel="noopener noreferrer" target="_blank">{cover.source ?? 'Unsplash'}</a>.
+      </>
+    )}
+  </Fragment>
+</ByHeartLayout>
+
+<script>
+  // A table wide enough to scroll needs to be reachable by keyboard.
+  document.querySelectorAll<HTMLTableElement>('.byh-article-body table').forEach((table) => {
+    if (table.scrollWidth > table.clientWidth) table.tabIndex = 0;
+  });
+</script>

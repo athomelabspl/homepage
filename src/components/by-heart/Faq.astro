@@ -1,0 +1,19 @@
+---
+// The questions at the end of an article, all answers open.
+interface Props {
+  items: { question: string; answer: string; elaboration?: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="byh-faq" aria-labelledby="faq">
+  <h2 id="faq">Frequently asked questions</h2>
+  {items.map((item) => (
+    <>
+      <h3>{item.question}</h3>
+      <p>{item.answer}</p>
+      {item.elaboration && <p>{item.elaboration}</p>}
+    </>
+  ))}
+</section>

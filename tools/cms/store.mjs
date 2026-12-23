@@ -62,6 +62,8 @@ function frontMatter(data) {
   if (cover?.src) {
     lines.push('cover:');
     for (const key of ['src', 'alt', 'credit', 'creditUrl', 'photoUrl']) lines.push(`  ${key}: ${cover[key] ?? ''}`.trimEnd());
+    // Only when set: an empty value would fail the site's content check.
+    if (cover.source) lines.push(`  source: ${cover.source}`);
   }
   if (Object.keys(rest).length) lines.push(yaml.dump(rest).trimEnd());
   return lines.join('\n');

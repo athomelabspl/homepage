@@ -1,0 +1,19 @@
+---
+// A photo inside an article. Posts write it as <BlogFigure>.
+import Photo from './Photo.astro';
+import type { BlogCoverData } from '../blog/BlogCover.astro';
+
+interface Props {
+  photo: BlogCoverData;
+}
+
+const { photo } = Astro.props;
+---
+
+<figure>
+  <Photo src={photo.src} alt={photo.alt} ratio={16 / 9} sizes="(max-width: 900px) 100vw, 680px" />
+  <figcaption>
+    Photo by <a href={photo.creditUrl} rel="noopener noreferrer" target="_blank">{photo.credit}</a>
+    on <a href={photo.photoUrl} rel="noopener noreferrer" target="_blank">{photo.source ?? 'Unsplash'}</a>
+  </figcaption>
+</figure>

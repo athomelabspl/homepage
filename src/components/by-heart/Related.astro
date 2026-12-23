@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
+import { postSlug } from '../../utils/blog';
+
+interface Props {
+  posts: CollectionEntry<'by-heart-blog'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+{posts.length > 0 && (
+  <section class="byh-more">
+    <div class="byh-wrap">
+      <h2>More to read</h2>
+      <div class="byh-more-grid">
+        {posts.map((post) => (
+          <a href={`/by-heart/blog/${postSlug(post.id)}/`}>
+            {post.data.cover && <Photo src={post.data.cover.src} alt="" ratio={3 / 2} sizes="(max-width: 900px) 100vw, 400px" />}
+            <h3>{post.data.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
