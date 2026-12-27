@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Breakup Reset — Email confirmed</title>
+    <title>Breakup Reset: Email confirmed</title>
     <style>
       :root { color-scheme: light dark; --bg: #f3f0e6; --ink: #1c2620; --muted: #5a6459; --btn: #3f5a2a; --on-btn: #f7f4ea; --chip: #ddded0; }
       @media (prefers-color-scheme: dark) {
@@ -27,15 +27,17 @@
       h1 { font-size: 1.6rem; line-height: 1.2; font-weight: 600; margin: 0; }
       p { font-size: 1rem; line-height: 1.5; margin: 0; color: var(--muted); }
       .btn { display: block; width: 100%; box-sizing: border-box; margin-top: 12px; padding: 15px 20px; border-radius: 14px; background: var(--btn); color: var(--on-btn); font-weight: 600; text-decoration: none; }
+      /* .mark and .btn set display, which would otherwise win over the hidden attribute. */
+      [hidden] { display: none !important; }
       .small { font-size: 0.85rem; }
     </style>
   </head>
   <body>
     <main>
-      <div class="mark" aria-hidden="true">
+      <div id="mark" class="mark" aria-hidden="true">
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
       </div>
-      <h1>Email confirmed</h1>
+      <h1 id="title">Email confirmed</h1>
       <p id="status">Opening Breakup Reset…</p>
       <a id="app-link" class="btn" href="#" hidden>Open the app</a>
       <p id="hint" class="small" hidden>On another device? Open the app there and sign in with your email and password.</p>
@@ -48,12 +50,45 @@
         var link = document.getElementById('app-link');
         if (link) link.href = appUrl;
         window.location.replace(appUrl);
+
+        // Text: the phone's language if the page has it, otherwise English. Nothing is sent anywhere.
+        var T = {
+          en: {"confirmedTitle": "Email confirmed", "opening": "Opening Breakup Reset…", "confirmedLater": "Open Breakup Reset to continue.", "confirmedHint": "On another device? Open the app there and sign in with your email and password.", "openApp": "Open the app", "expiredTitle": "This link no longer works", "expiredBody": "It has expired or was already used. Open Breakup Reset and sign in, or ask for a new email there.", "resetTitle": "Reset your password", "resetLater": "Open Breakup Reset to choose a new password.", "resetHint": "Use the phone that has Breakup Reset installed."},
+          de: {"confirmedTitle": "E-Mail bestätigt", "opening": "Breakup Reset wird geöffnet…", "confirmedLater": "Öffne Breakup Reset, um fortzufahren.", "confirmedHint": "Auf einem anderen Gerät? Öffne die App dort und melde dich mit deiner E-Mail und deinem Passwort an.", "openApp": "App öffnen", "expiredTitle": "Dieser Link funktioniert nicht mehr", "expiredBody": "Er ist abgelaufen oder wurde bereits verwendet. Öffne Breakup Reset und melde dich an oder fordere dort eine neue E-Mail an.", "resetTitle": "Passwort zurücksetzen", "resetLater": "Öffne Breakup Reset, um ein neues Passwort zu wählen.", "resetHint": "Nutze das Handy, auf dem Breakup Reset installiert ist."},
+          es: {"confirmedTitle": "Correo confirmado", "opening": "Abriendo Breakup Reset…", "confirmedLater": "Abre Breakup Reset para continuar.", "confirmedHint": "¿Estás en otro dispositivo? Abre la app allí e inicia sesión con tu correo y tu contraseña.", "openApp": "Abrir la app", "expiredTitle": "Este enlace ya no funciona", "expiredBody": "Ha caducado o ya se usó. Abre Breakup Reset e inicia sesión, o pide allí un correo nuevo.", "resetTitle": "Restablecer la contraseña", "resetLater": "Abre Breakup Reset para elegir una contraseña nueva.", "resetHint": "Usa el teléfono en el que tienes instalado Breakup Reset."},
+          fr: {"confirmedTitle": "E-mail confirmé", "opening": "Ouverture de Breakup Reset…", "confirmedLater": "Ouvrez Breakup Reset pour continuer.", "confirmedHint": "Sur un autre appareil ? Ouvrez-y l’appli et connectez-vous avec votre e-mail et votre mot de passe.", "openApp": "Ouvrir l’appli", "expiredTitle": "Ce lien ne fonctionne plus", "expiredBody": "Il a expiré ou a déjà été utilisé. Ouvrez Breakup Reset et connectez-vous, ou demandez-y un nouvel e-mail.", "resetTitle": "Réinitialisez votre mot de passe", "resetLater": "Ouvrez Breakup Reset pour choisir un nouveau mot de passe.", "resetHint": "Utilisez le téléphone sur lequel Breakup Reset est installé."},
+          pl: {"confirmedTitle": "E-mail potwierdzony", "opening": "Otwieramy Breakup Reset…", "confirmedLater": "Otwórz Breakup Reset, aby kontynuować.", "confirmedHint": "Korzystasz z innego urządzenia? Otwórz tam aplikację i zaloguj się e-mailem i hasłem.", "openApp": "Otwórz aplikację", "expiredTitle": "Ten link już nie działa", "expiredBody": "Wygasł lub został już użyty. Otwórz Breakup Reset i zaloguj się albo poproś tam o nowy e-mail.", "resetTitle": "Zresetuj hasło", "resetLater": "Otwórz Breakup Reset, aby ustawić nowe hasło.", "resetHint": "Użyj telefonu, na którym masz zainstalowaną aplikację Breakup Reset."},
+          pt: {"confirmedTitle": "E-mail confirmado", "opening": "Abrindo o Breakup Reset…", "confirmedLater": "Abra o Breakup Reset para continuar.", "confirmedHint": "Está em outro aparelho? Abra o app nele e entre com seu e-mail e sua senha.", "openApp": "Abrir o app", "expiredTitle": "Este link não funciona mais", "expiredBody": "Ele expirou ou já foi usado. Abra o Breakup Reset e entre, ou peça um novo e-mail por lá.", "resetTitle": "Redefinir a senha", "resetLater": "Abra o Breakup Reset para escolher uma nova senha.", "resetHint": "Use o celular em que o Breakup Reset está instalado."}
+        };
+        var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+        var lang = 'en';
+        for (var i = 0; i < langs.length; i++) { var l = String(langs[i] || '').slice(0, 2).toLowerCase(); if (T[l]) { lang = l; break; } }
+        var t = T[lang];
+
+        // State: Supabase puts its parameters in the query or in the hash. They are only checked, never shown.
+        var query = new URLSearchParams(search);
+        var frag = new URLSearchParams(hash.slice(1));
+        function has(name) { return query.has(name) || frag.has(name); }
+        var state = 'confirmed';
+        if (has('error') || has('error_code') || has('error_description')) state = 'expired';
+        else if (query.get('type') === 'recovery' || frag.get('type') === 'recovery') state = 'reset';
+
+        var status = document.getElementById('status');
+        var hint = document.getElementById('hint');
+        var title = t[state + 'Title'];
+        document.documentElement.lang = lang;
+        document.title = 'Breakup Reset: ' + title;
+        document.getElementById('title').textContent = title;
+        document.getElementById('mark').hidden = state !== 'confirmed';
+        status.textContent = state === 'expired' ? t.expiredBody : t.opening;
+        link.textContent = t.openApp;
+
         window.setTimeout(function () {
-          var status = document.getElementById('status');
-          var hint = document.getElementById('hint');
-          if (link) link.hidden = false;
-          if (hint) hint.hidden = false;
-          if (status) status.textContent = 'Open Breakup Reset to continue.';
+          link.hidden = false;
+          if (state === 'expired') return;
+          status.textContent = t[state + 'Later'];
+          hint.textContent = t[state + 'Hint'];
+          hint.hidden = false;
         }, 2000);
       })();
     </script>
