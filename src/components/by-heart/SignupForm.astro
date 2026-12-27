@@ -1,5 +1,6 @@
 ---
 import ComingSoon from './ComingSoon.astro';
+import Heart from './Heart.astro';
 
 interface Props {
   placement: 'hero' | 'end' | 'blog' | 'article';
@@ -35,6 +36,14 @@ const siteKey = import.meta.env.PUBLIC_BYHEART_TURNSTILE_SITE_KEY || undefined;
     <small class="byh-signup-small">We'll send launch news, plus the odd tip or offer. Unsubscribe any time. <a href="/by-heart/legal/privacy/">Privacy policy</a></small>
   </div>
 </form>
+<div class="byh-signup-done ph-no-capture" role="group" aria-labelledby={`${id}-done`} aria-describedby={`${id}-done-text`} tabindex="-1" hidden>
+  <Heart class="byh-done-heart" />
+  <p class="byh-done-kicker">One more step</p>
+  <p class="byh-done-title" id={`${id}-done`}>Check your inbox</p>
+  <p id={`${id}-done-text`}>Tap the link from By Heart sent to <strong data-email></strong> to join the list.</p>
+  <p class="byh-done-note">Nothing there? Look in spam. We send one link a day, so an earlier one still works. If you’re already on the list, no new email is sent.</p>
+  <button class="byh-done-again" type="button">Use a different email</button>
+</div>
 <noscript>
   <style>.byh-signup { display: none !important; }</style>
   <ComingSoon placement={placement} />
@@ -50,7 +59,16 @@ const siteKey = import.meta.env.PUBLIC_BYHEART_TURNSTILE_SITE_KEY || undefined;
     const input = form.querySelector<HTMLInputElement>('input[name="email"]')!;
     const trap = form.querySelector<HTMLInputElement>('input[name="website"]')!;
     const status = form.querySelector<HTMLElement>('[role="status"]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = button.textContent;
+    const done = form.nextElementSibling as HTMLElement;
     let sending = false;
+
+    done.querySelector('.byh-done-again')!.addEventListener('click', () => {
+      done.hidden = true;
+      form.hidden = false;
+      input.focus();
+    });
 
     const siteKey = form.dataset.turnstileKey;
     const captcha = siteKey ? createTurnstile(form.querySelector<HTMLElement>('.byh-turnstile')!, siteKey) : null;
@@ -70,6 +88,8 @@ const siteKey = import.meta.env.PUBLIC_BYHEART_TURNSTILE_SITE_KEY || undefined;
         return;
       }
       sending = true;
+      button.textContent = 'Sending…';
+      button.setAttribute('aria-disabled', 'true');
       const email = input.value.trim();
       const abort = new AbortController();
       let timer: ReturnType<typeof setTimeout> | undefined;
@@ -84,10 +104,11 @@ const siteKey = import.meta.env.PUBLIC_BYHEART_TURNSTILE_SITE_KEY || undefined;
           signal: abort.signal,
         });
         if (reply.status === 200) {
-          const strong = document.createElement('strong');
-          strong.textContent = 'Check your inbox.';
-          status.replaceChildren(strong, ' Tap the link we sent to confirm your spot.');
+          done.querySelector('[data-email]')!.textContent = email;
           input.value = '';
+          form.hidden = true;
+          done.hidden = false;
+          done.focus();
           // The page path only. Never the address.
           (window as any).posthog?.capture('waitlist_submitted', { page: location.pathname });
         } else if (reply.status === 400) {
@@ -102,6 +123,8 @@ const siteKey = import.meta.env.PUBLIC_BYHEART_TURNSTILE_SITE_KEY || undefined;
         clearTimeout(timer);
         captcha?.reset();
         sending = false;
+        button.textContent = label;
+        button.removeAttribute('aria-disabled');
       }
     });
   });

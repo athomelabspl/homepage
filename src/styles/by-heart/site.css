@@ -113,13 +113,31 @@
 }
 .byh-signup-row .byh-input { flex: 1 1 220px; width: auto; }
 .byh-signup-status { flex-basis: 100%; font-size: 16px; }
-.byh-page .byh-signup-status { max-width: none; color: #fff; }
+.byh-page .byh-signup-status { max-width: none; }
+.byh-page .byh-signup-status:not(:empty) { padding: 10px 16px; border-radius: 12px; background: #fff; color: #9B1C1C; font-weight: 600; }
 .byh-signup-status:empty { position: absolute; }
 .byh-signup-foot { flex-basis: 100%; min-width: 0; }
 /* Empty unless Cloudflare needs an answer from the visitor. */
 .byh-turnstile.is-open { margin-bottom: 14px; }
 .byh-signup-small { display: block; font-size: 15px; color: var(--on); }
 .byh-signup-small a { text-underline-offset: 3px; }
+/* Takes the form's place once the address is sent. */
+.byh-signup[hidden], .byh-signup-done[hidden] { display: none; }
+.byh-signup-done { max-width: 520px; padding: clamp(22px, 3vw, 32px); border-radius: 24px; background: #fff; color: var(--ink); text-align: left; overflow-wrap: anywhere; }
+.byh-page .byh-signup-done p { max-width: none; margin-top: 8px; color: var(--ink); }
+/* Faint until the link is used: the confirm page lights it. */
+.byh-signup-done .byh-done-heart { width: 48px; margin-bottom: 14px; opacity: .45; }
+/* Focused only so it is read out. Nothing on the card itself can be pressed. */
+.byh-page .byh-signup-done:focus { outline: none; }
+.byh-page .byh-signup-done .byh-done-kicker { margin: 0; color: var(--teal); font-size: 15px; font-weight: 700; }
+.byh-page .byh-signup-done .byh-done-title { margin-top: 2px; font: 600 clamp(26px, 2.6vw, 32px)/1.2 Lora, Georgia, serif; }
+.byh-page .byh-signup-done .byh-done-note { margin-top: 16px; color: var(--ink2); font-size: 15px; }
+.byh-done-again { margin-top: 12px; padding: 10px 0; border: 0; background: none; color: var(--petrol); font: 600 16px Manrope, sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.byh-page .byh-signup-done .byh-done-again:focus-visible { outline-color: var(--teal); }
+@media (prefers-reduced-motion: no-preference) {
+  .byh-signup-done { animation: byh-done .3s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes byh-done { from { opacity: 0; transform: translateY(8px); } }
+}
 .byh-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .byh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
