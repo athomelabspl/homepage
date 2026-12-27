@@ -9,9 +9,10 @@ interface Props {
 const { placement, endpoint } = Astro.props;
 const stacked = placement === 'end' || placement === 'blog';
 const id = `byh-email-${placement}`;
+const siteKey = import.meta.env.PUBLIC_BYHEART_TURNSTILE_SITE_KEY || undefined;
 ---
 
-<form class:list={['byh-signup', stacked ? 'byh-signup-stacked' : 'byh-signup-row', 'ph-no-capture']} method="post" novalidate data-endpoint={endpoint}>
+<form class:list={['byh-signup', stacked ? 'byh-signup-stacked' : 'byh-signup-row', 'ph-no-capture']} method="post" novalidate data-endpoint={endpoint} data-turnstile-key={siteKey}>
   {stacked && <label class="byh-signup-label" for={id}>Your email</label>}
   <input
     class="byh-input"
@@ -29,7 +30,10 @@ const id = `byh-email-${placement}`;
   </div>
   <button class="byh-btn" type="submit">Keep me posted</button>
   <p class="byh-signup-status" role="status"></p>
-  <small class="byh-signup-small">We'll send launch news, plus the odd tip or offer. Unsubscribe any time. <a href="/by-heart/legal/privacy/">Privacy policy</a></small>
+  <div class="byh-signup-foot">
+    <div class="byh-turnstile"></div>
+    <small class="byh-signup-small">We'll send launch news, plus the odd tip or offer. Unsubscribe any time. <a href="/by-heart/legal/privacy/">Privacy policy</a></small>
+  </div>
 </form>
 <noscript>
   <style>.byh-signup { display: none !important; }</style>
@@ -37,6 +41,8 @@ const id = `byh-email-${placement}`;
 </noscript>
 
 <script>
+  import { createTurnstile } from '../../scripts/by-heart/turnstile';
+
   const BAD_EMAIL = "That email doesn't look right. Check it and try again.";
   const FAILED = 'Something went wrong on our side. Try again in a minute.';
 
@@ -45,6 +51,10 @@ const id = `byh-email-${placement}`;
     const trap = form.querySelector<HTMLInputElement>('input[name="website"]')!;
     const status = form.querySelector<HTMLElement>('[role="status"]')!;
     let sending = false;
+
+    const siteKey = form.dataset.turnstileKey;
+    const captcha = siteKey ? createTurnstile(form.querySelector<HTMLElement>('.byh-turnstile')!, siteKey) : null;
+    if (captcha) form.addEventListener('focusin', captcha.prepare, { once: true });
 
     const invalid = (bad: boolean) => input.setAttribute('aria-invalid', String(bad));
 
@@ -60,13 +70,17 @@ const id = `byh-email-${placement}`;
         return;
       }
       sending = true;
+      const email = input.value.trim();
       const abort = new AbortController();
-      const timer = setTimeout(() => abort.abort(), 10000);
+      let timer: ReturnType<typeof setTimeout> | undefined;
       try {
+        const captchaToken = await captcha?.token();
+        // Counted from here: the visitor may need a while to answer Cloudflare.
+        timer = setTimeout(() => abort.abort(), 10000);
         const reply = await fetch(form.dataset.endpoint!, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: input.value.trim(), signup_page: location.pathname, website: trap.value }),
+          body: JSON.stringify({ email, signup_page: location.pathname, website: trap.value, captcha_token: captchaToken }),
           signal: abort.signal,
         });
         if (reply.status === 200) {
@@ -86,6 +100,7 @@ const id = `byh-email-${placement}`;
         status.textContent = FAILED;
       } finally {
         clearTimeout(timer);
+        captcha?.reset();
         sending = false;
       }
     });

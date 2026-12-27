@@ -31,6 +31,23 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
 
+# By Heart: login, password reset and email confirm links (the URL carries a one-time token)
+/by-heart/auth/*
+  Cache-Control: no-store
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+/by-heart/reset-password/*
+  Cache-Control: no-store
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+/by-heart/confirm/*
+  Cache-Control: no-store
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+
 # Mobile app deep-link verification (iOS Universal Links / Android App Links)
 /.well-known/apple-app-site-association
   Content-Type: application/json

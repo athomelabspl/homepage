@@ -76,6 +76,10 @@ We also send **optional emails** about By Heart: news, features, ideas and offer
 
 If you turn email on later in the app, or sign up on our website, we always ask you to confirm from an email.
 
+When you use the sign-up form on our website, we keep a scrambled version of your IP address to stop the form being abused. We delete it at the first sign-up after 24 hours, so usually within a day or two. We rely on our legitimate interest in keeping the form secure.
+
+The form is protected by Cloudflare Turnstile, which checks that you are not a bot. It loads when you select the form. Cloudflare then receives technical data such as your IP address and browser details. We rely on our legitimate interest in keeping the form secure. Cloudflare also uses this data, as a controller, to improve its bot detection. See the [Turnstile privacy notice](https://www.cloudflare.com/turnstile-privacy-policy/).
+
 We store your email address, your subscription status, the wording you saw, where and when you signed up, your phone's time zone and, for the United States and United Kingdom, the country, the dates you confirmed or unsubscribed, which newsletters were sent to you, and your account identifier if you have an account. We rely on your consent, or, in the United States and United Kingdom, on the local rules that allow these emails with a notice and a way to opt out.
 
 ---
@@ -124,6 +128,7 @@ If you request deletion by e-mail instead of through the app, we will delete you
 - **RevenueCat** (subscription management): processes your account identifier and purchase information, as described in §2.4.
 - **Sentry** (error reports): processes the data described in §2.5.
 - **Resend** (email delivery): processes your email address and the emails we send you (§2.6).
+- **Cloudflare** (bot protection on our website's sign-up form): processes technical data such as your IP address and browser details (§2.6).
 - **Expo** (app updates): receives technical information such as your IP address, platform and app version when the app checks for an update.
 - **Apple / Google**: process Sign in with Apple / Google sign-in data if you use those options, handle app distribution through the App Store / Google Play, and process subscription payments.
 - **Authorized persons** acting on behalf of the Controller may access data to the extent necessary to operate and maintain the app.
