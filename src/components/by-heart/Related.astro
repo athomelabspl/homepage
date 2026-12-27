@@ -19,6 +19,7 @@ const { posts } = Astro.props;
           <a href={`/by-heart/blog/${postSlug(post.id)}/`}>
             {post.data.cover && <Photo src={post.data.cover.src} alt="" ratio={3 / 2} sizes="(max-width: 900px) 100vw, 400px" />}
             <h3>{post.data.title}</h3>
+            <span class="byh-topic" data-topic={post.data.category}>{post.data.category}</span>
           </a>
         ))}
       </div>

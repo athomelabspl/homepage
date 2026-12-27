@@ -7,6 +7,7 @@ import PostCard from '../../../components/by-heart/PostCard.astro';
 import Signup from '../../../components/by-heart/Signup.astro';
 import { sortPosts } from '../../../utils/byHeartBlog';
 import '../../../styles/by-heart/blog.css';
+import '../../../styles/by-heart/topics.css';
 
 const posts = sortPosts(await getCollection('by-heart-blog'));
 const categories = [...new Set(posts.map((post) => post.data.category))];
@@ -44,7 +45,7 @@ for (const { data: { cover } } of posts) {
         <>
           <div class="byh-topics" role="group" aria-label="Topics" hidden>
             {['All', ...categories].map((name, i) => (
-              <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>
+              <button type="button" data-topic={i ? name : undefined} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>
             ))}
           </div>
           <div class="byh-posts" data-lead-sizes={leadSizes} data-card-sizes={cardSizes}>

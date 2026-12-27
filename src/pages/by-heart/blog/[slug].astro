@@ -12,6 +12,8 @@ import Related from '../../../components/by-heart/Related.astro';
 import Signup from '../../../components/by-heart/Signup.astro';
 import { readingTimeMinutes, postSlug } from '../../../utils/blog';
 import { formatByHeartBlogDate, relatedPosts } from '../../../utils/byHeartBlog';
+import { facetField } from '../../../utils/byHeartFacets.mjs';
+import '../../../styles/by-heart/topics.css';
 import '../../../styles/by-heart/article.css';
 
 export async function getStaticPaths() {
@@ -51,16 +53,22 @@ const signupOpen = Boolean(import.meta.env.PUBLIC_BYHEART_WAITLIST_URL);
   <ByHeartBlogPostingSchema title={title} description={description} url={pageUrl} datePublished={pubDate} slot="head" />
   {faq.length > 0 && <FAQPageSchema items={faq} slot="head" />}
 
-  <div class:list={['byh-article-head', { 'byh-article-head-plain': !cover }]} slot="header">
+  <div class:list={['byh-article-head', { 'byh-article-head-plain': !cover }]} data-topic={category} slot="header">
+    <Fragment set:html={facetField('byh-field')} />
     <div>
+      <a class="byh-back" href="/by-heart/blog/">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 3 4.5 8l5 5M5 8h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Blog
+      </a>
       <h1>{title}</h1>
       <p class="byh-lead">{description}</p>
       <p class="byh-article-meta">
-        {category}, <time datetime={pubDate.toISOString()}>{formatByHeartBlogDate(pubDate)}</time>, {minutes} min read
+        <span class="byh-topic">{category}</span>
+        <time datetime={pubDate.toISOString()}>{formatByHeartBlogDate(pubDate)}</time>
+        <span>{minutes} min read</span>
       </p>
-      <a class="byh-back" href="/by-heart/blog/">Back to the blog</a>
     </div>
-    {cover && <Photo src={cover.src} alt={cover.alt} ratio={3 / 2} sizes="(max-width: 900px) 100vw, 560px" eager />}
+    {cover && <Photo src={cover.src} alt={cover.alt} ratio={4 / 3} sizes="(max-width: 900px) 100vw, 600px" eager />}
   </div>
 
   <div class="byh-article">
@@ -79,6 +87,7 @@ const signupOpen = Boolean(import.meta.env.PUBLIC_BYHEART_WAITLIST_URL);
         {faq.length > 0 && <Faq items={faq} />}
 
         <aside class="byh-article-sign byh-petrol">
+          <Fragment set:html={facetField('byh-sign-field')} />
           <h2>Be a better partner, day by day.</h2>
           <p>By Heart is a private app that helps you keep track of the little things, with three small ideas a day.{signupOpen && ' Coming soon to iPhone and Android.'}</p>
           <Signup placement="article" />

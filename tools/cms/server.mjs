@@ -7,7 +7,7 @@ import { CmsError, ROOT, list, read, save, move } from './store.mjs';
 const PORT = Number(process.env.CMS_PORT ?? 4400);
 const APP = path.resolve(import.meta.dirname, '../..');
 const TYPES = {
-  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript','.svg': 'image/svg+xml',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2',
 };
 
@@ -55,6 +55,7 @@ const server = http.createServer(async (req, res) => {
 
     if (route === '/') return sendFile(res, path.join(APP, 'tools/cms'), 'index.html');
     if (route === '/marked.js') return sendFile(res, path.join(APP, 'node_modules/marked/lib'), 'marked.esm.js');
+    if (route === '/facets.js') return sendFile(res, path.join(APP, 'src/utils'), 'byHeartFacets.mjs');
     if (route.startsWith('/styles/')) return sendFile(res, path.join(APP, 'src/styles'), route.slice(8));
     return sendFile(res, path.join(ROOT, 'public'), route);
   } catch (error) {

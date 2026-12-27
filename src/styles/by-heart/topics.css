@@ -1,0 +1,8 @@
+/* One color family per blog topic: deep (grounds and headings), mid (links), bright, paper (tints).
+   The article page takes its hero's topic; a card or button carries its own. The editor preview uses this file too. */
+[data-topic], .byh-page:has(.byh-article-head[data-topic]) { --t-deep: #0B3D40; --t-mid: #12736F; --t-bright: #4FE0C8; --t-paper: #E2F6F1; }
+[data-topic='Life stage & situation'], .byh-page:has(.byh-article-head[data-topic='Life stage & situation']) { --t-deep: #480D12; --t-mid: #951B22; --t-bright: #FF7A62; --t-paper: #FBEDE4; }
+[data-topic='Noticing & remembering'], .byh-page:has(.byh-article-head[data-topic='Noticing & remembering']) { --t-deep: #4A2A04; --t-mid: #96590A; --t-bright: #FFC247; --t-paper: #FFF1D6; }
+[data-topic='Rough patches'], .byh-page:has(.byh-article-head[data-topic='Rough patches']) { --t-deep: #232B36; --t-mid: #4A5A70; --t-bright: #AFC3DE; --t-paper: #ECF0F6; }
+[data-topic='Effort & responsibility'], .byh-page:has(.byh-article-head[data-topic='Effort & responsibility']) { --t-deep: #0E2F4E; --t-mid: #1D5C8F; --t-bright: #72C4F2; --t-paper: #E5F2FB; }
+[data-topic='App & tools'], .byh-page:has(.byh-article-head[data-topic='App & tools']) { --t-deep: #123A1C; --t-mid: #2B6B35; --t-bright: #86D977; --t-paper: #E8F6E4; }

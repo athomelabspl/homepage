@@ -121,6 +121,7 @@ export function list() {
           title: data.title ?? slug,
           pubDate: String(data.pubDate ?? ''),
           category: data.category ?? '',
+          cover: data.cover?.src ?? '',
           git: place === 'blog' ? changed.get(slug) ?? '' : '',
         });
       } catch (error) {

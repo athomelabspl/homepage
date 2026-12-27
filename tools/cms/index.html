@@ -34,8 +34,9 @@
   label { display:block; font-weight:600; margin:14px 0 4px; }
   label span { font-weight:400; color:var(--muted); margin-left:6px; }
   .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  textarea { resize:vertical; }
-  #body { font:17px/1.7 Georgia,serif; padding:16px 18px; resize:none; overflow:hidden; min-height:300px; }
+  /* Every text box grows with its text, so there is only ever one thing to scroll. */
+  textarea { display:block; resize:none; overflow:hidden; }
+  #body { font:17px/1.7 Georgia,serif; padding:16px 18px; min-height:300px; }
   #summary, #note { font:15px/1.6 Georgia,serif; }
   #note { background:#fff8e6; }
   .tools { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; position:sticky; top:-16px; background:var(--bg); padding:8px 0; }
@@ -103,6 +104,7 @@
 
 <script type="module">
 import { marked } from '/marked.js';
+import { facetField } from '/facets.js';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const today = new Date().toLocaleDateString('sv');
@@ -145,7 +147,10 @@ async function open(place, slug) {
 }
 
 function show(article) {
+  const sameArticle = current?.slug === article.slug;
+  const top = sameArticle ? $('form').scrollTop : 0;
   current = article;
+  localStorage.setItem('cms-open', `${article.place}/${article.slug}`);
   const d = article.data;
   $('panes').hidden = false; $('empty').hidden = true;
   $('title').value = d.title ?? ''; $('description').value = d.description ?? '';
@@ -157,7 +162,7 @@ function show(article) {
   $('categories').innerHTML = [...new Set(articles.map((a) => a.category).filter(Boolean))].map((c) => `<option value="${esc(c)}">`).join('');
   $('internal').innerHTML = '<option value="">Link to an article…</option>' + articles.filter((a) => a.slug !== article.slug)
     .map((a) => `<option value="${a.slug}">${a.place === 'draft' ? '(proposal) ' : ''}${esc(a.title)}</option>`).join('');
-  setDirty(false); renderList(); update(); $('form').scrollTop = 0;
+  setDirty(false); renderList(); update(); $('form').scrollTop = top;
 }
 
 function addFaq(item = { question:'', answer:'' }) {
@@ -196,11 +201,21 @@ function problems({ data, body }) {
   return found;
 }
 
+// A box has to shrink before it can be measured. Note where the form was first, or it jumps.
+function fit() {
+  const form = $('form'), top = form.scrollTop;
+  form.querySelectorAll('textarea').forEach((box) => {
+    if (!box.offsetParent) return;
+    box.style.height = 'auto';
+    box.style.height = `${box.scrollHeight + 2}px`;
+  });
+  form.scrollTop = top;
+}
+
 let timer;
 function update() {
   const payload = collect();
-  $('body').style.height = 'auto'; const scroll = $('form').scrollTop;
-  $('body').style.height = `${$('body').scrollHeight + 4}px`; $('form').scrollTop = scroll;
+  fit();
   $('words').textContent = `${payload.body.split(/\s+/).filter(Boolean).length} words`;
   $('titleCount').textContent = `${payload.data.title.length} characters, about 60 show in Google`;
   $('descriptionCount').textContent = `${payload.data.description.length} characters, about 155 show in Google`;
@@ -209,34 +224,76 @@ function update() {
   clearTimeout(timer); timer = setTimeout(() => preview(payload), 200);
 }
 
+// A copy of the site's article page (src/pages/by-heart/blog/[slug].astro and the header and footer
+// around it), so its stylesheets apply. Change it when that page changes.
+const longDate = (day) => new Date(`${String(day).slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric', timeZone:'UTC' });
+const minutes = (text) => Math.max(1, Math.ceil(text.replace(/```[\s\S]*?```/g, '').replace(/<[^>]+>/g, ' ').replace(/[#*_`[\]()]/g, ' ').split(/\s+/).filter(Boolean).length / 200));
+const photo = (src, ratio, alt = '') => `<img class="byh-photo" src="${esc(src)}" alt="${esc(alt)}" style="aspect-ratio:${ratio}">`;
+
+const menu = `<nav class="byh-nav"><a class="byh-name" href="#"><img src="/by-heart/logo-on-dark.svg" alt="" width="38" height="38">By Heart</a>
+  <a class="byh-menu-link byh-menu-how" href="#">How it works</a><a class="byh-menu-link byh-menu-how" href="#">Learn</a><a class="byh-menu-link byh-menu-how" href="#">Privacy</a><a class="byh-menu-link" href="#">Blog</a></nav>`;
+
+const signup = `<aside class="byh-article-sign byh-petrol">${facetField('byh-sign-field')}<h2>Be a better partner, day by day.</h2>
+  <p>By Heart is a private app that helps you keep track of the little things, with three small ideas a day. Coming soon to iPhone and Android.</p>
+  <div class="byh-signup byh-signup-row"><input class="byh-input" placeholder="Your email" aria-label="Your email" disabled><button class="byh-btn" type="button">Keep me posted</button>
+  <div class="byh-signup-foot"><small class="byh-signup-small">We'll send launch news, plus the odd tip or offer. Unsubscribe any time. <a href="#">Privacy policy</a></small></div></div></aside>`;
+
+// Same category first, then the newest, as the site picks them.
+function moreToRead(category) {
+  const others = articles.filter((a) => a.place === 'blog' && a.slug !== current.slug)
+    .sort((a, b) => b.pubDate.localeCompare(a.pubDate) || a.slug.localeCompare(b.slug));
+  const picked = [...others.filter((a) => a.category === category), ...others.filter((a) => a.category !== category)].slice(0, 3);
+  return picked.length ? `<section class="byh-more"><div class="byh-wrap"><h2>More to read</h2><div class="byh-more-grid">
+    ${picked.map((a) => `<a href="#">${a.cover ? photo(a.cover, '3/2') : ''}<h3>${esc(a.title)}</h3><span class="byh-topic" data-topic="${esc(a.category)}">${esc(a.category)}</span></a>`).join('')}</div></div></section>` : '';
+}
+
+function footer(cover) {
+  return `<footer class="byh-footer"><div class="byh-wrap"><span class="byh-footer-owner">© ${today.slice(0, 4)} CommunicateIT</span>
+    <a href="#">Contact</a><a href="#">Privacy policy</a><a href="#">Terms</a><a href="#">Cookie policy</a><a href="#">Cookie settings</a><a href="#">At Home Labs</a>
+    ${cover?.src ? `<small class="byh-footer-credits">Cover photo by <a href="#">${esc(cover.credit)}</a> on <a href="#">${esc(cover.source || 'Unsplash')}</a>.</small>` : ''}</div></footer>`;
+}
+
 function preview({ data, summary, body }) {
-  // The same classes as the site's article page, so its stylesheets apply.
   const figures = body.replace(/<BlogFigure[\s\S]*?\/>/g, (tag) => {
     const field = (name) => tag.match(new RegExp(`${name}:\\s*'([^']*)'`))?.[1] ?? '';
     const src = field('src');
-    return src ? `<figure><img class="byh-photo" src="${src}" alt="" style="aspect-ratio:16/9"><figcaption>Photo by ${esc(field('credit'))} on ${esc(field('source') || 'Unsplash')}</figcaption></figure>` : '';
+    return src ? `<figure>${photo(src, '16/9', field('alt'))}<figcaption>Photo by <a href="#">${esc(field('credit'))}</a> on <a href="#">${esc(field('source') || 'Unsplash')}</a></figcaption></figure>` : '';
   });
-  const faq = (data.faq ?? []).map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>${f.elaboration ? `<p>${esc(f.elaboration)}</p>` : ''}`).join('');
+  const faq = data.faq ?? [];
+  const contents = marked.lexer(figures).filter((t) => t.type === 'heading' && t.depth === 2)
+    .map((t) => marked.parseInline(t.text).replace(/<[^>]+>/g, ''))
+    .concat(faq.length ? ['Frequently asked questions'] : []);
+  const toc = contents.length >= 3 ? `<nav class="byh-toc"><b>In this article</b>${contents.map((text) => `<a href="#">${text}</a>`).join('')}</nav>` : '';
   const cover = data.cover?.src;
+  const meta = `${data.category ? `<span class="byh-topic">${esc(data.category)}</span>` : ''}<span>${data.pubDate ? longDate(data.pubDate) : 'no date'}</span><span>${minutes(`${summary}\n${body}`)} min read</span>`;
   const html = `<div class="byh-page">
-    <header class="byh-petrol"><div class="byh-wrap"><div class="byh-article-head ${cover ? '' : 'byh-article-head-plain'}">
-      <div><h1>${esc(data.title)}</h1><p class="byh-lead">${esc(data.description)}</p><p class="byh-article-meta">${esc(data.category)}</p></div>
-      ${cover ? `<img class="byh-photo" src="${esc(cover)}" alt="" style="aspect-ratio:3/2">` : ''}
-    </div></div></header>
-    <div class="byh-article"><div class="byh-wrap byh-article-cols byh-article-cols-plain"><article class="byh-article-column">
+    <header class="byh-header byh-petrol"><div class="byh-wrap">${menu}
+      <div class="byh-article-head ${cover ? '' : 'byh-article-head-plain'}" data-topic="${esc(data.category)}">
+        ${facetField('byh-field')}
+        <div><a class="byh-back" href="#"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 3 4.5 8l5 5M5 8h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Blog</a><h1>${esc(data.title)}</h1><p class="byh-lead">${esc(data.description)}</p><p class="byh-article-meta">${meta}</p></div>
+        ${cover ? photo(cover, '4/3', data.cover.alt) : ''}
+      </div></div></header>
+    <main><div class="byh-article"><div class="byh-wrap byh-article-cols ${toc ? '' : 'byh-article-cols-plain'}">${toc}<article class="byh-article-column">
       <div class="byh-article-body">${summary.trim() ? `<div class="byh-takeaways"><h2>Key takeaways</h2>${marked.parse(summary)}</div>` : ''}${marked.parse(figures)}</div>
-      ${faq ? `<section class="byh-faq"><h2>Frequently asked questions</h2>${faq}</section>` : ''}
-    </article></div></div>
+      ${faq.length ? `<section class="byh-faq"><h2>Frequently asked questions</h2>${faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>${f.elaboration ? `<p>${esc(f.elaboration)}</p>` : ''}`).join('')}</section>` : ''}
+      ${signup}
+    </article></div></div>${moreToRead(data.category)}</main>
+    ${footer(data.cover)}
   </div>`;
   const doc = $('preview').contentDocument;
   if (!doc.getElementById('root')) {
-    const sheets = ['fonts', 'site', 'article'].map((name) => `<link rel="stylesheet" href="/styles/by-heart/${name}.css">`).join('');
+    const sheets = ['fonts', 'site', 'topics', 'article'].map((name) => `<link rel="stylesheet" href="/styles/by-heart/${name}.css">`).join('');
     doc.open();
     doc.write(`<!doctype html>${sheets}<body class="byh-site"><div id="root"></div>`);
     doc.close();
     doc.addEventListener('click', (e) => e.target.closest('a') && e.preventDefault());
   }
-  doc.getElementById('root').innerHTML = html;
+  const root = doc.getElementById('root');
+  root.innerHTML = html;
+  // A different article starts at its top. The same one stays where you were reading.
+  const key = `${current.place}/${current.slug}`;
+  if (root.dataset.article !== key) doc.defaultView.scrollTo({ top: 0, behavior: 'instant' });
+  root.dataset.article = key;
 }
 
 // execCommand keeps Ctrl+Z working in the text box.
@@ -287,7 +344,14 @@ document.querySelectorAll('[data-wrap]').forEach((b) => b.onclick = () => wrap(b
 document.querySelectorAll('[data-line]').forEach((b) => b.onclick = () => prefix(b.dataset.line));
 $('link').onclick = () => link();
 $('internal').onchange = (e) => { if (e.target.value) link(`/by-heart/blog/${e.target.value}/`); e.target.value = ''; };
-$('view').onchange = (e) => { $('panes').className = `panes ${e.target.value}`; if (current) update(); };
+$('view').onchange = (e) => {
+  localStorage.setItem('cms-view', e.target.value);
+  $('panes').className = `panes ${e.target.value}`;
+  if (current) update();
+};
+// Line lengths change with the window, and so do the heights the text boxes need.
+addEventListener('resize', () => current && fit());
+$('form').querySelector('details').addEventListener('toggle', fit);
 addEventListener('keydown', (e) => {
   if (!(e.ctrlKey || e.metaKey)) return;
   const key = e.key.toLowerCase();
@@ -308,7 +372,13 @@ addEventListener('focus', async () => {
     } catch (error) { say(error.message, true); }
   }
 });
-refreshList().catch((error) => say(error.message, true));
+$('view').value = localStorage.getItem('cms-view') ?? '';
+$('panes').className = `panes ${$('view').value}`;
+refreshList().then(() => {
+  const [place, slug] = (localStorage.getItem('cms-open') ?? '').split('/');
+  if (!articles.some((a) => a.place === place && a.slug === slug)) return;
+  return open(place, slug).then(() => $('list').querySelector('.item.on')?.scrollIntoView({ block:'nearest' }));
+}).catch((error) => say(error.message, true));
 </script>
 </body>
 </html>
