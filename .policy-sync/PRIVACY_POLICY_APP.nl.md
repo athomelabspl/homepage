@@ -1,6 +1,6 @@
 | Veld | Gegevens |
 |---|---|
-| **Datum van de laatste wijziging** | 18 december 2026 |
+| **Datum van de laatste wijziging** | 28 december 2026 |
 
 ## 1. Algemene informatie
 
@@ -292,6 +292,8 @@ Bij doorgiften buiten de EER worden de door de aanbieders geboden nalevingsmecha
 ## 9B. Gegevens van kinderen
 
 De app is niet gericht op kinderen. Als de Verwerkingsverantwoordelijke te weten komt dat hij gegevens van een kind zonder rechtsgrond verwerkt, neemt hij maatregelen om die te verwijderen.
+
+E-mailupdates (marketing/nieuwsbrief) zijn uitsluitend bedoeld voor personen van 16 jaar of ouder. Door u aan te melden bevestigt u dat u ten minste 16 jaar bent. Als de Verwerkingsverantwoordelijke te weten komt dat een jonger persoon zich heeft aangemeld, verwijdert hij die persoon van de mailinglijst.
 
 ---
 

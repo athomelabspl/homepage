@@ -1,6 +1,6 @@
 | Pole | Szczegóły |
 |---|---|
-| **Data ostatniej aktualizacji** | 18 grudnia 2026 |
+| **Data ostatniej aktualizacji** | 28 grudnia 2026 |
 
 ## 1. Informacje ogólne
 
@@ -292,6 +292,8 @@ W przypadku transferów poza EOG stosuje się mechanizmy zgodności zapewniane p
 ## 9B. Dane dzieci
 
 Aplikacja nie jest kierowana do dzieci. Jeżeli Administrator poweźmie informację, że przetwarza dane dziecka bez podstawy prawnej, podejmie działania w celu ich usunięcia.
+
+Aktualizacje e-mailowe (marketing/newsletter) są przeznaczone wyłącznie dla osób, które ukończyły 16 lat. Zapisując się na nie, potwierdzasz, że masz co najmniej 16 lat. Jeżeli Administrator dowie się, że zapisała się osoba młodsza, usunie ją z listy mailingowej.
 
 ---
 

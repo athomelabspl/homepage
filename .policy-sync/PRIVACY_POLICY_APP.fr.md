@@ -1,6 +1,6 @@
 | Champ | Détail |
 |---|---|
-| **Dernière mise à jour** | 18 décembre 2026 |
+| **Dernière mise à jour** | 28 décembre 2026 |
 
 ## 1. Informations générales
 
@@ -292,6 +292,8 @@ En cas de transferts hors EEE, les mécanismes de conformité fournis par les pr
 ## 9B. Données des enfants
 
 L’application n’est pas destinée aux enfants. Si le Responsable du traitement apprend qu’il traite des données d’un enfant sans base légale, il prendra des mesures pour les supprimer.
+
+Les actualités par e-mail (marketing/newsletter) sont réservées aux personnes âgées de 16 ans ou plus. En vous abonnant, vous confirmez avoir au moins 16 ans. Si le Responsable du traitement apprend qu’une personne plus jeune s’est abonnée, il la retirera de la liste de diffusion.
 
 ---
 

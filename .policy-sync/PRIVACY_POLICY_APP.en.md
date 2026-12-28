@@ -1,6 +1,6 @@
 | Field | Detail |
 |---|---|
-| **Last updated** | December 18, 2026 |
+| **Last updated** | December 28, 2026 |
 
 ## 1. General information
 
@@ -292,6 +292,8 @@ Where transfers outside the EEA occur, compliance mechanisms provided by supplie
 ## 9B. Children’s data
 
 The app is not directed at children. If the Controller becomes aware that it processes a child’s data without a legal basis, it will take steps to delete it.
+
+Email updates (marketing/newsletter) are only for people aged 16 or older. By signing up for them, you confirm that you are at least 16. If the Controller learns that a younger person has signed up, it will remove them from the mailing list.
 
 ---
 

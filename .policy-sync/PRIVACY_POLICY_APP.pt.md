@@ -1,6 +1,6 @@
 | Campo | Detalhe |
 |---|---|
-| **Última atualização** | 18 de dezembro de 2026 |
+| **Última atualização** | 28 de dezembro de 2026 |
 
 ## 1. Informações gerais
 
@@ -292,6 +292,8 @@ No caso de transferências para fora do EEE, aplicam-se mecanismos de conformida
 ## 9B. Dados de crianças
 
 A aplicação não se destina a crianças. Se o Responsável tomar conhecimento de que trata dados de uma criança sem base legal, tomará medidas para os eliminar.
+
+As atualizações por e-mail (marketing/newsletter) destinam-se apenas a pessoas com 16 anos ou mais. Ao subscrevê-las, confirma que tem pelo menos 16 anos. Se o Responsável tomar conhecimento de que se inscreveu uma pessoa mais nova, removê-la-á da lista de distribuição.
 
 ---
 

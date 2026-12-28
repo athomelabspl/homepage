@@ -1,6 +1,6 @@
 | Câmp | Detalii |
 |---|---|
-| **Data ultimei actualizări** | 18 decembrie 2026 |
+| **Data ultimei actualizări** | 28 decembrie 2026 |
 
 ## 1. Informații generale
 
@@ -292,6 +292,8 @@ Operatorul **nu ia** cu privire la dumneavoastră decizii bazate exclusiv pe pre
 ## 9B. Datele copiilor
 
 Aplicația nu se adresează copiilor. Dacă Operatorul află că prelucrează datele unui copil fără temei juridic, va lua măsuri pentru ștergerea acestora.
+
+Noutățile prin e-mail (marketing/newsletter) sunt destinate exclusiv persoanelor care au cel puțin 16 ani. Prin abonare, confirmați că aveți cel puțin 16 ani. Dacă Operatorul află că s-a abonat o persoană mai tânără, o va elimina din lista de corespondență.
 
 ---
 

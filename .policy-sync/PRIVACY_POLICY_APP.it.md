@@ -1,6 +1,6 @@
 | Campo | Dettagli |
 |---|---|
-| **Data dell’ultimo aggiornamento** | 18 dicembre 2026 |
+| **Data dell’ultimo aggiornamento** | 28 dicembre 2026 |
 
 ## 1. Informazioni generali
 
@@ -292,6 +292,8 @@ In caso di trasferimenti al di fuori del SEE si applicano i meccanismi di confor
 ## 9B. Dati dei minori
 
 L’app non è rivolta ai bambini. Qualora il Titolare venga a conoscenza del fatto che tratta i dati di un bambino senza una base giuridica, provvederà a cancellarli.
+
+Gli aggiornamenti via e-mail (marketing/newsletter) sono riservati alle persone che hanno almeno 16 anni. Iscrivendosi, Lei conferma di avere almeno 16 anni. Qualora il Titolare venga a sapere che si è iscritta una persona più giovane, la rimuoverà dalla mailing list.
 
 ---
 
