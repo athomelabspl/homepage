@@ -56,9 +56,13 @@ We do not send vault content, notes, or other free text you enter to analytics. 
 
 ### 2.4 Purchases
 
-By Heart offers a free trial followed by a monthly or yearly subscription. Purchases are made through the Apple App Store or Google Play, which process your payment. We do not receive your card details.
+By Heart is a monthly or yearly subscription that can start with a free month. Purchases, including the free month, are made through the Apple App Store or Google Play, which hold your payment details. We do not receive your card details.
 
-We use RevenueCat to manage subscriptions. It receives your account identifier and information about your purchases, such as the product, purchase and renewal dates and subscription status. We also store the date your free trial started with your account.
+We use RevenueCat to manage subscriptions. It receives your account identifier and information about your purchases, such as the product, purchase and renewal dates and subscription status. When you start a subscription, the app also sends it the prices you were shown and your phone's time zone.
+
+During your free month, we store its end date, the store, your plan and its price, your time zone, and whether the plan is set to start. We use them only to email you before the free month ends. We delete them when RevenueCat tells us the free month is over, or when you delete your account. We need this to keep our promise to remind you.
+
+We also store the date your account was created.
 
 ### 2.5 Error reports
 
@@ -66,7 +70,7 @@ We use Sentry to find and fix crashes and errors in the mobile app. A report can
 
 ### 2.6 Email
 
-We send the emails needed to run your account, such as confirming your address or resetting your password.
+We send the emails needed to run your account, such as confirming your address, resetting your password, or reminding you that a free month is about to end.
 
 We also send **optional emails** about By Heart: news, features, ideas and offers. You can unsubscribe at any time. How you join the list depends on where you are, which the app reads from your phone's time zone:
 
