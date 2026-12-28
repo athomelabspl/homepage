@@ -1,5 +1,5 @@
 import { getPublishedBreakupPosts } from '../../utils/published';
-import { LOCALES } from '../../config/locales';
+import { LEGAL_LOCALES, LOCALES } from '../../config/locales';
 import { getLegalPath } from '../../config/legal';
 import {
   MARKETING_LOCALES,
@@ -62,7 +62,7 @@ export const GET: APIRoute = async () => {
 
   entries.push(...marketingAlternates((locale) => breakupHomeHref(locale)));
 
-  for (const locale of LOCALES) {
+  for (const locale of LEGAL_LOCALES) {
     entries.push({ loc: `${site}${getLegalPath('privacy', locale)}` });
     entries.push({ loc: `${site}${getLegalPath('terms', locale)}` });
   }

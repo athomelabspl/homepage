@@ -1,0 +1,55 @@
+{
+  "_meta": "Header, footer and table-of-contents strings for the languages that only the legal pages have. Not reviewed by a native speaker.",
+  "ro": {
+    "nav.main": "Principal",
+    "nav.getApp": "Descarcă aplicația",
+    "nav.menu": "Meniu",
+    "nav.close": "Închide",
+    "store.ios.long": "Descarcă pentru iOS",
+    "store.android.long": "Descarcă pentru Android",
+    "footer.nav": "Subsol",
+    "footer.terms": "Termeni",
+    "footer.support": "Asistență: {email}",
+    "footer.language": "Limbă",
+    "legal.toc": "Pe această pagină"
+  },
+  "nl": {
+    "nav.main": "Hoofdmenu",
+    "nav.getApp": "Download de app",
+    "nav.menu": "Menu",
+    "nav.close": "Sluiten",
+    "store.ios.long": "Download voor iOS",
+    "store.android.long": "Download voor Android",
+    "footer.nav": "Voettekst",
+    "footer.terms": "Voorwaarden",
+    "footer.support": "Support: {email}",
+    "footer.language": "Taal",
+    "legal.toc": "Op deze pagina"
+  },
+  "it": {
+    "nav.main": "Principale",
+    "nav.getApp": "Scarica l’app",
+    "nav.menu": "Menu",
+    "nav.close": "Chiudi",
+    "store.ios.long": "Scarica per iOS",
+    "store.android.long": "Scarica per Android",
+    "footer.nav": "Piè di pagina",
+    "footer.terms": "Termini",
+    "footer.support": "Assistenza: {email}",
+    "footer.language": "Lingua",
+    "legal.toc": "In questa pagina"
+  },
+  "ko": {
+    "nav.main": "주 메뉴",
+    "nav.getApp": "앱 받기",
+    "nav.menu": "메뉴",
+    "nav.close": "닫기",
+    "store.ios.long": "iOS용 다운로드",
+    "store.android.long": "Android용 다운로드",
+    "footer.nav": "바닥글",
+    "footer.terms": "이용약관",
+    "footer.support": "문의: {email}",
+    "footer.language": "언어",
+    "legal.toc": "이 페이지의 내용"
+  }
+}

@@ -749,3 +749,7 @@ html{scrollbar-color:var(--br-color-border-strong) transparent}
 .yt.is-loaded .yt-title{display:none}
 /* Legal pages: the markdown dividers (---) duplicate the h2 top rule. */
 .legal hr{display:none}
+/* Korean breaks between words, not inside them. Long URLs may still wrap. */
+html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
+/* Hangul has no italic form. */
+html:lang(ko) .legal em{font-style:normal}

@@ -3,14 +3,16 @@ import { LOCALES, DEFAULT_LOCALE } from '../../config/locales';
 
 interface Props {
   paths: Partial<Record<string, string>>;
+  /** The legal pages pass their wider list. */
+  locales?: readonly string[];
 }
 
-const { paths } = Astro.props;
+const { paths, locales = LOCALES } = Astro.props;
 const site = Astro.site?.href.replace(/\/$/, '') ?? 'https://athomelabs.eu';
 ---
 
 {
-  LOCALES.map((locale) => {
+  locales.map((locale) => {
     const path = paths[locale];
     if (!path) return null;
     return <link rel="alternate" hreflang={locale} href={`${site}${path}`} />;

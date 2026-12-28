@@ -29,6 +29,10 @@
 /privacy-policy-de/    /breakup-reset/legal/privacy/de/    301
 /privacy-policy-pt/    /breakup-reset/legal/privacy/pt/    301
 /privacy-policy-pl/    /breakup-reset/legal/privacy/pl/    301
+/privacy-policy-ro/    /breakup-reset/legal/privacy/ro/    301
+/privacy-policy-nl/    /breakup-reset/legal/privacy/nl/    301
+/privacy-policy-it/    /breakup-reset/legal/privacy/it/    301
+/privacy-policy-ko/    /breakup-reset/legal/privacy/ko/    301
 
 # Breakup Reset - Terms of Service
 /terms-of-service-en/  /breakup-reset/legal/terms/en/      301
@@ -37,6 +41,10 @@
 /terms-of-service-de/  /breakup-reset/legal/terms/de/      301
 /terms-of-service-pt/  /breakup-reset/legal/terms/pt/      301
 /terms-of-service-pl/  /breakup-reset/legal/terms/pl/      301
+/terms-of-service-ro/  /breakup-reset/legal/terms/ro/      301
+/terms-of-service-nl/  /breakup-reset/legal/terms/nl/      301
+/terms-of-service-it/  /breakup-reset/legal/terms/it/      301
+/terms-of-service-ko/  /breakup-reset/legal/terms/ko/      301
 
 # By Heart: any missing page under /by-heart/ shows the By Heart 404
 /by-heart/*    /by-heart/404/    404

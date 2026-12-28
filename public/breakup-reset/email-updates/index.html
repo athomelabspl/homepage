@@ -30,6 +30,7 @@
       .eu .btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
       @media (prefers-reduced-motion:reduce){.eu .btn{transition:none}}
       @media (prefers-color-scheme:dark){.eu{--bg:#141C17;--ink:#F7F4EA;--muted:#B8C0AE;--btn:#8FBF7A;--on-btn:#1C2620;--focus:#D6EBBE;color-scheme:dark}}
+      html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
     </style>
   </head>
   <body class="eu">
@@ -89,6 +90,34 @@
             unsubscribed: ['Inscrição cancelada', 'Você não receberá mais e-mails de marketing do Breakup Reset. Pode fechar esta página.'],
             expired: ['Link expirado ou inválido', 'Este link não é mais válido. Abra o Breakup Reset e solicite atualizações por e-mail novamente, se ainda quiser.'],
             error: ['Algo deu errado', 'Abra o link do e-mail novamente em alguns minutos.']
+          },
+          ro: {
+            confirm: ['Confirmă noutățile pe e-mail', 'Atinge butonul ca să confirmi că vrei să primești din când în când sfaturi și noutăți de la Breakup Reset.', 'Confirmă abonarea'],
+            confirmed: ['Abonare confirmată', 'Mulțumim! Noutățile Breakup Reset pe e-mail sunt confirmate. Poți închide pagina.'],
+            unsubscribed: ['Dezabonare confirmată', 'Nu vei mai primi e-mailuri de marketing de la Breakup Reset. Poți închide pagina.'],
+            expired: ['Link expirat sau nevalid', 'Acest link nu mai este valabil. Dacă mai vrei noutăți pe e-mail, deschide Breakup Reset și cere-le din nou.'],
+            error: ['Ceva nu a mers', 'Deschide din nou linkul din e-mail peste câteva minute.']
+          },
+          nl: {
+            confirm: ['Bevestig e-mailupdates', 'Tik op de knop om te bevestigen dat je af en toe tips en productnieuws van Breakup Reset wilt ontvangen.', 'Aanmelding bevestigen'],
+            confirmed: ['Je bent aangemeld', 'Bedankt! Je aanmelding voor e-mailupdates van Breakup Reset is bevestigd. Je kunt deze pagina sluiten.'],
+            unsubscribed: ['Je bent afgemeld', 'Je ontvangt geen marketingmails meer van Breakup Reset. Je kunt deze pagina sluiten.'],
+            expired: ['Link verlopen of ongeldig', 'Deze link is niet meer geldig. Wil je de e-mailupdates nog? Open Breakup Reset en vraag ze opnieuw aan.'],
+            error: ['Er ging iets mis', 'Open de link in je e-mail over een paar minuten nog eens.']
+          },
+          it: {
+            confirm: ['Conferma gli aggiornamenti via email', 'Tocca il pulsante per confermare che vuoi ricevere ogni tanto consigli e novità da Breakup Reset.', 'Conferma l’iscrizione'],
+            confirmed: ['Iscrizione confermata', 'Grazie! Gli aggiornamenti via email di Breakup Reset sono attivi. Puoi chiudere questa pagina.'],
+            unsubscribed: ['Iscrizione annullata', 'Non riceverai più email promozionali da Breakup Reset. Puoi chiudere questa pagina.'],
+            expired: ['Link scaduto o non valido', 'Questo link non è più valido. Se vuoi ancora gli aggiornamenti via email, apri Breakup Reset e richiedili di nuovo.'],
+            error: ['Qualcosa è andato storto', 'Riapri il link nell’email tra qualche minuto.']
+          },
+          ko: {
+            confirm: ['이메일 소식 신청 확인', 'Breakup Reset의 도움말과 새 소식을 가끔 받아 보려면 버튼을 눌러 주세요.', '신청 확인하기'],
+            confirmed: ['신청 완료', '고마워요! Breakup Reset 이메일 소식 신청을 마쳤어요. 이 페이지는 닫아도 돼요.'],
+            unsubscribed: ['수신 거부 완료', '이제 Breakup Reset 소식 이메일을 보내지 않아요. 이 페이지는 닫아도 돼요.'],
+            expired: ['만료되었거나 잘못된 링크', '더 이상 쓸 수 없는 링크예요. 소식을 계속 받고 싶다면 Breakup Reset을 열고 다시 신청해 주세요.'],
+            error: ['문제 발생', '몇 분 뒤에 이메일의 링크를 다시 열어 주세요.']
           }
         };
         var has = function (object, key) { return Object.prototype.hasOwnProperty.call(object, key); };

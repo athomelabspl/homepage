@@ -1,21 +1,21 @@
 ---
 import BreakupLayout from '../../../../layouts/BreakupLayout.astro';
 import Hreflang from '../../../../components/seo/Hreflang.astro';
-import { LOCALES, type Locale } from '../../../../config/locales';
+import { LEGAL_LOCALES, type LegalLocale } from '../../../../config/locales';
 import { getLegalPath } from '../../../../config/legal';
 import { getLegalTitle, loadLegalHtml } from '../../../../utils/legal';
 import { prepareLegalHtml } from '../../../../utils/breakupLegal';
 import { t } from '../../../../utils/breakupStrings';
 
 export function getStaticPaths() {
-  return LOCALES.map((locale) => ({ params: { locale } }));
+  return LEGAL_LOCALES.map((locale) => ({ params: { locale } }));
 }
 
-const { locale } = Astro.params as { locale: Locale };
+const { locale } = Astro.params as { locale: LegalLocale };
 const { html, toc } = prepareLegalHtml(loadLegalHtml('privacy', locale));
 const title = getLegalTitle('privacy', locale);
 const hreflangPaths = Object.fromEntries(
-  LOCALES.map((l) => [l, getLegalPath('privacy', l)])
+  LEGAL_LOCALES.map((l) => [l, getLegalPath('privacy', l)])
 );
 ---
 
@@ -26,7 +26,7 @@ const hreflangPaths = Object.fromEntries(
   lang={locale}
   page={{ kind: 'privacy' }}
 >
-  <Hreflang paths={hreflangPaths} slot="head" />
+  <Hreflang paths={hreflangPaths} locales={LEGAL_LOCALES} slot="head" />
   <article class="wrap" aria-labelledby="legal-h1">
     <header style="padding-block:32px 8px;max-width:780px" class="stack g12">
       <h1 class="h1-page" id="legal-h1">{title}</h1>

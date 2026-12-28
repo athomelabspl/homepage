@@ -1,5 +1,5 @@
 import type { BrandNavItem } from './brands';
-import type { Locale } from './locales';
+import { isSiteLocale, type LegalLocale, type Locale } from './locales';
 import { getLegalPath } from './legal';
 
 /** Locales with marketing landing + quizzes (EN lives at brand root). */
@@ -112,8 +112,16 @@ const CHROME: Record<
   },
 };
 
-export function getBreakupChrome(locale: Locale | MarketingLocale): {
-  lang: Locale;
+/** Header and footer labels for the languages that only have legal pages. Their other links go to English. */
+const LEGAL_ONLY_NAV: Record<Exclude<LegalLocale, Locale>, { home: string; privacy: string }> = {
+  ro: { home: 'Acasă', privacy: 'Confidențialitate' },
+  nl: { home: 'Home', privacy: 'Privacy' },
+  it: { home: 'Home', privacy: 'Privacy' },
+  ko: { home: '홈', privacy: '개인정보' },
+};
+
+export function getBreakupChrome(locale: LegalLocale | MarketingLocale): {
+  lang: LegalLocale;
   homeHref: string;
   downloadLabel: string;
   faqHeading: string;
@@ -121,6 +129,20 @@ export function getBreakupChrome(locale: Locale | MarketingLocale): {
   ogLocale: string;
   ogLocaleAlternates: string[];
 } {
+  if (!isSiteLocale(locale)) {
+    const labels = LEGAL_ONLY_NAV[locale];
+    const en = getBreakupChrome('en');
+    return {
+      ...en,
+      lang: locale,
+      nav: [
+        { label: labels.home, href: en.homeHref },
+        { label: 'Blog', href: '/breakup-reset/blog/en/' },
+        { label: labels.privacy, href: getLegalPath('privacy', locale) },
+      ],
+    };
+  }
+
   if (locale !== 'en' && locale in CHROME) {
     const landing = locale as LandingLocale;
     const ui = CHROME[landing];

@@ -8,10 +8,10 @@
   import * as CookieConsent from 'vanilla-cookieconsent';
   import { consentStrings } from '../config/consent-strings';
   import { getCookiePolicyPath } from '../config/cookie-policy';
-  import type { Locale } from '../config/locales';
+  import type { LegalLocale } from '../config/locales';
 
   const lang = document.documentElement.lang.slice(0, 2);
-  const locale = (lang in consentStrings ? lang : 'en') as Locale;
+  const locale = (lang in consentStrings ? lang : 'en') as LegalLocale;
   const s = consentStrings[locale];
 
   const policyLink = `<a href="${getCookiePolicyPath(locale)}">${s.more}</a>`;

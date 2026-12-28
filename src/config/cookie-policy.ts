@@ -1,4 +1,4 @@
-import type { Locale } from './locales';
+import { isSiteLocale, type LegalLocale, type Locale } from './locales';
 
 // Cookie policy text, one entry per language. The English entry is the reference: change all six together.
 export interface CookiePolicy {
@@ -7,7 +7,9 @@ export interface CookiePolicy {
   html: string;
 }
 
-export const getCookiePolicyPath = (locale: Locale) => (locale === 'en' ? '/cookies/' : `/cookies/${locale}/`);
+/** Languages without their own cookie policy page get the English one. */
+export const getCookiePolicyPath = (locale: LegalLocale) =>
+  locale === 'en' || !isSiteLocale(locale) ? '/cookies/' : `/cookies/${locale}/`;
 
 const email = '<a href="mailto:athomelabs.studio@gmail.com">athomelabs.studio@gmail.com</a>';
 const who = 'CommunicateIT Agnieszka Twardosz, os. Piastów 5/41, 31-623 Kraków';

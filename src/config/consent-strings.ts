@@ -1,4 +1,4 @@
-import type { Locale } from './locales';
+import type { LegalLocale } from './locales';
 
 export interface ConsentStrings {
   bannerAccept: string;
@@ -19,7 +19,7 @@ export interface ConsentStrings {
   marketingBody: string;
 }
 
-export const consentStrings: Record<Locale, ConsentStrings> = {
+export const consentStrings: Record<LegalLocale, ConsentStrings> = {
   en: {
     body: 'We use cookies to see how the site is used and to measure our ads.',
     accept: 'Accept all',
@@ -127,5 +127,77 @@ export const consentStrings: Record<Locale, ConsentStrings> = {
     analyticsBody: 'Mostram-nos que páginas são usadas.',
     marketing: 'Publicidade',
     marketingBody: 'Medem os nossos anúncios e podem mostrar-te anúncios noutros sítios.',
+  },
+  ro: {
+    body: 'Folosim cookie-uri ca să vedem cum este folosit site-ul și să ne măsurăm reclamele.',
+    accept: 'Acceptă tot',
+    reject: 'Respinge tot',
+    bannerAccept: 'Accept',
+    bannerReject: 'Respinge',
+    choose: 'Opțiuni',
+    save: 'Salvează alegerea',
+    close: 'Închide',
+    settings: 'Setări cookie',
+    more: 'Află mai multe',
+    necessary: 'Necesare',
+    necessaryBody: 'Țin minte alegerea ta privind cookie-urile. Site-ul are nevoie de ele, așa că sunt mereu active.',
+    analytics: 'Analiză',
+    analyticsBody: 'Ne ajută să vedem ce pagini sunt folosite.',
+    marketing: 'Publicitate',
+    marketingBody: 'Ne măsoară reclamele și îți pot afișa reclame pe alte site-uri.',
+  },
+  nl: {
+    body: 'We gebruiken cookies om te zien hoe de site wordt gebruikt en om onze advertenties te meten.',
+    accept: 'Alles accepteren',
+    reject: 'Alles weigeren',
+    bannerAccept: 'Accepteren',
+    bannerReject: 'Weigeren',
+    choose: 'Opties',
+    save: 'Keuze opslaan',
+    close: 'Sluiten',
+    settings: 'Cookie-instellingen',
+    more: 'Meer informatie',
+    necessary: 'Noodzakelijk',
+    necessaryBody: 'Onthoudt je cookiekeuze. De site heeft dit nodig, dus het staat altijd aan.',
+    analytics: 'Analyse',
+    analyticsBody: 'Helpt ons te zien welke pagina’s worden gebruikt.',
+    marketing: 'Advertenties',
+    marketingBody: 'Meten onze advertenties en kunnen je advertenties tonen op andere sites.',
+  },
+  it: {
+    body: 'Usiamo i cookie per capire come viene usato il sito e per misurare le nostre pubblicità.',
+    accept: 'Accetta tutto',
+    reject: 'Rifiuta tutto',
+    bannerAccept: 'Accetta',
+    bannerReject: 'Rifiuta',
+    choose: 'Opzioni',
+    save: 'Salva la scelta',
+    close: 'Chiudi',
+    settings: 'Impostazioni cookie',
+    more: 'Scopri di più',
+    necessary: 'Necessari',
+    necessaryBody: 'Ricorda la tua scelta sui cookie. Il sito ne ha bisogno, quindi è sempre attivo.',
+    analytics: 'Analisi',
+    analyticsBody: 'Ci aiutano a vedere quali pagine vengono usate.',
+    marketing: 'Pubblicità',
+    marketingBody: 'Misurano le nostre pubblicità e possono mostrartene su altri siti.',
+  },
+  ko: {
+    body: '사이트가 어떻게 이용되는지 확인하고 광고 효과를 측정하기 위해 쿠키를 사용해요.',
+    accept: '모두 동의',
+    reject: '모두 거부',
+    bannerAccept: '동의',
+    bannerReject: '거부',
+    choose: '설정',
+    save: '선택 저장하기',
+    close: '닫기',
+    settings: '쿠키 설정',
+    more: '자세히 보기',
+    necessary: '필수',
+    necessaryBody: '쿠키 선택을 기억해요. 사이트에 꼭 필요해서 항상 켜져 있어요.',
+    analytics: '분석',
+    analyticsBody: '어떤 페이지를 많이 보는지 알 수 있어요.',
+    marketing: '광고',
+    marketingBody: '광고 효과를 측정하고, 다른 사이트에서 광고를 보여 줄 수 있어요.',
   },
 };

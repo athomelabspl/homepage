@@ -4,10 +4,10 @@
 import { t } from '../../utils/breakupStrings';
 import { getBreakupChrome } from '../../config/breakup-chrome';
 import { getBreakupDownloadUrl, getBreakupPlayStoreUrl, storePlacements } from '../../utils/storeLinks';
-import type { Locale } from '../../config/locales';
+import type { LegalLocale } from '../../config/locales';
 
 interface Props {
-  locale: Locale;
+  locale: LegalLocale;
   /** True on the landing page, which has the #download section the button jumps to. */
   hasDownload?: boolean;
 }
