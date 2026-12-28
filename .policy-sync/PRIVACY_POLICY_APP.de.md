@@ -293,7 +293,7 @@ Bei Übermittlungen außerhalb des EWR kommen von den Anbietern bereitgestellte 
 
 Die App richtet sich nicht an Kinder. Wenn der Verantwortliche Kenntnis davon erlangt, dass er Daten eines Kindes ohne Rechtsgrundlage verarbeitet, wird er Maßnahmen zu deren Löschung ergreifen.
 
-E-Mail-Updates (Marketing/Newsletter) sind ausschließlich für Personen ab 16 Jahren bestimmt. Mit der Anmeldung bestätigen Sie, dass Sie mindestens 16 Jahre alt sind. Erfährt der Verantwortliche, dass sich eine jüngere Person angemeldet hat, entfernt er sie aus dem Verteiler.
+E-Mail-Updates (Marketing/Newsletter) sind ausschließlich für Personen ab 16 Jahren bestimmt. Mit der Anmeldung bestätigen Sie, dass Sie mindestens 16 Jahre alt sind. Erfährt der Verantwortliche, dass sich eine jüngere Person angemeldet hat, entfernt er sie aus dem Verteiler. Diese Regel gilt ab der Veröffentlichung der Version 1.1.2 der App.
 
 ---
 

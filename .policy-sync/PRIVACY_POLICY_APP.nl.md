@@ -293,7 +293,7 @@ Bij doorgiften buiten de EER worden de door de aanbieders geboden nalevingsmecha
 
 De app is niet gericht op kinderen. Als de Verwerkingsverantwoordelijke te weten komt dat hij gegevens van een kind zonder rechtsgrond verwerkt, neemt hij maatregelen om die te verwijderen.
 
-E-mailupdates (marketing/nieuwsbrief) zijn uitsluitend bedoeld voor personen van 16 jaar of ouder. Door u aan te melden bevestigt u dat u ten minste 16 jaar bent. Als de Verwerkingsverantwoordelijke te weten komt dat een jonger persoon zich heeft aangemeld, verwijdert hij die persoon van de mailinglijst.
+E-mailupdates (marketing/nieuwsbrief) zijn uitsluitend bedoeld voor personen van 16 jaar of ouder. Door u aan te melden bevestigt u dat u ten minste 16 jaar bent. Als de Verwerkingsverantwoordelijke te weten komt dat een jonger persoon zich heeft aangemeld, verwijdert hij die persoon van de mailinglijst. Deze regel geldt vanaf de publicatie van versie 1.1.2 van de app.
 
 ---
 

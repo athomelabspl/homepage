@@ -293,7 +293,7 @@ W przypadku transferów poza EOG stosuje się mechanizmy zgodności zapewniane p
 
 Aplikacja nie jest kierowana do dzieci. Jeżeli Administrator poweźmie informację, że przetwarza dane dziecka bez podstawy prawnej, podejmie działania w celu ich usunięcia.
 
-Aktualizacje e-mailowe (marketing/newsletter) są przeznaczone wyłącznie dla osób, które ukończyły 16 lat. Zapisując się na nie, potwierdzasz, że masz co najmniej 16 lat. Jeżeli Administrator dowie się, że zapisała się osoba młodsza, usunie ją z listy mailingowej.
+Aktualizacje e-mailowe (marketing/newsletter) są przeznaczone wyłącznie dla osób, które ukończyły 16 lat. Zapisując się na nie, potwierdzasz, że masz co najmniej 16 lat. Jeżeli Administrator dowie się, że zapisała się osoba młodsza, usunie ją z listy mailingowej. Zasada ta obowiązuje od publikacji wersji 1.1.2 aplikacji.
 
 ---
 

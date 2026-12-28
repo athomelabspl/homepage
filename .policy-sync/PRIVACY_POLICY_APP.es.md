@@ -293,7 +293,7 @@ Cuando existan transferencias fuera del EEE, se aplican los mecanismos de cumpli
 
 La aplicación no está dirigida a menores. Si el Responsable tiene conocimiento de que trata datos de un menor sin base jurídica, tomará medidas para eliminarlos.
 
-Las novedades por correo electrónico (marketing/boletín) están destinadas únicamente a personas de 16 años o más. Al suscribirse, usted confirma que tiene al menos 16 años. Si el Responsable tiene conocimiento de que se ha suscrito una persona menor de esa edad, la eliminará de la lista de correo.
+Las novedades por correo electrónico (marketing/boletín) están destinadas únicamente a personas de 16 años o más. Al suscribirse, usted confirma que tiene al menos 16 años. Si el Responsable tiene conocimiento de que se ha suscrito una persona menor de esa edad, la eliminará de la lista de correo. Esta norma se aplica a partir de la publicación de la versión 1.1.2 de la aplicación.
 
 ---
 

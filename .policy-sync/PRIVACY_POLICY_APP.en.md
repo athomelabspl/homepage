@@ -293,7 +293,7 @@ Where transfers outside the EEA occur, compliance mechanisms provided by supplie
 
 The app is not directed at children. If the Controller becomes aware that it processes a child’s data without a legal basis, it will take steps to delete it.
 
-Email updates (marketing/newsletter) are only for people aged 16 or older. By signing up for them, you confirm that you are at least 16. If the Controller learns that a younger person has signed up, it will remove them from the mailing list.
+Email updates (marketing/newsletter) are only for people aged 16 or older. By signing up for them, you confirm that you are at least 16. If the Controller learns that a younger person has signed up, it will remove them from the mailing list. This rule applies from the publication of version 1.1.2 of the app.
 
 ---
 
