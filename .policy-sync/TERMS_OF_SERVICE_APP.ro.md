@@ -8,7 +8,7 @@
 | **NIP** | 9512512357 |
 | **Adresa de e-mail de contact** | athomelabs.studio@gmail.com |
 | **Site web** | https://athomelabs.eu |
-| **Data ultimei actualizări** | 18 noiembrie 2026 |
+| **Data ultimei actualizări** | 28 decembrie 2026 |
 
 Acești Termeni de utilizare („Termenii”) reglementează utilizarea aplicației mobile Breakup Reset („Aplicația”). Prin descărcarea, instalarea sau utilizarea Aplicației, sunteți de acord să respectați acești Termeni. Dacă nu sunteți de acord cu ei, nu utilizați Aplicația.
 
@@ -64,7 +64,7 @@ Aplicația **nu** este un serviciu de sănătate mintală, un dispozitiv medical
 - Tot conținutul Aplicației are **exclusiv caracter informativ și de autoajutorare**.
 - Aplicația nu înlocuiește consultanța, diagnosticul sau tratamentul psihologic, psihiatric ori medical de specialitate.
 - Niciun conținut din Aplicație nu creează o relație terapeut-pacient, medic-pacient sau orice altă relație profesională.
-- Dacă treceți printr-o criză de sănătate mintală, aveți gânduri suicidare sau dorința de a le face rău altora, contactați imediat serviciile de urgență sau o linie de criză (de ex. 116 123 în Polonia, 988 în SUA, 111 în Marea Britanie sau numărul local de urgență).
+- Dacă treceți printr-o criză de sănătate mintală, aveți gânduri suicidare sau dorința de a le face rău altora, contactați imediat serviciile de urgență sau o linie de criză (de ex. 116 123 în Polonia, 988 în SUA, 111 în Marea Britanie, 113 în Țările de Jos, 02 2327 2327 în Italia, 0800 801 200 în România (de vineri până duminică, între 19:00 și 07:00), 109 în Coreea de Sud sau numărul local de urgență).
 - Pentru orice problemă de sănătate fizică sau mintală, consultați un specialist calificat.
 
 **Vă asumați întreaga responsabilitate pentru utilizarea Aplicației și pentru orice decizie luată pe baza conținutului acesteia.**
@@ -287,7 +287,7 @@ Dacă litigiul nu poate fi soluționat pe cale amiabilă, vă supuneți competen
 
 ### 15.4 Drepturile consumatorilor europeni
 
-Dacă sunteți consumator stabilit în Uniunea Europeană, nicio prevedere a prezentei secțiuni nu vă lipsește de protecția conferită de dispozițiile imperative ale legii din țara dumneavoastră de reședință. Puteți folosi și platforma de soluționare online a litigiilor a Comisiei Europene, la adresa https://ec.europa.eu/consumers/odr/.
+Dacă sunteți consumator stabilit în Uniunea Europeană, nicio prevedere a prezentei secțiuni nu vă lipsește de protecția conferită de dispozițiile imperative ale legii din țara dumneavoastră de reședință. Comisia Europeană publică lista organismelor de soluționare alternativă (extrajudiciară) a litigiilor în materie de consum la adresa https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies_ro.
 
 ---
 

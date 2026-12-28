@@ -8,7 +8,7 @@
 | **Tax ID (NIP)** | 9512512357 |
 | **Contact e-mail** | athomelabs.studio@gmail.com |
 | **Website** | https://athomelabs.eu |
-| **Last updated** | November 18, 2026 |
+| **Last updated** | December 28, 2026 |
 
 These Terms of Service ("Terms") govern your use of the Breakup Reset mobile application ("App"). By downloading, installing, or using the App, you agree to be bound by these Terms. If you do not agree, do not use the App.
 
@@ -64,7 +64,7 @@ The App is **not** a mental health service, medical device, or replacement for p
 - All content in the App is for **informational and self-help purposes only**.
 - The App is not a substitute for professional psychological, psychiatric, or medical advice, diagnosis, or treatment.
 - No content in the App creates a therapist-patient, doctor-patient, or any other professional relationship.
-- If you are experiencing a mental health crisis, thoughts of self-harm, or harm to others, immediately contact emergency services or a crisis helpline in your country (e.g., 988 in the US, 116 123 in Poland, 111 in the UK, or your local emergency number).
+- If you are experiencing a mental health crisis, thoughts of self-harm, or harm to others, immediately contact emergency services or a crisis helpline in your country (e.g., 988 in the US, 116 123 in Poland, 111 in the UK, 113 in the Netherlands, 02 2327 2327 in Italy, 0800 801 200 in Romania (Friday to Sunday, 19:00 to 07:00), 109 in South Korea, or your local emergency number).
 - You should consult a qualified professional for any health or mental health concerns.
 
 **You assume full responsibility for your use of the App and any decisions you make based on its content.**
@@ -287,7 +287,7 @@ If the dispute cannot be resolved informally, you agree to submit to the exclusi
 
 ### 15.4 European Consumer Rights
 
-If you are a consumer based in the European Union, nothing in this section deprives you of the protection afforded to you by mandatory provisions of the law of your country of residence. You may also access the European Commission's Online Dispute Resolution platform at https://ec.europa.eu/consumers/odr/.
+If you are a consumer based in the European Union, nothing in this section deprives you of the protection afforded to you by mandatory provisions of the law of your country of residence. The European Commission publishes a list of out-of-court (alternative) dispute resolution bodies for consumers at https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies_en.
 
 ---
 

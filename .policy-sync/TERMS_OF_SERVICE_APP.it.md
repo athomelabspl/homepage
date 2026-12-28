@@ -8,7 +8,7 @@
 | **NIP** | 9512512357 |
 | **E-mail di contatto** | athomelabs.studio@gmail.com |
 | **Sito web** | https://athomelabs.eu |
-| **Data dell’ultimo aggiornamento** | 18 novembre 2026 |
+| **Data dell’ultimo aggiornamento** | 28 dicembre 2026 |
 
 I presenti Termini di servizio (“Termini”) disciplinano l’uso dell’applicazione mobile Breakup Reset (“Applicazione”). Scaricando, installando o utilizzando l’Applicazione, Lei accetta di essere vincolato dai presenti Termini. Se non li accetta, non utilizzi l’Applicazione.
 
@@ -64,7 +64,7 @@ L’Applicazione **non** è un servizio di salute mentale né un dispositivo med
 - Tutti i contenuti dell’Applicazione hanno **esclusivamente carattere informativo e di auto-aiuto**.
 - L’Applicazione non sostituisce la consulenza, la diagnosi o il trattamento psicologico, psichiatrico o medico professionale.
 - Nessun contenuto dell’Applicazione instaura un rapporto terapeuta-paziente, medico-paziente o qualsiasi altro rapporto professionale.
-- Se sta vivendo una crisi di salute mentale, ha pensieri suicidi o l’impulso di fare del male ad altri, contatti immediatamente i servizi di emergenza o una linea di ascolto per le crisi (ad es. 116 123 in Polonia, 988 negli USA, 111 nel Regno Unito o il numero di emergenza locale).
+- Se sta vivendo una crisi di salute mentale, ha pensieri suicidi o l’impulso di fare del male ad altri, contatti immediatamente i servizi di emergenza o una linea di ascolto per le crisi (ad es. 116 123 in Polonia, 988 negli USA, 111 nel Regno Unito, 113 nei Paesi Bassi, 02 2327 2327 in Italia, 0800 801 200 in Romania (dal venerdì alla domenica, dalle 19:00 alle 07:00), 109 in Corea del Sud o il numero di emergenza locale).
 - Per qualsiasi problema di salute fisica o mentale si rivolga a uno specialista qualificato.
 
 **Lei si assume la piena responsabilità dell’uso dell’Applicazione e di ogni decisione presa sulla base dei suoi contenuti.**
@@ -287,7 +287,7 @@ Se la controversia non può essere risolta in via amichevole, Lei si sottopone a
 
 ### 15.4 Diritti dei consumatori europei
 
-Se Lei è un consumatore residente nell’Unione europea, nessuna disposizione della presente sezione La priva della tutela che Le spetta in base alle norme imperative della legge del Suo paese di residenza. Può inoltre utilizzare la piattaforma di risoluzione delle controversie online della Commissione europea all’indirizzo https://ec.europa.eu/consumers/odr/.
+Se Lei è un consumatore residente nell’Unione europea, nessuna disposizione della presente sezione La priva della tutela che Le spetta in base alle norme imperative della legge del Suo paese di residenza. La Commissione europea pubblica l’elenco degli organismi di risoluzione alternativa (extragiudiziale) delle controversie dei consumatori all’indirizzo https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies_it.
 
 ---
 

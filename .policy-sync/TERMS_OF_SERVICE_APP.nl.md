@@ -8,7 +8,7 @@
 | **NIP** | 9512512357 |
 | **E-mailadres voor contact** | athomelabs.studio@gmail.com |
 | **Website** | https://athomelabs.eu |
-| **Datum van de laatste wijziging** | 18 november 2026 |
+| **Datum van de laatste wijziging** | 28 december 2026 |
 
 Deze Gebruiksvoorwaarden (“Voorwaarden”) regelen het gebruik van de mobiele applicatie Breakup Reset (“App”). Door de App te downloaden, te installeren of te gebruiken, stemt u ermee in aan deze Voorwaarden gebonden te zijn. Als u er niet mee instemt, gebruik de App dan niet.
 
@@ -64,7 +64,7 @@ De App is **geen** dienst voor geestelijke gezondheidszorg, geen medisch hulpmid
 - Alle inhoud in de App is **uitsluitend bedoeld ter informatie en als zelfhulp**.
 - De App vervangt geen professioneel psychologisch, psychiatrisch of medisch advies, geen diagnose en geen behandeling.
 - Geen enkele inhoud in de App brengt een relatie tussen therapeut en patiënt, tussen arts en patiënt of enige andere professionele relatie tot stand.
-- Als u een psychische crisis doormaakt, zelfmoordgedachten hebt of de neiging voelt anderen iets aan te doen, neem dan onmiddellijk contact op met de hulpdiensten of een crisislijn (bijv. 116 123 in Polen, 988 in de VS, 111 in het Verenigd Koninkrijk of het lokale alarmnummer).
+- Als u een psychische crisis doormaakt, zelfmoordgedachten hebt of de neiging voelt anderen iets aan te doen, neem dan onmiddellijk contact op met de hulpdiensten of een crisislijn (bijv. 116 123 in Polen, 988 in de VS, 111 in het Verenigd Koninkrijk, 113 in Nederland, 02 2327 2327 in Italië, 0800 801 200 in Roemenië (vrijdag tot en met zondag, van 19.00 tot 07.00 uur), 109 in Zuid-Korea of het lokale alarmnummer).
 - Raadpleeg bij gezondheidsproblemen of psychische problemen een gekwalificeerde deskundige.
 
 **U draagt de volledige verantwoordelijkheid voor uw gebruik van de App en voor alle beslissingen die u op basis van de inhoud ervan neemt.**
@@ -287,7 +287,7 @@ Als het geschil niet in der minne kan worden opgelost, onderwerpt u zich voor al
 
 ### 15.4 Rechten van Europese consumenten
 
-Als u een consument bent die in de Europese Unie woont, ontneemt niets in dit artikel u de bescherming die u geniet op grond van de dwingende bepalingen van het recht van het land waar u woont. U kunt ook gebruikmaken van het platform voor onlinegeschillenbeslechting van de Europese Commissie op https://ec.europa.eu/consumers/odr/.
+Als u een consument bent die in de Europese Unie woont, ontneemt niets in dit artikel u de bescherming die u geniet op grond van de dwingende bepalingen van het recht van het land waar u woont. De Europese Commissie publiceert een lijst van instanties voor buitengerechtelijke (alternatieve) beslechting van consumentengeschillen op https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies_nl.
 
 ---
 

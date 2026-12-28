@@ -8,7 +8,7 @@
 | **NIP** | 9512512357 |
 | **Adres e-mail kontaktowy** | athomelabs.studio@gmail.com |
 | **Strona internetowa** | https://athomelabs.eu |
-| **Data ostatniej aktualizacji** | 18 listopada 2026 |
+| **Data ostatniej aktualizacji** | 28 grudnia 2026 |
 
 Niniejsze Warunki korzystania z usługi ("Warunki") regulują korzystanie z aplikacji mobilnej Breakup Reset ("Aplikacja"). Pobierając, instalując lub korzystając z Aplikacji, wyrażasz zgodę na związanie się niniejszymi Warunkami. Jeśli nie zgadzasz się na nie, nie korzystaj z Aplikacji.
 
@@ -64,7 +64,7 @@ Aplikacja **nie** jest usługą zdrowia psychicznego, urządzeniem medycznym ani
 - Wszystkie treści w Aplikacji mają **wyłącznie charakter informacyjny i samopomocowy**.
 - Aplikacja nie zastępuje profesjonalnej porady psychologicznej, psychiatrycznej ani medycznej, diagnozy ani leczenia.
 - Żadne treści w Aplikacji nie tworzą relacji terapeuta-pacjent, lekarz-pacjent ani żadnej innej relacji profesjonalnej.
-- Jeśli doświadczasz kryzysu zdrowia psychicznego, myśli samobójczych lub chęci skrzywdzenia innych, natychmiast skontaktuj się ze służbami ratunkowymi lub kryzysowym numerem zaufania (np. 116 123 w Polsce, 988 w USA, 111 w Wielkiej Brytanii lub lokalnym numerem alarmowym).
+- Jeśli doświadczasz kryzysu zdrowia psychicznego, myśli samobójczych lub chęci skrzywdzenia innych, natychmiast skontaktuj się ze służbami ratunkowymi lub kryzysowym numerem zaufania (np. 116 123 w Polsce, 988 w USA, 111 w Wielkiej Brytanii, 113 w Holandii, 02 2327 2327 we Włoszech, 0800 801 200 w Rumunii (od piątku do niedzieli w godz. 19:00–07:00), 109 w Korei Południowej lub lokalnym numerem alarmowym).
 - W przypadku jakichkolwiek problemów zdrowotnych lub psychicznych należy skonsultować się z wykwalifikowanym specjalistą.
 
 **Ponosisz pełną odpowiedzialność za korzystanie z Aplikacji i wszelkie decyzje podjęte na podstawie jej treści.**
@@ -287,7 +287,7 @@ Jeśli spór nie może zostać rozwiązany polubownie, poddajesz się wyłączne
 
 ### 15.4 Prawa konsumentów europejskich
 
-Jeśli jesteś konsumentem z siedzibą w Unii Europejskiej, żadne postanowienie niniejszej sekcji nie pozbawia Cię ochrony przysługującej Ci na mocy bezwzględnie obowiązujących przepisów prawa Twojego kraju zamieszkania. Możesz również skorzystać z platformy internetowego rozstrzygania sporów Komisji Europejskiej pod adresem https://ec.europa.eu/consumers/odr/.
+Jeśli jesteś konsumentem z siedzibą w Unii Europejskiej, żadne postanowienie niniejszej sekcji nie pozbawia Cię ochrony przysługującej Ci na mocy bezwzględnie obowiązujących przepisów prawa Twojego kraju zamieszkania. Listę podmiotów zajmujących się pozasądowym rozstrzyganiem sporów konsumenckich (ADR) publikuje Komisja Europejska pod adresem https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies_pl.
 
 ---
 

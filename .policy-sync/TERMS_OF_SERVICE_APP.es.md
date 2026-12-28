@@ -8,7 +8,7 @@
 | **NIF (NIP)** | 9512512357 |
 | **Correo de contacto** | athomelabs.studio@gmail.com |
 | **Sitio web** | https://athomelabs.eu |
-| **Última actualización** | 18 de noviembre de 2026 |
+| **Última actualización** | 28 de diciembre de 2026 |
 
 Estos Términos de Servicio ("Términos") rigen el uso de la aplicación móvil Breakup Reset ("Aplicación"). Al descargar, instalar o usar la Aplicación, usted acepta estar sujeto a estos Términos. Si no está de acuerdo, no utilice la Aplicación.
 
@@ -64,7 +64,7 @@ La Aplicación **no** es un servicio de salud mental, un dispositivo médico ni 
 - Todo el contenido de la Aplicación es **únicamente con fines informativos y de autoayuda**.
 - La Aplicación no sustituye el asesoramiento, diagnóstico o tratamiento psicológico, psiquiátrico o médico profesional.
 - Ningún contenido de la Aplicación crea una relación terapeuta-paciente, médico-paciente ni ninguna otra relación profesional.
-- Si está experimentando una crisis de salud mental, pensamientos de autolesión o de dañar a otros, contacte inmediatamente con los servicios de emergencia o una línea de crisis en su país (p. ej., 988 en EE. UU., 116 123 en Polonia, 111 en el Reino Unido o su número de emergencia local).
+- Si está experimentando una crisis de salud mental, pensamientos de autolesión o de dañar a otros, contacte inmediatamente con los servicios de emergencia o una línea de crisis en su país (p. ej., 988 en EE. UU., 116 123 en Polonia, 111 en el Reino Unido, 113 en los Países Bajos, 02 2327 2327 en Italia, 0800 801 200 en Rumanía (de viernes a domingo, de 19:00 a 07:00), 109 en Corea del Sur o su número de emergencia local).
 - Debe consultar a un profesional cualificado para cualquier problema de salud o salud mental.
 
 **Usted asume toda la responsabilidad por su uso de la Aplicación y cualquier decisión que tome basándose en su contenido.**
@@ -287,7 +287,7 @@ Si la disputa no puede resolverse de manera informal, usted acepta someterse a l
 
 ### 15.4 Derechos del Consumidor Europeo
 
-Si usted es un consumidor con sede en la Unión Europea, nada en esta sección le priva de la protección que le otorgan las disposiciones imperativas de la ley de su país de residencia. También puede acceder a la plataforma de Resolución de Disputas en Línea de la Comisión Europea en https://ec.europa.eu/consumers/odr/.
+Si usted es un consumidor con sede en la Unión Europea, nada en esta sección le priva de la protección que le otorgan las disposiciones imperativas de la ley de su país de residencia. La Comisión Europea publica una lista de organismos de resolución alternativa (extrajudicial) de litigios de consumo en https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies_es.
 
 ---
 

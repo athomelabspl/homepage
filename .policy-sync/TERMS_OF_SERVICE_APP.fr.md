@@ -8,7 +8,7 @@
 | **N° d'identification fiscale (NIP)** | 9512512357 |
 | **E-mail de contact** | athomelabs.studio@gmail.com |
 | **Site web** | https://athomelabs.eu |
-| **Dernière mise à jour** | 18 novembre 2026 |
+| **Dernière mise à jour** | 28 décembre 2026 |
 
 Les présentes Conditions d'Utilisation ("Conditions") régissent votre utilisation de l'application mobile Breakup Reset ("Application"). En téléchargeant, installant ou utilisant l'Application, vous acceptez d'être lié par ces Conditions. Si vous n'êtes pas d'accord, n'utilisez pas l'Application.
 
@@ -64,7 +64,7 @@ L'Application **n'est pas** un service de santé mentale, un dispositif médical
 - Tout le contenu de l'Application est **uniquement à titre informatif et d'auto-assistance**.
 - L'Application ne remplace pas un avis, un diagnostic ou un traitement psychologique, psychiatrique ou médical professionnel.
 - Aucun contenu de l'Application ne crée une relation thérapeute-patient, médecin-patient ou toute autre relation professionnelle.
-- Si vous traversez une crise de santé mentale, avez des pensées suicidaires ou d'envie de nuire à autrui, contactez immédiatement les services d'urgence ou une ligne d'écoute dans votre pays (par exemple, 3114 en France, 116 123 en Pologne, 988 aux États-Unis, 111 au Royaume-Uni ou votre numéro d'urgence local).
+- Si vous traversez une crise de santé mentale, avez des pensées suicidaires ou d'envie de nuire à autrui, contactez immédiatement les services d'urgence ou une ligne d'écoute dans votre pays (par exemple, 3114 en France, 116 123 en Pologne, 988 aux États-Unis, 111 au Royaume-Uni, 113 aux Pays-Bas, 02 2327 2327 en Italie, 0800 801 200 en Roumanie (du vendredi au dimanche, de 19 h à 7 h), 109 en Corée du Sud ou votre numéro d'urgence local).
 - Vous devriez consulter un professionnel qualifié pour tout problème de santé ou de santé mentale.
 
 **Vous assumez l'entière responsabilité de votre utilisation de l'Application et de toute décision prise sur la base de son contenu.**
@@ -287,7 +287,7 @@ Si le litige ne peut être résolu de manière informelle, vous acceptez de vous
 
 ### 15.4 Droits des Consommateurs Européens
 
-Si vous êtes un consommateur situé dans l'Union européenne, aucune disposition de la présente section ne vous prive de la protection que vous confèrent les dispositions impératives de la loi de votre pays de résidence. Vous pouvez également accéder à la plateforme de Règlement en Ligne des Litiges de la Commission européenne à l'adresse https://ec.europa.eu/consumers/odr/.
+Si vous êtes un consommateur situé dans l'Union européenne, aucune disposition de la présente section ne vous prive de la protection que vous confèrent les dispositions impératives de la loi de votre pays de résidence. La Commission européenne publie la liste des organismes de règlement extrajudiciaire des litiges de consommation à l'adresse https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies_fr.
 
 ---
 

@@ -8,7 +8,7 @@
 | **Steuernummer (NIP)** | 9512512357 |
 | **Kontakt-E-Mail** | athomelabs.studio@gmail.com |
 | **Website** | https://athomelabs.eu |
-| **Letzte Aktualisierung** | 18. November 2026 |
+| **Letzte Aktualisierung** | 28. Dezember 2026 |
 
 Diese Nutzungsbedingungen ("Bedingungen") regeln die Nutzung der mobilen Anwendung Breakup Reset ("App"). Durch Herunterladen, Installieren oder Nutzen der App erklären Sie sich mit diesen Bedingungen einverstanden. Wenn Sie nicht einverstanden sind, nutzen Sie die App nicht.
 
@@ -64,7 +64,7 @@ Die App ist **kein** psychologischer Dienst, kein Medizinprodukt und kein Ersatz
 - Alle Inhalte der App dienen **ausschließlich Informations- und Selbsthilfezwecken**.
 - Die App ersetzt keine professionelle psychologische, psychiatrische oder medizinische Beratung, Diagnose oder Behandlung.
 - Keine Inhalte der App begründen ein Therapeut-Patienten-Verhältnis, Arzt-Patienten-Verhältnis oder ein anderes professionelles Verhältnis.
-- Wenn Sie sich in einer psychischen Krise befinden, Gedanken an Selbstverletzung oder Fremdgefährdung haben, kontaktieren Sie sofort den Notdienst oder eine Krisenhotline in Ihrem Land (z. B. 116 123 in Polen, 0800 111 0 111 in Deutschland, 143 in Österreich, 988 in den USA oder Ihre lokale Notrufnummer).
+- Wenn Sie sich in einer psychischen Krise befinden, Gedanken an Selbstverletzung oder Fremdgefährdung haben, kontaktieren Sie sofort den Notdienst oder eine Krisenhotline in Ihrem Land (z. B. 116 123 in Polen, 0800 111 0 111 in Deutschland, 143 in Österreich, 988 in den USA, 113 in den Niederlanden, 02 2327 2327 in Italien, 0800 801 200 in Rumänien (Freitag bis Sonntag, 19:00 bis 07:00 Uhr), 109 in Südkorea oder Ihre lokale Notrufnummer).
 - Bei gesundheitlichen oder psychischen Problemen sollten Sie einen qualifizierten Fachmann konsultieren.
 
 **Sie übernehmen die volle Verantwortung für Ihre Nutzung der App und alle Entscheidungen, die Sie auf der Grundlage ihrer Inhalte treffen.**
@@ -287,7 +287,7 @@ Wenn die Streitigkeit nicht informell beigelegt werden kann, unterwerfen Sie sic
 
 ### 15.4 Europäische Verbraucherrechte
 
-Wenn Sie Verbraucher mit Sitz in der Europäischen Union sind, werden Sie durch diesen Abschnitt nicht des Schutzes beraubt, der Ihnen durch zwingende Bestimmungen des Rechts Ihres Wohnsitzlandes zusteht. Sie können auch die Plattform für Online-Streitbeilegung der Europäischen Kommission unter https://ec.europa.eu/consumers/odr/ nutzen.
+Wenn Sie Verbraucher mit Sitz in der Europäischen Union sind, werden Sie durch diesen Abschnitt nicht des Schutzes beraubt, der Ihnen durch zwingende Bestimmungen des Rechts Ihres Wohnsitzlandes zusteht. Die Europäische Kommission veröffentlicht unter https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies_de eine Liste der Stellen zur außergerichtlichen (alternativen) Streitbeilegung für Verbraucher.
 
 ---
 

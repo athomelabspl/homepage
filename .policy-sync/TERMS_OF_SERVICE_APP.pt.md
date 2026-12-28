@@ -8,7 +8,7 @@
 | **NIF (NIP)** | 9512512357 |
 | **E-mail de contacto** | athomelabs.studio@gmail.com |
 | **Site** | https://athomelabs.eu |
-| **Última atualização** | 18 de novembro de 2026 |
+| **Última atualização** | 28 de dezembro de 2026 |
 
 Estes Termos de Serviço ("Termos") regem a sua utilização da aplicação móvel Breakup Reset ("Aplicação"). Ao descarregar, instalar ou utilizar a Aplicação, concorda em ficar vinculado por estes Termos. Se não concordar, não utilize a Aplicação.
 
@@ -64,7 +64,7 @@ A Aplicação **não** é um serviço de saúde mental, um dispositivo médico n
 - Todo o conteúdo da Aplicação é **apenas para fins informativos e de autoajuda**.
 - A Aplicação não substitui aconselhamento, diagnóstico ou tratamento psicológico, psiquiátrico ou médico profissional.
 - Nenhum conteúdo da Aplicação cria uma relação terapeuta-paciente, médico-paciente ou qualquer outra relação profissional.
-- Se estiver a passar por uma crise de saúde mental, tiver pensamentos de autolesão ou de prejudicar outros, contacte imediatamente os serviços de emergência ou uma linha de crise no seu país (por exemplo, 988 nos EUA, 116 123 na Polónia, 111 no Reino Unido ou o seu número de emergência local).
+- Se estiver a passar por uma crise de saúde mental, tiver pensamentos de autolesão ou de prejudicar outros, contacte imediatamente os serviços de emergência ou uma linha de crise no seu país (por exemplo, 988 nos EUA, 116 123 na Polónia, 111 no Reino Unido, 113 nos Países Baixos, 02 2327 2327 em Itália, 0800 801 200 na Roménia (de sexta-feira a domingo, das 19h00 às 07h00), 109 na Coreia do Sul ou o seu número de emergência local).
 - Deve consultar um profissional qualificado para qualquer problema de saúde ou saúde mental.
 
 **Assume toda a responsabilidade pela sua utilização da Aplicação e por qualquer decisão tomada com base no seu conteúdo.**
@@ -287,7 +287,7 @@ Se o litígio não puder ser resolvido informalmente, concorda em submeter-se à
 
 ### 15.4 Direitos do Consumidor Europeu
 
-Se for um consumidor sediado na União Europeia, nada nesta secção o priva da proteção que lhe é conferida pelas disposições imperativas da lei do seu país de residência. Pode também aceder à plataforma de Resolução de Litígios Online da Comissão Europeia em https://ec.europa.eu/consumers/odr/.
+Se for um consumidor sediado na União Europeia, nada nesta secção o priva da proteção que lhe é conferida pelas disposições imperativas da lei do seu país de residência. A Comissão Europeia publica uma lista de entidades de resolução alternativa (extrajudicial) de litígios de consumo em https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies_pt.
 
 ---
 
