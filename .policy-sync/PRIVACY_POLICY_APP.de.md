@@ -203,6 +203,10 @@ Je nach genutzten Funktionen können Daten von folgenden Anbietern verarbeitet w
 
 - Expo/Apple/Google im Rahmen der technischen Zustellung von Push-Benachrichtigungen (Geräte-Token und Zustellung).
 
+### 5.4A Resend (E-Mail-Versand)
+
+- Resend (Plus Five Five, Inc., USA) versendet E-Mails zu Ihrem Konto (z. B. Bestätigung Ihrer Adresse, Zurücksetzen des Passworts) und, falls Sie sich angemeldet haben, E-Mail-Updates. Verarbeitet werden Ihre E-Mail-Adresse, der Inhalt der Nachrichten und Zustelldaten.
+
 ### 5.5 Autorisierte Personen
 
 - Autorisierte Personen auf Seiten des Verantwortlichen können Zugriff auf Daten haben, soweit dies für Betrieb und Weiterentwicklung der App erforderlich ist.
@@ -272,6 +276,7 @@ Je nach Konfiguration der Anbieter und den von Ihnen genutzten Funktionen:
 - Supabase arbeitet in der auditierten Konfiguration in einer EU-Region (`eu-central-1`).
 - PostHog: Die Analytik-Ingestion ist auf `https://eu.i.posthog.com` eingestellt. Je nach Anbieter-Konfiguration und genutzten Funktionen kann die Verarbeitung dennoch Übermittlungen außerhalb des EWR beinhalten.
 - Sentry: Absturzberichte werden in der EU-Region gespeichert. Je nach Anbieter-Konfiguration kann die Verarbeitung dennoch Übermittlungen außerhalb des EWR beinhalten. Für Übermittlungen an Sentry (Functional Software, Inc., USA) gilt das EU-US Data Privacy Framework oder, falls dieses nicht anwendbar ist, die im Auftragsverarbeitungsvertrag enthaltenen Standardvertragsklauseln.
+- Resend: Daten zu den versendeten E-Mails werden in den Vereinigten Staaten gespeichert.
 - Stores (Apple/Google) und Benachrichtigungsanbieter können Daten in unterschiedlichen Jurisdiktionen verarbeiten.
 
 Bei Übermittlungen außerhalb des EWR kommen von den Anbietern bereitgestellte Compliance-Mechanismen (z. B. Standardvertragsklauseln) zum Einsatz, soweit erforderlich.

@@ -203,6 +203,10 @@ Afhankelijk van de gebruikte functies kunnen gegevens door de volgende aanbieder
 
 - Expo/Apple/Google voor de technische uitvoering van pushmeldingen (apparaattoken en aflevering).
 
+### 5.4A Resend (verzending van e-mails)
+
+- Resend (Plus Five Five, Inc., VS) verstuurt e-mails over uw account (bijv. bevestiging van uw adres, opnieuw instellen van uw wachtwoord) en, als u zich hebt aangemeld, e-mailupdates. Resend verwerkt uw e-mailadres, de inhoud van de berichten en afleveringsgegevens.
+
 ### 5.5 Gemachtigde personen
 
 - Gemachtigde personen die namens de Verwerkingsverantwoordelijke handelen, kunnen toegang hebben tot gegevens voor zover dat nodig is voor het onderhoud en de ontwikkeling van de app.
@@ -272,6 +276,7 @@ Afhankelijk van de configuratie van de aanbieders en de functies die u gebruikt:
 - Supabase werkt in de geauditeerde configuratie in een EU-regio (`eu-central-1`).
 - PostHog: de opname van analysegegevens is ingesteld op `https://eu.i.posthog.com`. Afhankelijk van de configuratie van de aanbieder en uw gebruik van functies kan de verwerking toch gepaard gaan met doorgifte van gegevens buiten de EER.
 - Sentry: crashrapporten worden in de EU-regio opgeslagen. Afhankelijk van de configuratie van de aanbieder kan de verwerking toch gepaard gaan met doorgifte van gegevens buiten de EER. Voor doorgiften aan Sentry (Functional Software, Inc., VS) geldt het EU-VS Data Privacy Framework en, als dat niet van toepassing is, de standaardcontractbepalingen die in de verwerkersovereenkomst zijn opgenomen.
+- Resend: gegevens over verzonden e-mails worden in de Verenigde Staten opgeslagen.
 - De winkels (Apple/Google) en de aanbieders van meldingen kunnen gegevens in verschillende rechtsgebieden verwerken.
 
 Bij doorgiften buiten de EER worden de door de aanbieders geboden nalevingsmechanismen toegepast (bijv. standaardcontractbepalingen), voor zover die vereist zijn.

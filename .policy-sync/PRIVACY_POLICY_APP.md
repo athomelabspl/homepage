@@ -203,6 +203,10 @@ W zależności od używanych funkcji, dane mogą być przetwarzane przez następ
 
 - Expo/Apple/Google w zakresie technicznej realizacji powiadomień push (token urządzenia i doręczenie).
 
+### 5.4A Resend (wysyłka e-maili)
+
+- Resend (Plus Five Five, Inc., USA) wysyła e-maile związane z kontem (np. potwierdzenie adresu, reset hasła), a jeśli się zapisałeś, także aktualizacje e-mailowe. Przetwarza adres e-mail, treść wiadomości i dane o ich doręczeniu.
+
 ### 5.5 Upoważnione osoby
 
 - Upoważnione osoby działające po stronie Administratora mogą mieć dostęp do danych w zakresie niezbędnym do utrzymania i rozwoju aplikacji.
@@ -272,6 +276,7 @@ W zależności od konfiguracji dostawców i tego, z jakich funkcji korzystasz:
 - Supabase w audytowanej konfiguracji działa w regionie UE (`eu-central-1`).
 - PostHog: ingestion analityki jest ustawiony na `https://eu.i.posthog.com`. W zależności od konfiguracji dostawcy i korzystania z funkcji przetwarzanie może nadal wiązać się z przekazywaniem danych poza EOG.
 - Sentry: raporty o awariach są przechowywane w regionie UE. W zależności od konfiguracji dostawcy przetwarzanie może nadal wiązać się z przekazywaniem danych poza EOG. Dla transferów do Sentry (Functional Software, Inc., USA) stosuje się Data Privacy Framework UE-USA, a jeśli nie ma on zastosowania, standardowe klauzule umowne zawarte w umowie powierzenia przetwarzania.
+- Resend: dane o wysłanych e-mailach są przechowywane w Stanach Zjednoczonych.
 - Sklepy (Apple/Google) i dostawcy powiadomień mogą przetwarzać dane w różnych jurysdykcjach.
 
 W przypadku transferów poza EOG stosuje się mechanizmy zgodności zapewniane przez dostawców (np. standardowe klauzule umowne), w zakresie w jakim są wymagane.

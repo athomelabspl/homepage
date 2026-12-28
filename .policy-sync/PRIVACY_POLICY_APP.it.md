@@ -203,6 +203,10 @@ A seconda delle funzioni utilizzate, i dati possono essere trattati dai seguenti
 
 - Expo/Apple/Google per la realizzazione tecnica delle notifiche push (token del dispositivo e consegna).
 
+### 5.4A Resend (invio delle e-mail)
+
+- Resend (Plus Five Five, Inc., USA) invia le e-mail relative all’account (ad es. conferma dell’indirizzo, reimpostazione della password) e, se si è iscritto, gli aggiornamenti via e-mail. Tratta il Suo indirizzo e-mail, il contenuto dei messaggi e i dati di consegna.
+
 ### 5.5 Persone autorizzate
 
 - Le persone autorizzate che operano per conto del Titolare possono accedere ai dati nella misura necessaria alla manutenzione e allo sviluppo dell’app.
@@ -272,6 +276,7 @@ A seconda della configurazione dei fornitori e delle funzioni che utilizza:
 - Supabase, nella configurazione sottoposta ad audit, opera in una regione dell’UE (`eu-central-1`).
 - PostHog: l’acquisizione dei dati analitici è impostata su `https://eu.i.posthog.com`. A seconda della configurazione del fornitore e dell’uso delle funzioni, il trattamento può comunque comportare il trasferimento di dati al di fuori del SEE.
 - Sentry: le segnalazioni di arresti anomali sono conservate nella regione UE. A seconda della configurazione del fornitore, il trattamento può comunque comportare il trasferimento di dati al di fuori del SEE. Ai trasferimenti a Sentry (Functional Software, Inc., USA) si applica il Data Privacy Framework UE-USA e, qualora non sia applicabile, le clausole contrattuali tipo contenute nell’accordo sul trattamento dei dati.
+- Resend: i dati relativi alle e-mail inviate sono conservati negli Stati Uniti.
 - Gli store (Apple/Google) e i fornitori di notifiche possono trattare dati in diverse giurisdizioni.
 
 In caso di trasferimenti al di fuori del SEE si applicano i meccanismi di conformità messi a disposizione dai fornitori (ad es. clausole contrattuali tipo), nella misura in cui sono richiesti.

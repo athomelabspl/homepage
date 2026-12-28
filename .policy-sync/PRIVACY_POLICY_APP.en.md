@@ -203,6 +203,10 @@ Depending on the features used, data may be processed by the following providers
 
 - Expo/Apple/Google for the technical delivery of push notifications (device token and delivery).
 
+### 5.4A Resend (email delivery)
+
+- Resend (Plus Five Five, Inc., USA) sends account emails (e.g., confirming your address, resetting your password) and, if you signed up, email updates. It processes your email address, the content of the messages and delivery data.
+
 ### 5.5 Authorized persons
 
 - Authorized persons acting on behalf of the Controller may have access to data to the extent necessary to maintain and develop the app.
@@ -272,6 +276,7 @@ Depending on provider configurations and which features you use:
 - In the audited configuration, Supabase operates in an EU region (`eu-central-1`).
 - PostHog: analytics ingestion is set to `https://eu.i.posthog.com`. Depending on provider configuration and your use of features, processing may still involve transfers outside the EEA.
 - Sentry: crash reports are stored in the EU region. Depending on the provider’s configuration, processing may still involve transfers outside the EEA. Transfers to Sentry (Functional Software, Inc., USA) rely on the EU-U.S. Data Privacy Framework or, where it does not apply, on the standard contractual clauses included in the data processing agreement.
+- Resend: data about sent emails is stored in the United States.
 - Stores (Apple/Google) and notification providers may process data in various jurisdictions.
 
 Where transfers outside the EEA occur, compliance mechanisms provided by suppliers are used (e.g., standard contractual clauses), to the extent required.

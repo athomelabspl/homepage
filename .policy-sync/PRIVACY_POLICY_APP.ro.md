@@ -203,6 +203,10 @@ Mecanismul de ștergere a datelor locale la ștergerea contului este implementat
 
 - Expo/Apple/Google, în ceea ce privește realizarea tehnică a notificărilor push (tokenul dispozitivului și livrarea).
 
+### 5.4A Resend (trimiterea e-mailurilor)
+
+- Resend (Plus Five Five, Inc., SUA) trimite e-mailurile legate de cont (de ex. confirmarea adresei, resetarea parolei) și, dacă v-ați abonat, noutățile prin e-mail. Prelucrează adresa dumneavoastră de e-mail, conținutul mesajelor și datele de livrare.
+
 ### 5.5 Persoane autorizate
 
 - Persoanele autorizate care acționează din partea Operatorului pot avea acces la date în măsura necesară întreținerii și dezvoltării aplicației.
@@ -272,6 +276,7 @@ Operatorul **nu ia** cu privire la dumneavoastră decizii bazate exclusiv pe pre
 - Supabase funcționează, în configurația auditată, într-o regiune din UE (`eu-central-1`).
 - PostHog: preluarea datelor analitice este setată pe `https://eu.i.posthog.com`. În funcție de configurația furnizorului și de utilizarea funcțiilor, prelucrarea poate implica totuși transferul de date în afara SEE.
 - Sentry: rapoartele de eroare sunt stocate în regiunea UE. În funcție de configurația furnizorului, prelucrarea poate implica totuși transferul de date în afara SEE. Transferurilor către Sentry (Functional Software, Inc., SUA) li se aplică Data Privacy Framework UE-SUA, iar dacă acesta nu este aplicabil, clauzele contractuale standard incluse în acordul de prelucrare a datelor.
+- Resend: datele despre e-mailurile trimise sunt stocate în Statele Unite.
 - Magazinele (Apple/Google) și furnizorii de notificări pot prelucra date în diferite jurisdicții.
 
 În cazul transferurilor în afara SEE se aplică mecanismele de conformitate asigurate de furnizori (de ex. clauze contractuale standard), în măsura în care sunt necesare.
