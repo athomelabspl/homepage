@@ -4,7 +4,8 @@ import Photo from './Photo.astro';
 import type { BlogCoverData } from '../blog/BlogCover.astro';
 
 interface Props {
-  photo: BlogCoverData;
+  // Give the license for photos that require it (CC BY, CC BY-SA).
+  photo: BlogCoverData & { license?: string; licenseUrl?: string };
 }
 
 const { photo } = Astro.props;
@@ -15,5 +16,6 @@ const { photo } = Astro.props;
   <figcaption>
     Photo by <a href={photo.creditUrl} rel="noopener noreferrer" target="_blank">{photo.credit}</a>
     on <a href={photo.photoUrl} rel="noopener noreferrer" target="_blank">{photo.source ?? 'Unsplash'}</a>
+    {photo.license && <>(<a href={photo.licenseUrl} rel="license noopener noreferrer" target="_blank">{photo.license}</a>, cropped)</>}
   </figcaption>
 </figure>

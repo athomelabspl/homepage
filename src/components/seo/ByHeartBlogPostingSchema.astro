@@ -9,11 +9,12 @@ interface Props {
   url: string;
   datePublished: Date | string;
   dateModified?: Date | string;
+  image?: string;
 }
 
 const site = Astro.site?.href.replace(/\/$/, '') ?? 'https://athomelabs.eu';
 
-const { title, description, url, datePublished, dateModified } = Astro.props;
+const { title, description, url, datePublished, dateModified, image } = Astro.props;
 
 const published =
   datePublished instanceof Date ? datePublished.toISOString() : new Date(datePublished).toISOString();
@@ -31,6 +32,7 @@ const modified = dateModified
     '@type': 'BlogPosting',
     headline: title,
     description,
+    ...(image && { image: new URL(image, site).href }),
     datePublished: published,
     dateModified: modified,
     inLanguage: 'en',

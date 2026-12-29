@@ -50,7 +50,7 @@ const signupOpen = Boolean(import.meta.env.PUBLIC_BYHEART_WAITLIST_URL);
     type="article"
     slot="head"
   />
-  <ByHeartBlogPostingSchema title={title} description={description} url={pageUrl} datePublished={pubDate} slot="head" />
+  <ByHeartBlogPostingSchema title={title} description={description} url={pageUrl} datePublished={pubDate} image={cover?.src} slot="head" />
   {faq.length > 0 && <FAQPageSchema items={faq} slot="head" />}
 
   <div class:list={['byh-article-head', { 'byh-article-head-plain': !cover }]} data-topic={category} slot="header">
