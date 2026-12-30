@@ -22,14 +22,9 @@ Desktop.ini
 *.log
 npm-debug.log*
 
-# Internal planning & content-production docs (local only)
-docs/MIGRATION_PLAN.md
-docs/AI_CONTENT_GENERATOR_BRIEF.md
-docs/BREAKUP_RESET_CONTENT_BRIEFS.md
-docs/AI_OVERUSED_PHRASES.md
-docs/QUIZ_IDEAS.md
-docs/*_BRIEF*.md
-docs/*_PLAN.md
+# Internal planning, research and draft docs (local only: this repo is public).
+# Files already tracked stay tracked. To publish a new one on purpose: git add -f
+docs/
 scripts/convert-content-briefs.py
 
 # Impeccable design sketches and decision pages (local only)
