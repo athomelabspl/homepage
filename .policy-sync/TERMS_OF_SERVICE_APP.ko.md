@@ -287,7 +287,7 @@ Breakup Reset은 이별이나 정서적 전환기를 겪는 이용자를 돕기 
 
 ### 15.4 유럽 소비자의 권리
 
-유럽연합에 거주하는 소비자의 경우, 본 조의 어떤 내용도 거주 국가 법의 강행규정에 따라 인정되는 보호를 박탈하지 않습니다. 유럽연합 집행위원회가 공개하는 소비자 대체적(법원 외) 분쟁해결기관 목록(https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies_en)도 참고할 수 있습니다.
+유럽연합에 거주하는 소비자의 경우, 본 조의 어떤 내용도 거주 국가 법의 강행규정에 따라 인정되는 보호를 박탈하지 않습니다. 유럽연합 집행위원회가 공개하는 소비자 대체적(법원 외) 분쟁해결기관 목록(<https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies_en>)도 참고할 수 있습니다.
 
 ---
 
@@ -317,7 +317,7 @@ Breakup Reset은 이별이나 정서적 전환기를 겪는 이용자를 돕기 
 
 ## 19. 완전 합의
 
-본 약관은 개인정보 처리방침(https://athomelabs.eu/privacy-policy-ko/)과 함께 앱 이용에 관한 이용자와 CommunicateIT Agnieszka Twardosz 사이의 합의 전부를 이룹니다. 이는 구두이든 서면이든 이전 또는 동시에 이루어진 모든 합의, 통지 또는 제안을 대체합니다.
+본 약관은 개인정보 처리방침(<https://athomelabs.eu/privacy-policy-ko/>)과 함께 앱 이용에 관한 이용자와 CommunicateIT Agnieszka Twardosz 사이의 합의 전부를 이룹니다. 이는 구두이든 서면이든 이전 또는 동시에 이루어진 모든 합의, 통지 또는 제안을 대체합니다.
 
 ---
 

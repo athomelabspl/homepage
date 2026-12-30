@@ -24,7 +24,7 @@ const langs = languageLinks(page);
 <footer class="site-footer br-dark">
   <div class="wrap">
     <p class="word" aria-hidden="true">Breakup Reset</p>
-    <p class="copy">&copy; 2026 CommunicateIT &middot; <a href="/">At Home Labs</a></p>
+    <p class="copy">&copy; {new Date().getFullYear()} CommunicateIT &middot; <a href="/">At Home Labs</a></p>
     <nav aria-label={t(locale, 'footer.nav')}>
       <a href={getLegalPath('privacy', locale)} aria-current={current === 'privacy' ? 'page' : undefined}>{privacyLabel}</a>
       <a href={getLegalPath('terms', locale)} aria-current={current === 'terms' ? 'page' : undefined}>{t(locale, 'footer.terms')}</a>

@@ -14,7 +14,7 @@ const { brand, showStudioLink = false, locale = 'en' } = Astro.props;
 ---
 
 <footer class="site-footer">
-  <span>© 2026 CommunicateIT</span>
+  <span>© {new Date().getFullYear()} CommunicateIT</span>
   <a href="mailto:athomelabs.studio@gmail.com">athomelabs.studio@gmail.com</a>
   <a href={getCookiePolicyPath(locale)}>{cookiePolicy[locale].title}</a>
   <button type="button" class="cookie-settings-link" data-cc="show-preferencesModal">{consentStrings[locale].settings}</button>
