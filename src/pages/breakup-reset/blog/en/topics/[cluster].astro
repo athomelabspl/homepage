@@ -21,6 +21,7 @@ import { t } from '../../../../../utils/breakupStrings';
 import artForkOrb from '../../../../../assets/breakup-art/quiz-fork-orb.svg?raw';
 import artSproutOrb from '../../../../../assets/breakup-art/quiz-sprout-orb.svg?raw';
 import artFriendsOrb from '../../../../../assets/breakup-art/quiz-friends-orb.svg?raw';
+import BlogPhoto from '../../../../../components/breakup/BlogPhoto.astro';
 
 export function getStaticPaths() {
   return BREAKUP_CLUSTERS.map((cluster) => ({
@@ -94,7 +95,7 @@ const quizArt = meta.quizHref?.includes('no-contact')
         <article class="card br-card post-card" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch">
           {pillar.data.cover && (
             <div class="cover" style="aspect-ratio:auto;min-height:220px;border-bottom:0;border-right:1px solid var(--br-color-border)">
-              <img src={pillar.data.cover.src} width="1440" height="640" alt="" loading="lazy" decoding="async" />
+              <BlogPhoto src={pillar.data.cover.src} width={1440} height={640} alt="" sizes="(max-width: 900px) 100vw, 370px" />
             </div>
           )}
           <div class="inner" style="padding:28px">

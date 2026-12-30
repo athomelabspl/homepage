@@ -1,0 +1,28 @@
+---
+// A Breakup Reset blog photo. The browser picks one of the WebP copies (config/blog-photos.ts); the JPG is the fallback.
+import { blogPhotoSrcset } from '../../config/blog-photos';
+
+interface Props {
+  src: string;
+  alt: string;
+  /** How wide the photo is shown, for the browser's choice of copy. */
+  sizes: string;
+  width: number;
+  height: number;
+  eager?: boolean;
+}
+
+const { src, alt, sizes, width, height, eager = false } = Astro.props;
+---
+
+<img
+  src={src}
+  srcset={blogPhotoSrcset('breakup-reset', src)}
+  sizes={sizes}
+  width={width}
+  height={height}
+  alt={alt}
+  loading={eager ? undefined : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  decoding="async"
+/>

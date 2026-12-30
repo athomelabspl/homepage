@@ -32,6 +32,7 @@ import type { Locale } from '../config/locales';
 import artFriends from '../assets/breakup-art/quiz-friends-orb.svg?raw';
 import artFork from '../assets/breakup-art/quiz-fork-orb.svg?raw';
 import artSprout from '../assets/breakup-art/quiz-sprout-orb.svg?raw';
+import BlogPhoto from './breakup/BlogPhoto.astro';
 
 interface Props {
   locale: LandingLocale | 'en';
@@ -165,7 +166,7 @@ const arrow = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true
         <div class="section-head"><h2 class="h2" id="blog-h2">{t(L, 'landing.blog.title')}</h2></div>
       )}
       <article class="blog-feature">
-        {featured.data.cover && <div class="cover"><img src={featured.data.cover.src} width="1440" height="640" alt="" loading="lazy" decoding="async" /></div>}
+        {featured.data.cover && <div class="cover"><BlogPhoto src={featured.data.cover.src} width={1440} height={640} alt="" sizes="(max-width: 900px) 100vw, 560px" /></div>}
         <div class="stack g16">
           <p class="meta">{L === 'en' ? t(L, 'landing.blog.startHere') : t(L, 'blog.featured.latest')} · {metaLine(featured)}</p>
           <h3><a href={postHref(featured.id)}>{featured.data.title}</a></h3>

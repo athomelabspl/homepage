@@ -8,6 +8,7 @@ import { formatBlogDate, getBlogUi, readingTimeMinutes } from '../../utils/blog'
 import { isoDate } from '../../utils/breakupBlog';
 import { t } from '../../utils/breakupStrings';
 import PhotoCredit from './PhotoCredit.astro';
+import BlogPhoto from './BlogPhoto.astro';
 
 interface Props {
   locale: Locale;
@@ -43,7 +44,7 @@ const topic = locale === 'en' ? { title: CLUSTER_META[cluster].title, href: topi
 </header>
 {cover && (
   <figure class="wrap cover-fig">
-    <div class="cover"><img src={cover.src} width="1440" height="640" alt={cover.alt} fetchpriority="high" decoding="async" /></div>
+    <div class="cover"><BlogPhoto src={cover.src} width={1440} height={640} alt={cover.alt} sizes="(max-width: 1140px) 100vw, 1072px" eager /></div>
     <figcaption class="credit"><PhotoCredit locale={locale} photo={cover} /></figcaption>
   </figure>
 )}

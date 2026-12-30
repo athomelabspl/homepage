@@ -3,6 +3,7 @@
 import type { BlogCoverData } from '../blog/BlogCover.astro';
 import { articleFromPath } from '../../utils/breakupBlog';
 import PhotoCredit from './PhotoCredit.astro';
+import BlogPhoto from './BlogPhoto.astro';
 
 interface Props {
   photo: BlogCoverData;
@@ -13,6 +14,6 @@ const { locale } = articleFromPath(Astro.url.pathname);
 ---
 
 <figure class="figure">
-  <div class="cover"><img src={photo.src} alt={photo.alt} width="1200" height="675" loading="lazy" decoding="async" /></div>
+  <div class="cover"><BlogPhoto src={photo.src} alt={photo.alt} width={1200} height={675} sizes="(max-width: 900px) 100vw, 800px" /></div>
   <figcaption><span class="credit"><PhotoCredit locale={locale} photo={photo} /></span></figcaption>
 </figure>

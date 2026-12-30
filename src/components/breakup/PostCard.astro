@@ -5,6 +5,7 @@ import { CLUSTER_META } from '../../config/breakup-clusters';
 import { formatBlogDate, postHref, readingTimeMinutes } from '../../utils/blog';
 import { isoDate, type BreakupPost } from '../../utils/breakupBlog';
 import { t } from '../../utils/breakupStrings';
+import BlogPhoto from './BlogPhoto.astro';
 
 interface Props {
   locale: Locale;
@@ -23,7 +24,7 @@ const readTime = t(locale, 'article.readTime', { n: readingTimeMinutes(post.body
 
 <article class="card br-card post-card">
   {cover && (
-    <div class="cover"><img src={cover.src} width="1440" height="640" alt="" loading="lazy" decoding="async" /></div>
+    <div class="cover"><BlogPhoto src={cover.src} width={1440} height={640} alt="" sizes="(max-width: 700px) 100vw, (max-width: 900px) 50vw, 370px" /></div>
   )}
   <div class="inner">
     {showTopic && <p class="topic">{CLUSTER_META[cluster].title}</p>}

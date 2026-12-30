@@ -1,6 +1,8 @@
 ---
-// A blog photo. Covers and figures also get the smaller WebP copies made by
-// pages/by-heart/blog/img/[...file].webp.ts, so a small card doesn't load the full JPG.
+// A blog photo. The browser picks one of the smaller WebP copies (config/blog-photos.ts), so a small card
+// doesn't load the full JPG.
+import { blogPhotoSrcset } from '../../config/blog-photos';
+
 interface Props {
   src: string;
   alt: string;
@@ -12,19 +14,14 @@ interface Props {
 }
 
 const { src, alt, sizes, ratio, eager = false, class: className } = Astro.props;
-const match = src.match(/^\/by-heart\/blog\/(covers|figures)\/(.+)\.(?:jpe?g|png|webp)$/i);
-// The dev server only answers these with a trailing slash (astro.config's trailingSlash); the built files don't take one.
-const slash = import.meta.env.DEV ? '/' : '';
-const srcset = match
-  ? [480, 800, 1200].map((w) => `/by-heart/blog/img/${match[1]}/${match[2]}-${w}.webp${slash} ${w}w`).join(', ')
-  : undefined;
+const srcset = blogPhotoSrcset('by-heart', src);
 ---
 
 <img
   class:list={['byh-photo', className]}
   src={src}
   srcset={srcset}
-  sizes={srcset ? sizes : undefined}
+  sizes={sizes}
   alt={alt}
   width="1200"
   height={Math.round(1200 / ratio)}
