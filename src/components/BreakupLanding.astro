@@ -26,6 +26,7 @@ import {
   storePlacements,
 } from '../utils/storeLinks';
 import { t } from '../utils/breakupStrings';
+import { screenLocale } from '../config/breakup-screens';
 import { FEATURED_TRANSLATION_KEY, formatBlogDate, postHref, readingTimeMinutes } from '../utils/blog';
 import type { Locale } from '../config/locales';
 import artFriends from '../assets/breakup-art/quiz-friends-orb.svg?raw';
@@ -53,6 +54,11 @@ const ogImageAlt = {
   fr: "Logo de Breakup Reset à côté de deux écrans de l'appli : Qu'est-ce qui t'aide, là, maintenant ? et Ton ciel, avec 6 constellations trouvées sur 13",
   pl: 'Logo Breakup Reset obok dwóch ekranów aplikacji: Co mogłoby Ci teraz pomóc? oraz Dziennik',
   pt: 'Logo do Breakup Reset ao lado de duas telas do app: O que ajuda agora? e Seu céu, com 6 de 13 constelações encontradas',
+  // Korean has no screenshots yet, so it shows the English share image (config/breakup-screens.ts) and says so.
+  ro: 'Sigla Breakup Reset lângă două ecrane din aplicație: Ce te-ar ajuta acum? și Cerul tău, cu 6 din 13 constelații găsite',
+  nl: 'Logo van Breakup Reset naast twee appschermen: Wat helpt er nu? en Jouw hemel, met 6 van de 13 sterrenbeelden gevonden',
+  it: 'Logo di Breakup Reset accanto a due schermate dell’app: Cosa può aiutare adesso? e Il tuo cielo, con 6 costellazioni trovate su 13',
+  ko: 'Breakup Reset 로고와 영어 앱 화면 두 개: What helps right now?, 그리고 별자리 13개 중 6개를 찾은 Your sky',
 }[L];
 
 // Store buttons (tracked).
@@ -99,7 +105,7 @@ const arrow = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true
       title={ogTitle}
       description={copy.description}
       url={pageUrl}
-      image={`/breakup-reset/og/landing-${L}.jpg`}
+      image={`/breakup-reset/og/landing-${screenLocale(L)}.jpg`}
       imageWidth={1200}
       imageHeight={630}
       imageAlt={ogImageAlt}

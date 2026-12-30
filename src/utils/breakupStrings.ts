@@ -3,14 +3,18 @@
 // by native speakers). Change wording there, never inline in a component.
 import data from '../config/breakup-strings.json';
 import legalData from '../config/breakup-legal-strings.json';
+import { isSiteLocale, released, type Locale } from '../config/locales';
 
-export const BREAKUP_LOCALES = ['en', 'de', 'es', 'fr', 'pl', 'pt'] as const;
-export type BreakupLocale = (typeof BREAKUP_LOCALES)[number];
+export const BREAKUP_LOCALES = released(['en', 'de', 'es', 'fr', 'pl', 'pt', 'it', 'nl', 'ro', 'ko'] as const);
+export type BreakupLocale = Locale;
 export type StringKey = Exclude<keyof typeof data.en, '_meta'>;
 
+// An unreleased language keeps only the few strings its legal pages use (legalData), so those pages do not change.
 const tables = {
   ...(legalData as unknown as Record<string, Record<string, string>>),
-  ...(data as unknown as Record<BreakupLocale, Record<string, string>>),
+  ...Object.fromEntries(
+    Object.entries(data as unknown as Record<string, Record<string, string>>).filter(([l]) => isSiteLocale(l))
+  ),
 } as Record<string, Record<string, string>>;
 
 /** t('de', 'blog.pager.pageOf', { n: 2, total: 3 }) -> "Seite 2 von 3 · neueste zuerst". Falls back to English. */

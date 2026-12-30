@@ -1,29 +1,27 @@
 import type { BrandNavItem } from './brands';
-import { isSiteLocale, type LegalLocale, type Locale } from './locales';
+import { isSiteLocale, released, type LegalLocale, type Locale } from './locales';
 import { getLegalPath } from './legal';
 
 /** Locales with marketing landing + quizzes (EN lives at brand root). */
-export type MarketingLocale = 'en' | 'es' | 'fr' | 'de' | 'pl' | 'pt';
+export type MarketingLocale = Locale;
 
 /** Non-EN locales that get `/breakup-reset/{locale}/` landings. */
 export type LandingLocale = Exclude<MarketingLocale, 'en'>;
 
-export const MARKETING_LOCALES: MarketingLocale[] = [
+export const MARKETING_LOCALES: MarketingLocale[] = released<MarketingLocale>([
   'en',
   'es',
   'fr',
   'de',
   'pl',
   'pt',
-];
+  'it',
+  'nl',
+  'ro',
+  'ko',
+]);
 
-export const LANDING_LOCALES: LandingLocale[] = [
-  'es',
-  'fr',
-  'de',
-  'pl',
-  'pt',
-];
+export const LANDING_LOCALES: LandingLocale[] = MARKETING_LOCALES.filter((l): l is LandingLocale => l !== 'en');
 
 export function isLandingLocale(locale: string): locale is LandingLocale {
   return (LANDING_LOCALES as string[]).includes(locale);
@@ -110,14 +108,34 @@ const CHROME: Record<
     faqHeading: 'Perguntas frequentes',
     ogLocale: 'pt_BR',
   },
-};
-
-/** Header and footer labels for the languages that only have legal pages. Their other links go to English. */
-const LEGAL_ONLY_NAV: Record<Exclude<LegalLocale, Locale>, { home: string; privacy: string }> = {
-  ro: { home: 'Acasă', privacy: 'Confidențialitate' },
-  nl: { home: 'Home', privacy: 'Privacy' },
-  it: { home: 'Home', privacy: 'Privacy' },
-  ko: { home: '홈', privacy: '개인정보' },
+  ro: {
+    homeLabel: 'Acasă',
+    privacyLabel: 'Confidențialitate',
+    downloadLabel: 'Descarcă',
+    faqHeading: 'Întrebări frecvente',
+    ogLocale: 'ro_RO',
+  },
+  nl: {
+    homeLabel: 'Home',
+    privacyLabel: 'Privacy',
+    downloadLabel: 'Downloaden',
+    faqHeading: 'Veelgestelde vragen',
+    ogLocale: 'nl_NL',
+  },
+  it: {
+    homeLabel: 'Home',
+    privacyLabel: 'Privacy',
+    downloadLabel: 'Scarica',
+    faqHeading: 'Domande frequenti',
+    ogLocale: 'it_IT',
+  },
+  ko: {
+    homeLabel: '홈',
+    privacyLabel: '개인정보',
+    downloadLabel: '다운로드',
+    faqHeading: '자주 묻는 질문',
+    ogLocale: 'ko_KR',
+  },
 };
 
 export function getBreakupChrome(locale: LegalLocale | MarketingLocale): {
@@ -129,16 +147,17 @@ export function getBreakupChrome(locale: LegalLocale | MarketingLocale): {
   ogLocale: string;
   ogLocaleAlternates: string[];
 } {
+  // An unreleased language only has legal pages: header and footer in that language, other links to English.
   if (!isSiteLocale(locale)) {
-    const labels = LEGAL_ONLY_NAV[locale];
+    const labels = CHROME[locale as LandingLocale];
     const en = getBreakupChrome('en');
     return {
       ...en,
       lang: locale,
       nav: [
-        { label: labels.home, href: en.homeHref },
+        { label: labels.homeLabel, href: en.homeHref },
         { label: 'Blog', href: '/breakup-reset/blog/en/' },
-        { label: labels.privacy, href: getLegalPath('privacy', locale) },
+        { label: labels.privacyLabel, href: getLegalPath('privacy', locale) },
       ],
     };
   }

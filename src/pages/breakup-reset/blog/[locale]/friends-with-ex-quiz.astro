@@ -1,0 +1,12 @@
+---
+import FriendsWithExQuiz from '../../../../components/quizzes/FriendsWithExQuiz.astro';
+import { MARKETING_LOCALES, type MarketingLocale } from '../../../../config/breakup-chrome';
+
+export function getStaticPaths() {
+  return MARKETING_LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as MarketingLocale;
+---
+
+<FriendsWithExQuiz locale={locale} />

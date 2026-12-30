@@ -9,6 +9,10 @@ const DATE_LOCALES: Record<Locale, string> = {
   de: 'de-DE',
   pt: 'pt-BR',
   pl: 'pl-PL',
+  ro: 'ro-RO',
+  nl: 'nl-NL',
+  it: 'it-IT',
+  ko: 'ko-KR',
 };
 
 const BLOG_UI: Record<
@@ -84,7 +88,62 @@ const BLOG_UI: Record<
     topicHub: 'Zobacz temat',
     browseTopics: 'Przeglądaj według tematu',
   },
+  ro: {
+    backToBlog: 'Înapoi la blog',
+    minRead: (m) => `${m} min de citit`,
+    relatedArticles: 'Citește și',
+    startHere: 'Începe aici',
+    readArticle: 'Citește articolul →',
+    inThisTopic: 'Din aceeași temă',
+    topicHub: 'Vezi tema',
+    browseTopics: 'Alege o temă',
+  },
+  nl: {
+    backToBlog: 'Terug naar de blog',
+    minRead: (m) => `${m} min lezen`,
+    relatedArticles: 'Meer om te lezen',
+    startHere: 'Begin hier',
+    readArticle: 'Lees artikel →',
+    inThisTopic: 'Binnen dit onderwerp',
+    topicHub: 'Bekijk onderwerp',
+    browseTopics: 'Blader op onderwerp',
+  },
+  it: {
+    backToBlog: 'Torna al blog',
+    minRead: (m) => `${m} min di lettura`,
+    relatedArticles: 'Altro da leggere',
+    startHere: 'Inizia da qui',
+    readArticle: 'Leggi l’articolo →',
+    inThisTopic: 'Su questo tema',
+    topicHub: 'Vedi il tema',
+    browseTopics: 'Esplora per tema',
+  },
+  ko: {
+    backToBlog: '블로그로 돌아가기',
+    minRead: (m) => `읽는 데 ${m}분`,
+    relatedArticles: '더 읽어 보기',
+    startHere: '여기서 시작하기',
+    readArticle: '글 읽기 →',
+    inThisTopic: '같은 주제의 글',
+    topicHub: '주제 보기',
+    browseTopics: '주제별로 보기',
+  },
 };
+
+/** Meta and feed description of a blog index. Only the newest languages have their own; the others use English. */
+const BLOG_DESCRIPTIONS: Partial<Record<Locale, string>> = {
+  ro: 'Articole calme și practice despre cum treci peste o despărțire, de la Breakup Reset.',
+  nl: 'Rustige, praktische artikelen over herstellen na een relatiebreuk, van Breakup Reset.',
+  it: 'Articoli pratici e pacati su come superare una rottura, da Breakup Reset.',
+  ko: '이별 후 회복에 관한 차분하고 실용적인 글, Breakup Reset 블로그예요.',
+};
+
+export function blogDescription(
+  locale: Locale,
+  fallback = 'Calm, practical articles on breakup recovery and emotional healing from Breakup Reset.'
+): string {
+  return BLOG_DESCRIPTIONS[locale] ?? fallback;
+}
 
 export function getBlogUi(locale: Locale) {
   return BLOG_UI[locale];

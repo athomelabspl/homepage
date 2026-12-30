@@ -1,7 +1,7 @@
 // Blog listing data for the Breakup Reset reskin: which posts a language shows, the "Start here" feature, and paging.
 import { type CollectionEntry } from 'astro:content';
 import { getPublishedBreakupPosts } from './published';
-import type { Locale } from '../config/locales';
+import { isSiteLocale, type Locale } from '../config/locales';
 import { FEATURED_TRANSLATION_KEY } from './blog';
 
 export type BreakupPost = CollectionEntry<'breakup-blog'>;
@@ -46,7 +46,6 @@ export function isoDate(date: Date): string {
 export function articleFromPath(pathname: string): { locale: Locale; slug: string } {
   const match = pathname.match(/\/breakup-reset\/blog\/([^/]+)\/([^/]+)/);
   const candidate = match?.[1];
-  const known = ['en', 'de', 'es', 'fr', 'pl', 'pt'];
-  const locale = (candidate && known.includes(candidate) ? candidate : 'en') as Locale;
+  const locale: Locale = candidate && isSiteLocale(candidate) ? (candidate as Locale) : 'en';
   return { locale, slug: match?.[2] ?? 'blog' };
 }

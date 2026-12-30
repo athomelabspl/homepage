@@ -2,7 +2,7 @@
 // otherwise the closest page that does. Never redirects; these are plain links.
 import { BREAKUP_LOCALES, type BreakupLocale } from './breakupStrings';
 import { getLegalPath } from '../config/legal';
-import type { LegalLocale } from '../config/locales';
+import { released, type LegalLocale } from '../config/locales';
 
 export type LanguagePage =
   | { kind: 'landing' }
@@ -27,10 +27,9 @@ export const LANGUAGE_NAMES: Record<LegalLocale, string> = {
   ro: 'Română',
 };
 
-/** Alphabetical by the language's own name: Deutsch, English, Español, Français, Polski, Português. */
-export const LANGUAGE_ORDER: BreakupLocale[] = ['de', 'en', 'es', 'fr', 'pl', 'pt'];
-/** Privacy and terms also exist in Italian, Dutch, Romanian and Korean. */
+/** Alphabetical by the language's own name. Privacy and terms list all of them, released or not. */
 const LEGAL_LANGUAGE_ORDER: LegalLocale[] = ['de', 'en', 'es', 'fr', 'it', 'nl', 'pl', 'pt', 'ro', 'ko'];
+export const LANGUAGE_ORDER: BreakupLocale[] = released(LEGAL_LANGUAGE_ORDER);
 
 const home = (l: BreakupLocale) => (l === 'en' ? '/breakup-reset/' : `/breakup-reset/${l}/`);
 const blog = (l: BreakupLocale) => `/breakup-reset/blog/${l}/`;

@@ -1,6 +1,6 @@
 import { isSiteLocale, type LegalLocale, type Locale } from './locales';
 
-// Cookie policy text, one entry per language. The English entry is the reference: change all six together.
+// Cookie policy text, one entry per language. The English entry is the reference: change all languages together.
 export interface CookiePolicy {
   title: string;
   description: string;
@@ -184,5 +184,117 @@ export const cookiePolicy: Record<Locale, CookiePolicy> = {
 <p>O fundamento jurídico dos cookies de análise e publicidade é o teu consentimento (artigo 6.º, n.º 1, alínea a), do RGPD).</p>
 <h2>Transferências e os teus direitos</h2>
 <p>A Google, a Meta, o TikTok e a Cloudflare podem tratar dados fora do Espaço Económico Europeu com as garantias descritas nas suas políticas de privacidade. Podes pedir-nos o acesso, a retificação, o apagamento ou a limitação dos teus dados, e opor-te ao tratamento baseado no interesse legítimo. Também podes reclamar junto do Presidente do organismo polaco de proteção de dados (UODO).</p>`,
+  },
+  ro: {
+    title: 'Politica de cookie-uri',
+    description: 'Ce salvează athomelabs.eu în browserul tău și de ce.',
+    html: `
+<p>Ultima actualizare: 27 decembrie 2026</p>
+<p>Această pagină se referă la site-ul athomelabs.eu, inclusiv la paginile Breakup Reset și By Heart. Aplicațiile noastre au propriile politici de confidențialitate. Operatorul datelor este ${who}, Polonia, NIP 9512512357. Contact: ${email}.</p>
+<h2>Alegerea ta</h2>
+<p>Instrumentele de analiză și de publicitate sunt oprite până când le accepți. Te poți răzgândi oricând: ${settings('Setări cookie')}. Retragerea consimțământului nu afectează ce s-a întâmplat înainte.</p>
+<h2>Necesare</h2>
+<p><code>cc_cookie</code> ține minte aproximativ șase luni alegerea ta, data la care ai făcut-o și un identificator aleatoriu. Dacă respingi analiza, PostHog notează acest refuz și în stocarea browserului (<code>__ph_opt_in_out_*</code>), ca să îl respecte în continuare.</p>
+<p>Formularul de înscriere By Heart folosește Cloudflare Turnstile pentru a bloca roboții. Se încarcă numai când selectezi formularul și citește date tehnice din browser pentru această verificare.</p>
+<h2>Fără consimțământul tău: numărarea vizitelor</h2>
+<p>PostHog (servere în UE) numără vizualizările de pagină, clicurile și viteza de încărcare, fără cookie-uri. Ca să deosebească vizitatorii, calculează pe serverele sale un cod criptic din date tehnice precum adresa IP și browserul. Ne bazăm pe interesul nostru legitim de a ști cum este folosit site-ul (art. 6 alin. (1) lit. (f) RGPD). PostHog păstrează datele despre vizite un an și înregistrările vizitelor o lună.</p>
+<h2>Cu consimțământul tău: analiză</h2>
+<ul>
+<li>PostHog: cookie-uri și date în browser ale căror nume încep cu <code>ph_</code>, pentru a recunoaște vizitele repetate și a le înregistra.</li>
+<li>Google Tag Manager și instrumentele de analiză Google încărcate prin el: cookie-uri precum <code>_ga</code>.</li>
+</ul>
+<h2>Cu consimțământul tău: publicitate</h2>
+<ul>
+<li>Meta Pixel (Meta Platforms Ireland): cookie-uri precum <code>_fbp</code>.</li>
+<li>TikTok Pixel (TikTok Technology Limited): cookie-uri precum <code>_ttp</code>.</li>
+<li>Instrumentele de publicitate Google încărcate prin Google Tag Manager: cookie-uri precum <code>_gcl_au</code>.</li>
+</ul>
+<p>Temeiul juridic pentru cookie-urile de analiză și de publicitate este consimțământul tău (art. 6 alin. (1) lit. (a) RGPD).</p>
+<h2>Transferuri și drepturile tale</h2>
+<p>Google, Meta, TikTok și Cloudflare pot prelucra date în afara Spațiului Economic European, cu garanțiile descrise în propriile politici de confidențialitate. Ne poți cere acces la datele tale, rectificarea, ștergerea sau restricționarea lor și te poți opune prelucrării bazate pe interes legitim. Poți depune și o plângere la președintele Oficiului pentru Protecția Datelor cu Caracter Personal (UODO) din Polonia.</p>`,
+  },
+  nl: {
+    title: 'Cookiebeleid',
+    description: 'Wat athomelabs.eu in je browser opslaat, en waarom.',
+    html: `
+<p>Laatst bijgewerkt op 27 december 2026</p>
+<p>Deze pagina gaat over de website athomelabs.eu, inclusief de pagina’s van Breakup Reset en By Heart. Onze apps hebben hun eigen privacybeleid. De verwerkingsverantwoordelijke is ${who}, Polen, NIP 9512512357. Contact: ${email}.</p>
+<h2>Jouw keuze</h2>
+<p>Analyse- en advertentietools staan uit totdat je ze accepteert. Je kunt op elk moment van gedachten veranderen: ${settings('Cookie-instellingen')}. Het intrekken van je toestemming heeft geen invloed op wat daarvoor is gebeurd.</p>
+<h2>Noodzakelijk</h2>
+<p><code>cc_cookie</code> onthoudt ongeveer zes maanden je keuze, de datum waarop je die maakte en een willekeurige ID. Als je analyse weigert, noteert PostHog die weigering ook in de opslag van je browser (<code>__ph_opt_in_out_*</code>), zodat die gerespecteerd blijft.</p>
+<p>Het aanmeldformulier van By Heart gebruikt Cloudflare Turnstile om bots te blokkeren. Het wordt pas geladen als je het formulier selecteert en leest voor die controle technische gegevens uit je browser.</p>
+<h2>Zonder je toestemming: bezoeken tellen</h2>
+<p>PostHog (servers in de EU) telt paginaweergaven, klikken en de laadsnelheid van pagina’s zonder cookies. Om bezoekers uit elkaar te houden, berekent het op zijn servers een versleutelde code uit technische gegevens zoals je IP-adres en browser. We baseren ons op ons gerechtvaardigd belang om te weten hoe de site wordt gebruikt (art. 6, lid 1, punt f), AVG). PostHog bewaart bezoekgegevens een jaar en opnames van bezoeken een maand.</p>
+<h2>Met je toestemming: analyse</h2>
+<ul>
+<li>PostHog: cookies en browseropslag waarvan de naam begint met <code>ph_</code>, om herhaalbezoeken te herkennen en op te nemen.</li>
+<li>Google Tag Manager en de analysetools van Google die daarmee worden geladen: cookies zoals <code>_ga</code>.</li>
+</ul>
+<h2>Met je toestemming: advertenties</h2>
+<ul>
+<li>Meta Pixel (Meta Platforms Ireland): cookies zoals <code>_fbp</code>.</li>
+<li>TikTok Pixel (TikTok Technology Limited): cookies zoals <code>_ttp</code>.</li>
+<li>Advertentietools van Google die via Google Tag Manager worden geladen: cookies zoals <code>_gcl_au</code>.</li>
+</ul>
+<p>De rechtsgrond voor analyse- en advertentiecookies is je toestemming (art. 6, lid 1, punt a), AVG).</p>
+<h2>Doorgifte en je rechten</h2>
+<p>Google, Meta, TikTok en Cloudflare kunnen gegevens buiten de Europese Economische Ruimte verwerken, met de waarborgen die in hun eigen privacybeleid staan. Je kunt ons vragen om inzage in je gegevens, verbetering, verwijdering of beperking, en je kunt bezwaar maken tegen verwerking op grond van gerechtvaardigd belang. Je kunt ook een klacht indienen bij de voorzitter van de Poolse autoriteit voor gegevensbescherming (UODO).</p>`,
+  },
+  it: {
+    title: 'Informativa sui cookie',
+    description: 'Cosa salva athomelabs.eu nel tuo browser, e perché.',
+    html: `
+<p>Ultimo aggiornamento: 27 dicembre 2026</p>
+<p>Questa pagina riguarda il sito athomelabs.eu, comprese le pagine di Breakup Reset e By Heart. Le nostre app hanno proprie informative sulla privacy. Il titolare del trattamento è ${who}, Polonia, NIP 9512512357. Contatto: ${email}.</p>
+<h2>La tua scelta</h2>
+<p>Gli strumenti di analisi e pubblicità restano disattivati finché non li accetti. Puoi cambiare idea in qualsiasi momento: ${settings('Impostazioni cookie')}. La revoca del consenso non riguarda ciò che è avvenuto prima.</p>
+<h2>Necessari</h2>
+<p><code>cc_cookie</code> ricorda per circa sei mesi la tua scelta, la data in cui l’hai fatta e un ID casuale. Se rifiuti l’analisi, PostHog annota il rifiuto anche nella memoria del browser (<code>__ph_opt_in_out_*</code>), così continua a rispettarlo.</p>
+<p>Il modulo di iscrizione di By Heart usa Cloudflare Turnstile per bloccare i bot. Si carica solo quando selezioni il modulo e legge dati tecnici dal tuo browser per quel controllo.</p>
+<h2>Senza il tuo consenso: il conteggio delle visite</h2>
+<p>PostHog (server nell’UE) conta le pagine viste, i clic e la velocità di caricamento senza cookie. Per distinguere chi visita il sito calcola sui propri server un codice cifrato a partire da dati tecnici come l’indirizzo IP e il browser. Ci basiamo sul nostro legittimo interesse a sapere come viene usato il sito (art. 6, paragrafo 1, lettera f), GDPR). PostHog conserva i dati delle visite per un anno e le registrazioni delle visite per un mese.</p>
+<h2>Con il tuo consenso: analisi</h2>
+<ul>
+<li>PostHog: cookie e memoria del browser i cui nomi iniziano con <code>ph_</code>, per riconoscere le visite ripetute e registrarle.</li>
+<li>Google Tag Manager e gli strumenti di analisi di Google caricati tramite esso: cookie come <code>_ga</code>.</li>
+</ul>
+<h2>Con il tuo consenso: pubblicità</h2>
+<ul>
+<li>Meta Pixel (Meta Platforms Ireland): cookie come <code>_fbp</code>.</li>
+<li>TikTok Pixel (TikTok Technology Limited): cookie come <code>_ttp</code>.</li>
+<li>Strumenti pubblicitari di Google caricati tramite Google Tag Manager: cookie come <code>_gcl_au</code>.</li>
+</ul>
+<p>La base giuridica dei cookie di analisi e pubblicità è il tuo consenso (art. 6, paragrafo 1, lettera a), GDPR).</p>
+<h2>Trasferimenti e i tuoi diritti</h2>
+<p>Google, Meta, TikTok e Cloudflare possono trattare dati al di fuori dello Spazio economico europeo con le garanzie descritte nelle rispettive informative sulla privacy. Puoi chiederci l’accesso ai tuoi dati, la rettifica, la cancellazione o la limitazione, e puoi opporti al trattamento basato sul legittimo interesse. Puoi anche presentare reclamo al presidente dell’Ufficio polacco per la protezione dei dati personali (UODO).</p>`,
+  },
+  ko: {
+    title: '쿠키 정책',
+    description: 'athomelabs.eu가 브라우저에 저장하는 정보와 그 이유입니다.',
+    html: `
+<p>최종 업데이트: 2026년 12월 27일</p>
+<p>이 페이지는 Breakup Reset과 By Heart 페이지를 포함한 웹사이트 athomelabs.eu에 적용됩니다. 당사의 앱에는 별도의 개인정보 처리방침이 있습니다. 개인정보처리자는 ${who}, 폴란드, NIP 9512512357입니다. 연락처: ${email}.</p>
+<h2>선택권</h2>
+<p>분석 도구와 광고 도구는 동의하기 전까지 꺼져 있습니다. 언제든지 선택을 바꿀 수 있습니다: ${settings('쿠키 설정')}. 동의를 철회해도 이전에 이루어진 처리에는 영향이 없습니다.</p>
+<h2>필수</h2>
+<p><code>cc_cookie</code>는 선택 내용, 선택한 날짜, 임의의 ID를 약 6개월 동안 기억합니다. 분석을 거부하면 PostHog는 거부 사실을 계속 지키기 위해 브라우저 저장소(<code>__ph_opt_in_out_*</code>)에도 이를 기록합니다.</p>
+<p>By Heart 신청 양식은 봇을 차단하기 위해 Cloudflare Turnstile을 사용합니다. 양식을 선택할 때에만 불러오며, 확인을 위해 브라우저의 기술 정보를 읽습니다.</p>
+<h2>동의 없이 이루어지는 처리: 방문 수 집계</h2>
+<p>PostHog(EU 내 서버)는 쿠키 없이 페이지 조회, 클릭, 페이지 로딩 속도를 집계합니다. 방문자를 구분하기 위해 IP 주소와 브라우저 같은 기술 정보로 서버에서 암호화된 코드를 계산합니다. 당사는 사이트가 어떻게 이용되는지 파악하려는 정당한 이익(GDPR 제6조 제1항 (f)호)에 근거합니다. PostHog는 방문 데이터를 1년, 방문 녹화를 1개월 동안 보관합니다.</p>
+<h2>동의하는 경우: 분석</h2>
+<ul>
+<li>PostHog: 이름이 <code>ph_</code>로 시작하는 쿠키와 브라우저 저장소. 재방문을 알아보고 방문을 녹화합니다.</li>
+<li>Google Tag Manager와 이를 통해 불러오는 Google 분석 도구: <code>_ga</code> 등의 쿠키.</li>
+</ul>
+<h2>동의하는 경우: 광고</h2>
+<ul>
+<li>Meta Pixel (Meta Platforms Ireland): <code>_fbp</code> 등의 쿠키.</li>
+<li>TikTok Pixel (TikTok Technology Limited): <code>_ttp</code> 등의 쿠키.</li>
+<li>Google Tag Manager를 통해 불러오는 Google 광고 도구: <code>_gcl_au</code> 등의 쿠키.</li>
+</ul>
+<p>분석 쿠키와 광고 쿠키의 법적 근거는 이용자의 동의(GDPR 제6조 제1항 (a)호)입니다.</p>
+<h2>국외 이전과 이용자의 권리</h2>
+<p>Google, Meta, TikTok, Cloudflare는 각자의 개인정보 처리방침에 설명된 보호 조치에 따라 유럽경제지역 밖에서 데이터를 처리할 수 있습니다. 이용자는 당사에 데이터의 열람, 정정, 삭제, 처리 제한을 요청할 수 있고, 정당한 이익에 근거한 처리에 반대할 수 있습니다. 폴란드 개인정보보호청(UODO) 청장에게 민원을 제기할 수도 있습니다.</p>`,
   },
 };

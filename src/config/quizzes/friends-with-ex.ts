@@ -1,5 +1,9 @@
 import { getBreakupDownloadUrl, storePlacements } from '../../utils/storeLinks';
 import type { QuizFaqItem, QuizLocale, QuizRelatedSection } from './shared';
+import ro from '../translations/ro/friends-with-ex';
+import nl from '../translations/nl/friends-with-ex';
+import it from '../translations/it/friends-with-ex';
+import ko from '../translations/ko/friends-with-ex';
 
 export interface FriendsWithExQuizCopy {
   locale: QuizLocale;
@@ -72,10 +76,33 @@ const resultImages = {
 
 export const friendsWithExImages = { forkIllustration, resultImages };
 
+/** The text of one language, without links and image files. Used by config/translations/<lang>/. */
+export type FriendsWithExQuizText = Omit<FriendsWithExQuizCopy, 'locale' | 'pagePath' | 'pageUrl' | 'downloadUrl' | 'ogTitle' | 'schemaName' | 'heading' | 'related'> & {
+  related: Omit<QuizRelatedSection, 'footerHref'>;
+};
+
+const translated: Partial<Record<QuizLocale, FriendsWithExQuizText>> = { ro, nl, it, ko };
+
 export function getFriendsWithExQuizCopy(locale: QuizLocale): FriendsWithExQuizCopy {
   const pagePath = `/breakup-reset/blog/${locale}/friends-with-ex-quiz/`;
   const pageUrl = `https://athomelabs.eu${pagePath}`;
   const downloadUrl = getBreakupDownloadUrl(storePlacements.quizFriendsWithEx);
+
+  const text = translated[locale];
+  if (text) {
+    const { related, ...rest } = text;
+    return {
+      ...rest,
+      locale,
+      ogTitle: `${rest.title} | Breakup Reset`,
+      schemaName: rest.title,
+      heading: rest.title,
+      pagePath,
+      pageUrl,
+      downloadUrl,
+      related: { ...related, footerHref: downloadUrl },
+    };
+  }
 
   if (locale === 'es') {
     const title = '¿Puedo seguir siendo amigos con mi ex? Test gratis';

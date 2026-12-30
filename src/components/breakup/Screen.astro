@@ -1,7 +1,7 @@
 ---
 // One app screenshot from public/breakup-reset/screens/<locale>/<name>-<400|800>.webp.
 // alt: pass t(locale, 'alt.screen.<name>'), or '' when the image is decorative (the tour's big phone).
-import { isBreakupLocale } from '../../utils/breakupStrings';
+import { screenLocale } from '../../config/breakup-screens';
 
 export type ScreenName = 'today' | 'your-peace' | 'support-hub' | 'journal' | 'sky-sphere' | 'quiz-result';
 
@@ -17,7 +17,14 @@ interface Props {
 }
 
 const { locale, name, alt, eager = false, sizes = '320px', class: className } = Astro.props;
-const loc = isBreakupLocale(locale) ? locale : 'en';
+const loc = screenLocale(locale);
+// Added to the description while a language still shows the English screenshot.
+const ENGLISH_SHOT: Record<string, string> = {
+  ro: 'captură în engleză',
+  nl: 'Engelstalig scherm',
+  it: 'schermata in inglese',
+  ko: '영어 화면',
+};
 const base = `/breakup-reset/screens/${loc}/${name}`;
 ---
 
@@ -28,7 +35,7 @@ const base = `/breakup-reset/screens/${loc}/${name}`;
   sizes={sizes}
   width="1320"
   height="2868"
-  alt={alt}
+  alt={alt && loc !== locale && ENGLISH_SHOT[locale] ? `${alt} (${ENGLISH_SHOT[locale]})` : alt}
   loading={eager ? undefined : 'lazy'}
   fetchpriority={eager ? 'high' : undefined}
   decoding="async"

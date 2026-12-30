@@ -1,6 +1,7 @@
 ---
 // Blog pages 2+ (/breakup-reset/blog/<lang>/page/<n>/), only for languages with more posts than fit on page 1.
 import BreakupLayout from '../../../../../layouts/BreakupLayout.astro';
+import { blogDescription } from '../../../../../utils/blog';
 import BlogListing from '../../../../../components/breakup/BlogListing.astro';
 import { LOCALES, type Locale } from '../../../../../config/locales';
 import { BLOG_PAGE_SIZE, blogPageHref, getBlogListing, getLocalePosts } from '../../../../../utils/breakupBlog';
@@ -24,7 +25,7 @@ const start = (page - 1) * BLOG_PAGE_SIZE;
 
 <BreakupLayout
   title={`Blog · ${t(locale, 'blog.pager.pageOf', { n: page, total: totalPages })}`}
-  description="Calm, practical articles on breakup recovery and emotional healing from Breakup Reset."
+  description={blogDescription(locale)}
   lang={locale}
   page={{ kind: 'blog' }}
 >

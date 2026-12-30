@@ -1,5 +1,9 @@
 import type { LandingLocale } from './breakup-chrome';
 import { breakupQuizHref } from './breakup-chrome';
+import ro from './translations/ro/landing';
+import nl from './translations/nl/landing';
+import it from './translations/it/landing';
+import ko from './translations/ko/landing';
 
 export interface LandingFaqItem {
   question: string;
@@ -45,6 +49,32 @@ export interface LandingCopy {
   showArticles: boolean;
 }
 
+/** The text of one language's landing page, without the links and image files. Used by config/translations/<lang>/. */
+export type LandingText = Omit<LandingCopy, 'locale' | 'heroSlides' | 'featuredQuizzes' | 'showArticles'> & {
+  heroSlideAlts: string[];
+  /** Friends with ex, no contact, ready to date again. */
+  quizzes: { title: string; description: string; imageAlt: string }[];
+};
+
+const translated: Partial<Record<LandingLocale, LandingText>> = { ro, nl, it, ko };
+
+function fromText(locale: LandingLocale, { heroSlideAlts, quizzes, ...text }: LandingText): LandingCopy {
+  const slugs = ['friends-with-ex-quiz', 'should-i-do-no-contact-quiz', 'ready-to-date-again-quiz'] as const;
+  const images = [quizImages.friends, quizImages.noContact, quizImages.readyToDate];
+  return {
+    ...text,
+    locale,
+    heroSlides: heroSlideSrcs.map((src, i) => ({ src, alt: heroSlideAlts[i] })),
+    featuredQuizzes: quizzes.map((q, i) => ({
+      href: breakupQuizHref(slugs[i], locale),
+      title: q.title,
+      description: q.description,
+      image: { ...images[i], alt: q.imageAlt },
+    })),
+    showArticles: false,
+  };
+}
+
 const heroSlideSrcs = [
   '/breakup-reset/marketing/iphone-1.png',
   '/breakup-reset/marketing/iphone-2.png',
@@ -72,6 +102,9 @@ const quizImages = {
 } as const;
 
 export function getBreakupLandingCopy(locale: LandingLocale): LandingCopy {
+  const text = translated[locale];
+  if (text) return fromText(locale, text);
+
   if (locale === 'es') {
     return {
       locale,

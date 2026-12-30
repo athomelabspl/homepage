@@ -1,6 +1,7 @@
 import rss from '@astrojs/rss';
 import { getPublishedBreakupPosts } from '../../../../utils/published';
 import type { APIRoute } from 'astro';
+import { blogDescription } from '../../../../utils/blog';
 import { LOCALES, type Locale } from '../../../../config/locales';
 
 export async function getStaticPaths() {
@@ -15,7 +16,7 @@ export const GET: APIRoute = async (context) => {
 
   return rss({
     title: `Breakup Reset Blog (${locale})`,
-    description: 'Calm, practical guidance for your healing journey.',
+    description: blogDescription(locale, 'Calm, practical guidance for your healing journey.'),
     site: context.site!,
     items: posts.map((post) => {
       const parts = post.id.split('/');

@@ -24,7 +24,7 @@ const breakupBlog = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
-    locale: z.enum(['en', 'es', 'fr', 'de', 'pt', 'pl']).default('en'),
+    locale: z.enum(['en', 'es', 'fr', 'de', 'pt', 'pl', 'ro', 'nl', 'it', 'ko']).default('en'),
     translationKey: z.string(),
     trackingSlug: z.string().optional(),
     cover: coverSchema.optional(),

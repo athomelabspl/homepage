@@ -33,6 +33,10 @@ export const OG_LOCALE_MAP: Record<QuizLocale, string> = {
   de: 'de_DE',
   pl: 'pl_PL',
   pt: 'pt_BR',
+  ro: 'ro_RO',
+  nl: 'nl_NL',
+  it: 'it_IT',
+  ko: 'ko_KR',
 };
 
 export function ogLocaleAlternate(locale: QuizLocale): string[] {

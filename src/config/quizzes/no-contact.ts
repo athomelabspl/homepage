@@ -1,5 +1,9 @@
 import { getBreakupDownloadUrl, storePlacements } from '../../utils/storeLinks';
 import type { QuizFaqItem, QuizLocale, QuizRelatedSection } from './shared';
+import ro from '../translations/ro/no-contact';
+import nl from '../translations/nl/no-contact';
+import it from '../translations/it/no-contact';
+import ko from '../translations/ko/no-contact';
 
 export interface QuizConstraintOption {
   id: string;
@@ -109,10 +113,35 @@ const resultImages = {
 
 export const noContactImages = { landingIllustration, resultImages };
 
+/** The text of one language, without links and image files. Used by config/translations/<lang>/. */
+export type NoContactQuizText = Omit<NoContactQuizCopy, 'locale' | 'pagePath' | 'pageUrl' | 'downloadUrl' | 'ogTitle' | 'schemaName' | 'heading' | 'related' | 'ogImage'> & {
+  related: Omit<QuizRelatedSection, 'footerHref'>;
+  ogImageAlt: string;
+};
+
+const translated: Partial<Record<QuizLocale, NoContactQuizText>> = { ro, nl, it, ko };
+
 export function getNoContactQuizCopy(locale: QuizLocale): NoContactQuizCopy {
   const pagePath = `/breakup-reset/blog/${locale}/should-i-do-no-contact-quiz/`;
   const pageUrl = `https://athomelabs.eu${pagePath}`;
   const downloadUrl = getBreakupDownloadUrl(storePlacements.quizNoContact);
+
+  const text = translated[locale];
+  if (text) {
+    const { related, ogImageAlt, ...rest } = text;
+    return {
+      ...rest,
+      locale,
+      ogTitle: `${rest.title} | Breakup Reset`,
+      schemaName: rest.title,
+      heading: rest.title,
+      pagePath,
+      pageUrl,
+      downloadUrl,
+      ogImage: { src: '/breakup-reset/blog/covers/should-you-do-no-contact.jpg', width: 1200, height: 800, alt: ogImageAlt },
+      related: { ...related, footerHref: downloadUrl },
+    };
+  }
 
   if (locale === 'es') {
     const title = '¿Debería hacer no contacto? Test gratis';

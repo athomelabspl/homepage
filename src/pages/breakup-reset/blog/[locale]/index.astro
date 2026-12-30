@@ -1,5 +1,6 @@
 ---
 import BreakupLayout from '../../../../layouts/BreakupLayout.astro';
+import { blogDescription } from '../../../../utils/blog';
 import BlogListing from '../../../../components/breakup/BlogListing.astro';
 import { LOCALES, type Locale } from '../../../../config/locales';
 import { BLOG_PAGE_SIZE, getBlogListing, getLocalePosts } from '../../../../utils/breakupBlog';
@@ -15,7 +16,7 @@ const englishPosts = locale === 'en' ? posts : await getLocalePosts('en');
 
 <BreakupLayout
   title="Blog"
-  description="Calm, practical articles on breakup recovery and emotional healing from Breakup Reset."
+  description={blogDescription(locale)}
   lang={locale}
   page={{ kind: 'blog' }}
 >

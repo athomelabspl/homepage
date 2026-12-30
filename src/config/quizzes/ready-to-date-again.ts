@@ -1,5 +1,9 @@
 import { getBreakupDownloadUrl, storePlacements } from '../../utils/storeLinks';
 import type { QuizFaqItem, QuizLocale, QuizRelatedSection } from './shared';
+import ro from '../translations/ro/ready-to-date';
+import nl from '../translations/nl/ready-to-date';
+import it from '../translations/it/ready-to-date';
+import ko from '../translations/ko/ready-to-date';
 
 export interface QuizConstraintOption {
   id: string;
@@ -102,10 +106,35 @@ const resultImages = {
 
 export const readyToDateImages = { landingIllustration, resultImages };
 
+/** The text of one language, without links and image files. Used by config/translations/<lang>/. */
+export type ReadyToDateQuizText = Omit<ReadyToDateQuizCopy, 'locale' | 'pagePath' | 'pageUrl' | 'downloadUrl' | 'ogTitle' | 'schemaName' | 'heading' | 'related' | 'ogImage'> & {
+  related: Omit<QuizRelatedSection, 'footerHref'>;
+  ogImageAlt: string;
+};
+
+const translated: Partial<Record<QuizLocale, ReadyToDateQuizText>> = { ro, nl, it, ko };
+
 export function getReadyToDateQuizCopy(locale: QuizLocale): ReadyToDateQuizCopy {
   const pagePath = `/breakup-reset/blog/${locale}/ready-to-date-again-quiz/`;
   const pageUrl = `https://athomelabs.eu${pagePath}`;
   const downloadUrl = getBreakupDownloadUrl(storePlacements.quizReadyToDate);
+
+  const text = translated[locale];
+  if (text) {
+    const { related, ogImageAlt, ...rest } = text;
+    return {
+      ...rest,
+      locale,
+      ogTitle: `${rest.title} | Breakup Reset`,
+      schemaName: rest.title,
+      heading: rest.title,
+      pagePath,
+      pageUrl,
+      downloadUrl,
+      ogImage: { src: '/breakup-reset/blog/covers/getting-over-a-breakup.jpg', width: 1200, height: 800, alt: ogImageAlt },
+      related: { ...related, footerHref: downloadUrl },
+    };
+  }
 
   if (locale === 'es') {
     const title = '¿Es buen momento para volver a salir con alguien? Test gratis';
