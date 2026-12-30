@@ -39,6 +39,12 @@
   #body { font:17px/1.7 Georgia,serif; padding:16px 18px; min-height:300px; }
   #summary, #note { font:15px/1.6 Georgia,serif; }
   #note { background:#fff8e6; }
+  /* Line numbers: a see-through copy of the text lies over the box and wraps the same way. */
+  .numbered { position:relative; }
+  .numbered > #summary, .numbered > #body { padding-left:52px; }
+  .numbers { position:absolute; inset:0 0 auto 0; border:1px solid transparent; color:transparent; white-space:pre-wrap; overflow-wrap:break-word; pointer-events:none; user-select:none; overflow:hidden; }
+  .numbers div { position:relative; }
+  .numbers div::before { content:attr(data-n); position:absolute; right:calc(100% + 10px); color:var(--muted); font:12px system-ui,sans-serif; line-height:var(--row); }
   .tools { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; position:sticky; top:-16px; background:var(--bg); padding:8px 0; }
   details { margin-top:16px; border-top:1px solid var(--line); padding-top:10px; }
   summary { cursor:pointer; font-weight:600; }
@@ -78,7 +84,7 @@
         <div><label for="category">Category</label><input id="category" list="categories"><datalist id="categories"></datalist></div>
       </div>
       <label for="summary">Key takeaways <span>one per line, starting with "- "</span></label>
-      <textarea id="summary" rows="6"></textarea>
+      <div class="numbered"><textarea id="summary" rows="6"></textarea><div class="numbers" aria-hidden="true"></div></div>
       <label for="body">Article <span id="words"></span></label>
       <div class="tools">
         <button type="button" data-wrap="**">Bold (Ctrl+B)</button>
@@ -90,7 +96,7 @@
         <button type="button" id="link">Link (Ctrl+K)</button>
         <select id="internal" aria-label="Link to another article" style="width:auto;max-width:220px"></select>
       </div>
-      <textarea id="body" spellcheck="true"></textarea>
+      <div class="numbered"><textarea id="body" spellcheck="true"></textarea><div class="numbers" aria-hidden="true"></div></div>
       <details>
         <summary>Questions and answers (<span id="faqCount">0</span>)</summary>
         <div id="faq"></div>
@@ -210,13 +216,34 @@ function fit() {
     box.style.height = `${box.scrollHeight + 2}px`;
   });
   form.scrollTop = top;
+  number();
+}
+
+// Numbers match the file, so "line 59" is the same line here and in a code editor.
+function number() {
+  const start = current?.lines;
+  if (!start) return;
+  // Takeaways added or removed since the last save push the article down or up.
+  const count = (text) => (text.trim() ? text.trim().split('\n').length + 3 : 0);
+  const bodyStart = start.body + count($('summary').value) - count(current.summary);
+  for (const [id, first] of [['summary', start.summary ?? start.body], ['body', bodyStart]]) {
+    const box = $(id), copy = box.nextElementSibling, style = getComputedStyle(box);
+    for (const key of ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft']) copy.style[key] = style[key];
+    copy.style.setProperty('--row', style.lineHeight);
+    copy.replaceChildren(...box.value.split('\n').map((text, i) => {
+      const line = document.createElement('div');
+      line.dataset.n = first + i;
+      line.textContent = text || '\u200b';
+      return line;
+    }));
+  }
 }
 
 let timer;
 function update() {
   const payload = collect();
   fit();
-  $('words').textContent = `${payload.body.split(/\s+/).filter(Boolean).length} words`;
+  $('words').textContent = `${payload.body.replace(/<BlogFigure[\s\S]*?\/>/g, '').split(/\s+/).filter(Boolean).length} words`;
   $('titleCount').textContent = `${payload.data.title.length} characters, about 60 show in Google`;
   $('descriptionCount').textContent = `${payload.data.description.length} characters, about 155 show in Google`;
   $('faqCount').textContent = $('faq').children.length;
@@ -257,7 +284,7 @@ function preview({ data, summary, body }) {
   const figures = body.replace(/<BlogFigure[\s\S]*?\/>/g, (tag) => {
     const field = (name) => tag.match(new RegExp(`${name}:\\s*'([^']*)'`))?.[1] ?? '';
     const src = field('src');
-    return src ? `<figure>${photo(src, '16/9', field('alt'))}<figcaption>Photo by <a href="#">${esc(field('credit'))}</a> on <a href="#">${esc(field('source') || 'Unsplash')}</a></figcaption></figure>` : '';
+    return src ? `<figure>${photo(src, '16/9', field('alt'))}<figcaption>Photo by <a href="#">${esc(field('credit'))}</a> on <a href="#">${esc(field('source') || 'Unsplash')}</a>${field('license') ? ` (<a href="#">${esc(field('license'))}</a>, cropped)` : ''}</figcaption></figure>` : '';
   });
   const faq = data.faq ?? [];
   const contents = marked.lexer(figures).filter((t) => t.type === 'heading' && t.depth === 2)

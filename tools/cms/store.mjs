@@ -132,12 +132,23 @@ export function list() {
   return items.sort((a, b) => a.pubDate.localeCompare(b.pubDate) || a.slug.localeCompare(b.slug));
 }
 
+// Where the two text boxes start in the file, so the editor can number lines as the file does.
+function lineStarts(raw, summary, body) {
+  const text = raw.replace(/\r\n/g, '\n');
+  const lineAt = (index) => text.slice(0, index).split('\n').length;
+  const open = text.indexOf('<AISummary>\n');
+  return {
+    summary: summary ? lineAt(open + '<AISummary>\n'.length) : null,
+    body: lineAt(body ? text.lastIndexOf(body) : text.length),
+  };
+}
+
 export function read(place, slug) {
   const file = fileFor(place, slug);
   if (!fs.existsSync(file)) throw new CmsError(404, 'That article is no longer there.');
   const raw = fs.readFileSync(file, 'utf8');
   const { data, summary, body } = parse(raw);
-  return { place, slug, data, summary, body, note: readNote(slug), version: hash(raw), isNew: uncommitted().get(slug) === '??' };
+  return { place, slug, data, summary, body, note: readNote(slug), lines: lineStarts(raw, summary, body), version: hash(raw), isNew: uncommitted().get(slug) === '??' };
 }
 
 export function save(place, slug, { data, summary, body, note, version }) {
