@@ -5,7 +5,7 @@ export default {
   description:
     'Nu există regula celor trei luni. Patru întrebări ca să vezi dacă vrei să cunoști pe cineva sau doar să scapi de dor. Și dacă încă speri, creșteți copii sau ai cunoscut deja pe cineva.',
   schemaDescription:
-    'Un test scurt care arată dacă vrei să cunoști pe cineva sau mai ales încerci să nu mai simți lipsa persoanei dinainte. Acoperă și despărțirile în care încă speri, creșteți copii împreună sau ai cunoscut deja pe cineva.',
+    'Un test scurt care arată dacă vrei să cunoști pe cineva sau mai ales încerci să nu mai simți lipsa ex-ului. Acoperă și despărțirile în care încă speri, creșteți copii împreună sau ai cunoscut deja pe cineva.',
   ogImageAlt: 'O persoană pe o bancă, privind de-a lungul unei alei cu stejari',
   faqItems: [
     {
@@ -16,12 +16,12 @@ export default {
     {
       question: 'Relațiile de consolare sunt mereu o idee proastă?',
       answer:
-        'Nu mereu. Pentru unii, întâlnirile îi ajută să redevină ei înșiși și să se gândească mai rar la persoana dinainte. Pentru alții, sunt o cale de a ocoli suferința, care revine mai târziu. Testul arată în care dintre situații s-ar putea să fii acum.',
+        'Nu mereu. Pentru unii, întâlnirile îi ajută să redevină ei înșiși și să se gândească mai rar la ex. Pentru alții, sunt o cale de a ocoli suferința, care revine mai târziu. Testul arată în care dintre situații s-ar putea să fii acum.',
     },
     {
-      question: 'Pot ieși la întâlniri dacă încă mi-e dor de persoana dinainte?',
+      question: 'Pot ieși la întâlniri dacă încă mi-e dor de ex?',
       answer:
-        'Dorul nu înseamnă automat stop. Înseamnă să observi dacă el îți mai conduce alegerile: pe cine alegi în aplicații, ce compari, dacă speri să te vadă persoana aceea.',
+        'Dorul nu înseamnă automat stop. Înseamnă să observi dacă el îți mai conduce alegerile: pe cine alegi în aplicații, ce compari, dacă speri să te vadă ex-ul.',
     },
     {
       question: 'Și dacă încă sper la o împăcare?',
@@ -31,7 +31,7 @@ export default {
     {
       question: 'Pot ieși la întâlniri dacă creștem copii împreună sau păstrăm legătura?',
       answer:
-        'Da. Mulți fac asta. Ajută să ții lucrurile practice separate de viața amoroasă și să vorbești deschis cu noile persoane când vine momentul. Nu trebuie ca persoana dinainte să dispară cu totul din viața ta. Trebuie doar să nu mai fie povestea principală din mintea ta.',
+        'Da. Mulți fac asta. Ajută să ții lucrurile practice separate de viața amoroasă și să vorbești deschis cu noile persoane când vine momentul. Nu trebuie ca ex-ul să dispară cu totul din viața ta. Trebuie doar să nu mai fie povestea principală din mintea ta.',
     },
     {
       question: 'Deja ies cu cineva. Are rost testul?',
@@ -39,12 +39,12 @@ export default {
         'Da. Întrebarea corectă este dacă ai un dialog sincer, cu tine și cu persoana cu care ieși, despre cât din inima ta e încă în altă parte.',
     },
     {
-      question: 'Și dacă mi-era bine până am aflat că persoana dinainte are pe altcineva?',
+      question: 'Și dacă mi-era bine până am aflat că ex-ul are pe altcineva?',
       answer:
         'Vestea poate durea chiar și când îți merge bine. O zi proastă nu șterge progresul. Dacă te dă peste cap zile la rând și îți schimbă fiecare decizie, merită să observi.',
     },
     {
-      question: 'Nu mă simt în siguranță lângă persoana aceea. Ajunge testul acesta?',
+      question: 'Nu mă simt în siguranță lângă ex. Ajunge testul acesta?',
       answer:
         'Nu. Dacă nu te simți în siguranță, caută sprijin la oameni în care ai încredere sau la un specialist. Testul acesta e pentru zona încurcată de mijloc, nu pentru pericol.',
     },
@@ -71,16 +71,16 @@ export default {
     { id: 'steady', label: 'A trecut ceva timp și explorez' },
   ],
   question4ByConstraint: {
-    hope: 'Ieși la întâlniri și ca să trezești gelozia persoanei dinainte sau ca să arăți că ai trecut peste?',
+    hope: 'Ieși la întâlniri și ca să trezești gelozia ex-ului sau ca să arăți că ai trecut peste?',
     fresh: 'Ieși la întâlniri mai ales pentru că liniștea și suferința par de nesuportat, nu pentru că vrei să cunoști pe cineva?',
     contact: 'La primele întâlniri ajungi să vorbești despre relația trecută sau despre despărțire mai mult decât voiai?',
-    new: 'Dacă persoana nouă te-ar întreba ce mai simți pentru persoana dinainte, ai intra în panică sau ai vrea să fugi?',
+    new: 'Dacă persoana nouă te-ar întreba ce mai simți pentru ex, ai intra în panică sau ai vrea să fugi?',
     steady: 'Ieși la întâlniri mai ales pentru că nu suporți singurătatea, nu din curiozitate pentru cineva nou?',
   },
   questionsShared: [
     'Speri ca o persoană nouă să te facă să nu mai simți dorul?',
-    'Încă îi compari pe cei pe care îi întâlnești cu persoana dinainte?',
-    'Dacă ai afla că persoana dinainte are o relație nouă, ți-ar strica toată ziua?',
+    'Încă îi compari pe cei pe care îi întâlnești cu ex?',
+    'Dacă ai afla că ex-ul are o relație nouă, ți-ar strica toată ziua?',
   ],
   questionOf: (current, total) => `Întrebarea ${current} din ${total}`,
   answers: { groupLabel: (n) => `Răspunde la întrebarea ${n}`, yes: 'Da', no: 'Nu' },
@@ -91,10 +91,10 @@ export default {
       introParagraphs: [
         'E normal să vrei apropiere după o despărțire. Acesta nu e un verdict despre cât valorezi.',
         'Acum, întâlnirile ar putea fi un fel de a sări peste emoțiile grele, nu de a cunoaște pe cineva. Poate fi plăcut o vreme și totuși să te lase pe loc mai târziu.',
-        'Nu e obligatoriu să fi trecut complet peste. Întrebarea este dacă persoana dinainte e încă motivul principal pentru care dai swipe.',
+        'Nu e obligatoriu să fi trecut complet peste. Întrebarea este dacă ex-ul e încă motivul principal pentru care dai swipe.',
       ],
       closingParagraph:
-        'Dacă poți, mai pune puțină distanță între tine și persoana aceea. Notează ce vrei de fapt de la întâlniri. Poți reface testul peste câteva săptămâni.',
+        'Dacă poți, mai pune puțină distanță între tine și ex. Notează ce vrei de fapt de la întâlniri. Poți reface testul peste câteva săptămâni.',
     },
     goSlow: {
       heading: 'Semnale amestecate. Dacă ieși la întâlniri, ia-o ușor, fără presiune.',
@@ -122,10 +122,10 @@ export default {
     fresh: 'Când totul e încă viu, e de înțeles să vrei să înlocuiești ce simți. Nu înseamnă mereu că e momentul.',
     contact: 'Poți ieși la întâlniri și în timp ce creșteți copii sau vă coordonați. E mai greu dacă emoțional încă trăiești în relația veche.',
     new: 'Poate îți datorezi, și ție, și persoanei cu care ieși, o discuție sinceră despre unde îți e inima.',
-    steady: 'Din răspunsuri reiese că persoana dinainte încă ocupă mult loc. Mai mult timp doar pentru tine te-ar putea ajuta înainte să investești în cineva nou.',
+    steady: 'Din răspunsuri reiese că ex-ul încă ocupă mult loc. Mai mult timp doar pentru tine te-ar putea ajuta înainte să investești în cineva nou.',
   },
   goSlowFreshTip:
-    'O veste despre persoana dinainte probabil încă ar durea. E de așteptat atât de curând. Doar observă dacă întâlnirile te ajută să te vindeci sau să eviți.',
+    'O veste despre ex probabil încă ar durea. E de așteptat atât de curând. Doar observă dacă întâlnirile te ajută să te vindeci sau să eviți.',
   cta: {
     tierSlowDown: 'Încă nu știi ce vrei de la întâlniri?',
     tierGoSlow: 'Încerci să ieși la întâlniri fără să te pierzi pe parcurs?',

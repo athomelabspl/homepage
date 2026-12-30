@@ -3,9 +3,9 @@ import type { FriendsWithExQuizText } from '../../quizzes/friends-with-ex';
 export default {
   title: 'Se poate o prietenie după despărțire? Test gratuit',
   description:
-    'Te gândești la o prietenie cu persoana de care te-ai despărțit? Fă testul scurt și vezi dacă e momentul sau dacă, de fapt, îți lipsește persoana aceea.',
+    'Te gândești la o prietenie cu ex? Fă testul scurt și vezi dacă e momentul sau dacă, de fapt, îți e dor de ex.',
   schemaDescription:
-    'Un test cu patru întrebări care arată dacă e loc pentru o prietenie cu persoana de care te-ai despărțit sau dacă atașamentul e încă acolo.',
+    'Un test cu patru întrebări care arată dacă e loc pentru o prietenie cu ex sau dacă atașamentul e încă acolo.',
   faqItems: [
     {
       question: 'Pot avea o prietenie cu persoana de care m-am despărțit?',
@@ -15,17 +15,17 @@ export default {
     {
       question: 'Cum știu dacă e momentul pentru o prietenie?',
       answer:
-        'Probabil e momentul când poți auzi că persoana aceea iese cu altcineva fără să te lovească puternic, nu aștepți scuze și nu speri în secret că prietenia va duce la împăcare.',
+        'Probabil e momentul când poți auzi că ex-ul iese cu altcineva fără să te lovească puternic, nu aștepți scuze și nu speri în secret că prietenia va duce la împăcare.',
     },
     {
       question: 'De ce e atât de greu să rămâi în prietenie după o despărțire?',
       answer:
-        'Atașamentul nu se stinge peste noapte. Sistemul tău nervos poate încă să vadă persoana aceea ca pe o sursă de alinare și siguranță. O legătură doar prietenească, înainte ca acel atașament să slăbească, te poate ține într-un cerc de anxietate, gânduri repetitive și speranțe false.',
+        'Atașamentul nu se stinge peste noapte. Sistemul tău nervos poate încă să vadă în ex o sursă de alinare și siguranță. O legătură doar prietenească, înainte ca acel atașament să slăbească, te poate ține într-un cerc de anxietate, gânduri repetitive și speranțe false.',
     },
   ],
   progress: { ariaLabel: 'Progresul testului', stepLabel: (n) => `Întrebarea ${n}` },
   landing: {
-    heading: 'Chiar e momentul pentru o prietenie sau doar îți lipsește persoana aceea?',
+    heading: 'Chiar e momentul pentru o prietenie sau doar îți e dor de ex?',
     illustrationAlt: 'Două contururi de inimă suprapuse',
     copy: 'Poți să simți dor de cineva și totuși să nu fie încă momentul pentru prietenie.',
     followCopy: 'Răspunde sincer la aceste 4 întrebări și vezi unde te afli de fapt.',

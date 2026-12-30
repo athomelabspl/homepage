@@ -130,8 +130,13 @@ const BLOG_UI: Record<
   },
 };
 
-/** Meta and feed description of a blog index. Only the newest languages have their own; the others use English. */
+/** Meta and feed description of a blog index. English uses the fallback. */
 const BLOG_DESCRIPTIONS: Partial<Record<Locale, string>> = {
+  es: 'Artículos tranquilos y prácticos sobre cómo superar una ruptura, de Breakup Reset.',
+  fr: 'Des articles calmes et concrets pour surmonter une rupture, par Breakup Reset.',
+  de: 'Ruhige, praktische Artikel darüber, wie man eine Trennung übersteht, von Breakup Reset.',
+  pt: 'Artigos calmos e práticos sobre como superar um término, do Breakup Reset.',
+  pl: 'Spokojne, praktyczne artykuły o tym, jak przejść przez rozstanie, od Breakup Reset.',
   ro: 'Articole calme și practice despre cum treci peste o despărțire, de la Breakup Reset.',
   nl: 'Rustige, praktische artikelen over herstellen na een relatiebreuk, van Breakup Reset.',
   it: 'Articoli pratici e pacati su come superare una rottura, da Breakup Reset.',

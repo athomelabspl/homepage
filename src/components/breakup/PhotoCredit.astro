@@ -1,5 +1,5 @@
 ---
-// "Photo by {name} on Unsplash" (strings: article.photoCredit), with the name and "Unsplash" as links.
+// "Photo by {name} on {site}" (strings: article.photoCredit), with the name and the site as links.
 import type { BlogCoverData } from '../blog/BlogCover.astro';
 import { t } from '../../utils/breakupStrings';
 
@@ -9,10 +9,12 @@ interface Props {
 }
 
 const { locale, photo } = Astro.props;
+// The site named in the credit is the one the photo's page is on.
+const SITE_NAMES: Record<string, string> = { 'unsplash.com': 'Unsplash', 'pexels.com': 'Pexels' };
+const host = new URL(photo.photoUrl).hostname.replace(/^www\./, '');
+const site = SITE_NAMES[host] ?? host;
 const [before = '', rest = ''] = t(locale, 'article.photoCredit').split('{name}');
-const unsplashAt = rest.lastIndexOf('Unsplash');
-const middle = unsplashAt >= 0 ? rest.slice(0, unsplashAt) : rest;
-const after = unsplashAt >= 0 ? rest.slice(unsplashAt + 'Unsplash'.length) : '';
+const [middle = '', after = ''] = rest.split('{site}');
 ---
 
-{before}<a href={photo.creditUrl} rel="noopener noreferrer" target="_blank">{photo.credit}</a>{middle}{unsplashAt >= 0 && <a href={photo.photoUrl} rel="noopener noreferrer" target="_blank">Unsplash</a>}{after}
+{before}<a href={photo.creditUrl} rel="noopener noreferrer" target="_blank">{photo.credit}</a>{middle}<a href={photo.photoUrl} rel="noopener noreferrer" target="_blank">{site}</a>{after}

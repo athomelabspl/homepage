@@ -29,7 +29,7 @@ export default {
         'Pentru vindecare, de obicei da. Corpul reacționează adesea la fel, fie că scrii, fie că dai scroll. „Tehnic nu scriu”, dar verifici profilul zilnic, nu e o pauză prea mare.',
     },
     {
-      question: 'Ruperea contactului e doar un truc ca să recâștig persoana aceea?',
+      question: 'Ruperea contactului e doar un truc ca să recâștig ex-ul?',
       answer:
         'Așa se vinde pe internet. Distanța ajută cel mai mult când o faci pentru vindecarea ta, nu ca tactică prin care să i se facă dor de tine.',
     },
@@ -43,7 +43,7 @@ export default {
         'În test alege Locuința sau lucrurile. Vorbiți doar despre mutare până când cineva are un loc nou. Sunt limite stricte temporare, nu pentru totdeauna.',
     },
     {
-      question: 'Nu mă simt în siguranță lângă persoana aceea. Ajunge testul acesta?',
+      question: 'Nu mă simt în siguranță lângă ex. Ajunge testul acesta?',
       answer:
         'Nu. Dacă nu te simți în siguranță, distanța nu e opțională. Cere sprijin de la cineva în care ai încredere sau de la un specialist. Testul acesta e pentru zona încurcată de mijloc, nu pentru pericol.',
     },
@@ -97,7 +97,7 @@ export default {
       heading: 'Probabil ai nevoie de mai multă distanță acum.',
       paragraphs: [
         'Contactul, sau aproape-contactul, te costă. E o informație utilă, nu un defect de caracter.',
-        'Nu trebuie să anunți nimic și nici să ții un discurs. Oprește notificările de la persoana aceea. Nu îi mai verifica profilul. Lasă telefonul jos când îți vine „doar să vezi ce mai face”.',
+        'Nu trebuie să anunți nimic și nici să ții un discurs. Oprește notificările de la ex. Nu îi mai verifica profilul. Lasă telefonul jos când îți vine „doar să vezi ce mai face”.',
         'Dacă îți scapă un mesaj, notează ce l-a declanșat și mergi mai departe. Un singur mesaj nu îți șterge progresul.',
         'Distanța funcționează cel mai bine când o faci pentru tine, nu ca să i se facă dor de tine.',
       ],
@@ -135,7 +135,7 @@ export default {
     },
   },
   cta: {
-    headingPathA: 'Încerci să pui distanță între tine și persoana aceea?',
+    headingPathA: 'Încerci să pui distanță între tine și ex?',
     headingPathB: 'Încerci ca treburile practice să nu se transforme în suferință?',
     copy: 'Breakup Reset te ajută să ții evidența zilelor fără contact, să observi cum te simți și să ai un jurnal privat. E gratuit.',
     button: 'Descarcă gratuit Breakup Reset',

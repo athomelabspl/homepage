@@ -39,7 +39,7 @@ export default {
     },
   ],
   heroSlideAlts: [
-    'Primii pași în Breakup Reset: observi ce simți față de persoana aceea',
+    'Primii pași în Breakup Reset: observi ce simți față de ex',
     'Previzualizare a aplicației Breakup Reset 2',
     'Previzualizare a aplicației Breakup Reset 3',
     'Previzualizare a aplicației Breakup Reset 4',
