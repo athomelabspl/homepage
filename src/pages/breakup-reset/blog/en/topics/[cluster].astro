@@ -17,6 +17,8 @@ import {
   readingTimeMinutes,
 } from '../../../../../utils/blog';
 import { isoDate, type BreakupPost } from '../../../../../utils/breakupBlog';
+import { blogShareImage } from '../../../../../config/blog-photos';
+import { breakupShareImage } from '../../../../../config/breakup-share';
 import { t } from '../../../../../utils/breakupStrings';
 import artForkOrb from '../../../../../assets/breakup-art/quiz-fork-orb.svg?raw';
 import artSproutOrb from '../../../../../assets/breakup-art/quiz-sprout-orb.svg?raw';
@@ -39,6 +41,12 @@ const rest = posts.filter((p) => p.data.translationKey !== pillar?.data.translat
 const site = Astro.site?.href.replace(/\/$/, '') ?? 'https://athomelabs.eu';
 const pageUrl = `${site}/breakup-reset/blog/en/topics/${cluster}/`;
 
+// The link preview shows the cover of the topic's main article.
+const shareCover = (pillar ?? posts[0])?.data.cover;
+const shareImage = shareCover
+  ? { ...blogShareImage('breakup-reset', shareCover.src), imageAlt: shareCover.alt }
+  : breakupShareImage(locale);
+
 const englishPosts = allPosts.filter((p) => p.data.locale === 'en');
 const otherTopics = BREAKUP_CLUSTERS.filter((c) => c !== cluster).map((c) => ({
   label: CLUSTER_META[c].title,
@@ -57,10 +65,11 @@ const quizArt = meta.quizHref?.includes('no-contact')
 
 <BreakupLayout title={meta.title} description={meta.description} lang={locale} page={{ kind: 'hub', cluster }}>
   <OpenGraph
-    title={meta.title}
+    title={`${meta.title} | Breakup Reset`}
     description={meta.description}
     url={pageUrl}
-    type="website"
+    {...shareImage}
+    locale="en_US"
     slot="head"
   />
   <BreadcrumbSchema

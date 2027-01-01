@@ -4,6 +4,10 @@ import Hreflang from '../../../../components/seo/Hreflang.astro';
 import OpenGraph from '../../../../components/seo/OpenGraph.astro';
 import FAQPageSchema from '../../../../components/seo/FAQPageSchema.astro';
 import SoftwareApplicationSchema from '../../../../components/seo/SoftwareApplicationSchema.astro';
+import { blogShareImage } from '../../../../config/blog-photos';
+import { getBreakupChrome } from '../../../../config/breakup-chrome';
+import { breakupShareImage } from '../../../../config/breakup-share';
+import BreakupShare from '../../../../components/breakup/BreakupShare.astro';
 import { brands } from '../../../../config/brands';
 import BlogPostingSchema from '../../../../components/seo/BlogPostingSchema.astro';
 import BreakupArticleHeader from '../../../../components/breakup/BreakupArticleHeader.astro';
@@ -88,8 +92,10 @@ const breadcrumbs = [
     description={post.data.description}
     url={pageUrl}
     type="article"
-    image={cover?.src}
-    imageAlt={cover?.alt}
+    publishedTime={post.data.pubDate}
+    {...(cover ? { ...blogShareImage('breakup-reset', cover.src), imageAlt: cover.alt } : breakupShareImage(locale))}
+    locale={getBreakupChrome(locale).ogLocale}
+    localeAlternates={siblings.filter((p) => p !== post).map((p) => getBreakupChrome(p.data.locale).ogLocale)}
     slot="head"
   />
   <BlogPostingSchema
@@ -119,6 +125,7 @@ const breadcrumbs = [
       body={post.body}
       cover={post.data.cover}
       cluster={post.data.cluster}
+      url={pageUrl}
     />
     <div class="wrap article-layout">
       <div class="prose" data-table-hint={tableHint}>
@@ -142,6 +149,7 @@ const breadcrumbs = [
             id="article-faq"
           />
         )}
+        <BreakupShare locale={locale} url={pageUrl} title={post.data.title} class="share-end" />
       </div>
       <BreakupSidebar locale={locale} topicNav={topicNav} relatedPosts={relatedPosts} />
     </div>

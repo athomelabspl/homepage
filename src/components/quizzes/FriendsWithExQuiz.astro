@@ -10,11 +10,13 @@ import Canonical from '../../components/seo/Canonical.astro';
 import OpenGraph from '../../components/seo/OpenGraph.astro';
 import Hreflang from '../../components/seo/Hreflang.astro';
 import FAQPageSchema from '../../components/seo/FAQPageSchema.astro';
+import BreakupShare from '../breakup/BreakupShare.astro';
 import BreakupFaq from '../breakup/BreakupFaq.astro';
 import PhosphorIcon from '../../components/icons/PhosphorIcon.astro';
 import { brands } from '../../config/brands';
 import { getBreakupPlayStoreUrl, storePlacements } from '../../utils/storeLinks';
-import { getFriendsWithExQuizCopy, friendsWithExImages } from '../../config/quizzes/friends-with-ex';
+import { SHARE_IMAGE } from '../../config/blog-photos';
+import { getFriendsWithExQuizCopy } from '../../config/quizzes/friends-with-ex';
 import { OG_LOCALE_MAP, ogLocaleAlternate, type QuizLocale } from '../../config/quizzes/shared';
 import {
   getBreakupChrome,
@@ -35,7 +37,6 @@ const footerStoreAttrs =
   copy.related.footerHref === copy.downloadUrl
     ? { 'data-store-link': true, 'data-ios': copy.downloadUrl, 'data-android': androidUrl }
     : {};
-const { forkIllustration, resultImages } = friendsWithExImages;
 const chrome = getBreakupChrome(locale);
 
 const slug = 'friends-with-ex-quiz' as const;
@@ -85,9 +86,9 @@ const announceStart = copy.announce.start(questionCount);
     title={copy.ogTitle}
     description={copy.description}
     url={copy.pageUrl}
-    image={resultImages.ready.src}
-    imageWidth={resultImages.ready.intrinsicWidth}
-    imageHeight={682}
+    image="/breakup-reset/og/quiz-friends.jpg"
+    imageWidth={SHARE_IMAGE.width}
+    imageHeight={SHARE_IMAGE.height}
     imageAlt={copy.results.ready.imageAlt}
     locale={OG_LOCALE_MAP[locale]}
     localeAlternates={ogLocaleAlternate(locale)}
@@ -229,6 +230,8 @@ const announceStart = copy.announce.start(questionCount);
         {copy.cta.button}
       </a>
     </section>
+
+    <BreakupShare locale={locale} url={copy.pageUrl} title={copy.title} quiz class="share-quiz" />
 
     <nav class="fc-related" aria-labelledby="fc-related-heading">
       <h2 id="fc-related-heading" class="fc-related-heading">{copy.related.heading}</h2>

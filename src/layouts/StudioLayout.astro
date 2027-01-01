@@ -1,8 +1,11 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import OpenGraph from '../components/seo/OpenGraph.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { brands } from '../config/brands';
+import { SHARE_IMAGE } from '../config/blog-photos';
+import { OG_LOCALE_MAP } from '../config/quizzes/shared';
 import type { Locale } from '../config/locales';
 
 interface Props {
@@ -23,7 +26,19 @@ const brand = brands.studio;
   bodyClass={bodyClass}
   lang={lang}
 >
-  <slot name="head" slot="head" />
+  <Fragment slot="head">
+    <OpenGraph
+      title={title === brand.name ? title : `${title} | ${brand.name}`}
+      description={description}
+      siteName={brand.name}
+      image="/studio/share.jpg"
+      imageWidth={SHARE_IMAGE.width}
+      imageHeight={SHARE_IMAGE.height}
+      imageAlt="A doorbell panel with the names Breakup Reset and By Heart, next to the words: We build tools to help you thrive."
+      locale={OG_LOCALE_MAP[lang]}
+    />
+    <slot name="head" />
+  </Fragment>
   <div class="layout">
     <div class="site-chrome">
       <SiteHeader brand={brand} homeHref="/" />

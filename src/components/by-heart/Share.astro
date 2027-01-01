@@ -1,0 +1,11 @@
+---
+import ShareButton from '../ShareButton.astro';
+
+interface Props {
+  url: string;
+  title: string;
+  class?: string;
+}
+---
+
+<ShareButton {...Astro.props} shareLabel="Share" copyLabel="Copy link" copiedLabel="Link copied" />

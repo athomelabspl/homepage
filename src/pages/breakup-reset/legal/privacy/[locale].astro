@@ -1,6 +1,9 @@
 ---
 import BreakupLayout from '../../../../layouts/BreakupLayout.astro';
 import Hreflang from '../../../../components/seo/Hreflang.astro';
+import OpenGraph from '../../../../components/seo/OpenGraph.astro';
+import { getBreakupChrome } from '../../../../config/breakup-chrome';
+import { breakupShareImage } from '../../../../config/breakup-share';
 import { LEGAL_LOCALES, type LegalLocale } from '../../../../config/locales';
 import { getLegalPath } from '../../../../config/legal';
 import { getLegalTitle, loadLegalHtml } from '../../../../utils/legal';
@@ -27,6 +30,13 @@ const hreflangPaths = Object.fromEntries(
   page={{ kind: 'privacy' }}
 >
   <Hreflang paths={hreflangPaths} locales={LEGAL_LOCALES} slot="head" />
+  <OpenGraph
+    title={`${title} | Breakup Reset`}
+    description={`${title} for Breakup Reset.`}
+    {...breakupShareImage(locale)}
+    locale={getBreakupChrome(locale).ogLocale}
+    slot="head"
+  />
   <article class="wrap" aria-labelledby="legal-h1">
     <header style="padding-block:32px 8px;max-width:780px" class="stack g12">
       <h1 class="h1-page" id="legal-h1">{title}</h1>

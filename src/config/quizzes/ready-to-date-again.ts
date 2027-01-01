@@ -20,7 +20,7 @@ export interface ReadyToDateQuizCopy {
   pagePath: string;
   pageUrl: string;
   downloadUrl: string;
-  ogImage: { src: string; width: number; height: number; alt: string };
+  ogImage: { src: string; alt: string };
   faqItems: QuizFaqItem[];
   heading: string;
   progress: {
@@ -131,7 +131,7 @@ export function getReadyToDateQuizCopy(locale: QuizLocale): ReadyToDateQuizCopy 
       pagePath,
       pageUrl,
       downloadUrl,
-      ogImage: { src: '/breakup-reset/blog/covers/getting-over-a-breakup.jpg', width: 1200, height: 800, alt: ogImageAlt },
+      ogImage: { src: '/breakup-reset/blog/covers/getting-over-a-breakup.jpg', alt: ogImageAlt },
       related: { ...related, footerHref: downloadUrl },
     };
   }
@@ -152,8 +152,6 @@ export function getReadyToDateQuizCopy(locale: QuizLocale): ReadyToDateQuizCopy 
       downloadUrl,
       ogImage: {
         src: '/breakup-reset/blog/covers/getting-over-a-breakup.jpg',
-        width: 1200,
-        height: 800,
         alt: 'Una persona sentada sola en una banca mirando hacia una avenida bordeada de robles',
       },
       faqItems: [
@@ -340,8 +338,6 @@ export function getReadyToDateQuizCopy(locale: QuizLocale): ReadyToDateQuizCopy 
       downloadUrl,
       ogImage: {
         src: '/breakup-reset/blog/covers/getting-over-a-breakup.jpg',
-        width: 1200,
-        height: 800,
         alt: "Une personne assise seule sur un banc, le regard perdu au bout d'une avenue bordée de chênes",
       },
       faqItems: [
@@ -522,8 +518,6 @@ export function getReadyToDateQuizCopy(locale: QuizLocale): ReadyToDateQuizCopy 
       downloadUrl,
       ogImage: {
         src: '/breakup-reset/blog/covers/getting-over-a-breakup.jpg',
-        width: 1200,
-        height: 800,
         alt: 'Eine Person sitzt allein auf einer Bank und blickt eine von Eichen gesäumte Allee entlang',
       },
       faqItems: [
@@ -703,8 +697,6 @@ export function getReadyToDateQuizCopy(locale: QuizLocale): ReadyToDateQuizCopy 
       downloadUrl,
       ogImage: {
         src: '/breakup-reset/blog/covers/getting-over-a-breakup.jpg',
-        width: 1200,
-        height: 800,
         alt: 'Osoba siedząca samotnie na ławce, patrząca w głąb alei wysadzanej dębami',
       },
       faqItems: [
@@ -884,8 +876,6 @@ export function getReadyToDateQuizCopy(locale: QuizLocale): ReadyToDateQuizCopy 
       downloadUrl,
       ogImage: {
         src: '/breakup-reset/blog/covers/getting-over-a-breakup.jpg',
-        width: 1200,
-        height: 800,
         alt: 'Uma pessoa sentada sozinha em um banco, olhando para uma avenida cheia de árvores',
       },
       faqItems: [
@@ -1063,8 +1053,6 @@ export function getReadyToDateQuizCopy(locale: QuizLocale): ReadyToDateQuizCopy 
     downloadUrl,
     ogImage: {
       src: '/breakup-reset/blog/covers/getting-over-a-breakup.jpg',
-      width: 1200,
-      height: 800,
       alt: 'Person sitting alone on a bench looking down an oak-lined avenue',
     },
     faqItems: [

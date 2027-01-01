@@ -7,6 +7,7 @@ import { CLUSTER_META, topicHubPath, type BreakupCluster } from '../../config/br
 import { formatBlogDate, getBlogUi, readingTimeMinutes } from '../../utils/blog';
 import { isoDate } from '../../utils/breakupBlog';
 import { t } from '../../utils/breakupStrings';
+import BreakupShare from './BreakupShare.astro';
 import PhotoCredit from './PhotoCredit.astro';
 import BlogPhoto from './BlogPhoto.astro';
 
@@ -18,9 +19,11 @@ interface Props {
   body?: string;
   cover?: BlogCoverData;
   cluster: BreakupCluster;
+  /** Full address of the article, for the share button. */
+  url: string;
 }
 
-const { locale, title, description, pubDate, body, cover, cluster } = Astro.props;
+const { locale, title, description, pubDate, body, cover, cluster, url } = Astro.props;
 // Topic hubs exist in English only.
 const topic = locale === 'en' ? { title: CLUSTER_META[cluster].title, href: topicHubPath(cluster, 'en') } : undefined;
 ---
@@ -40,6 +43,7 @@ const topic = locale === 'en' ? { title: CLUSTER_META[cluster].title, href: topi
       {t(locale, 'article.readTime', { n: readingTimeMinutes(body) })}
     </p>
     {topic && <a class="topic-tag" href={topic.href}>{topic.title}</a>}
+    <BreakupShare locale={locale} url={url} title={title} />
   </div>
 </header>
 {cover && (

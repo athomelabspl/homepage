@@ -10,6 +10,9 @@ interface Props {
   type?: string;
   locale?: string;
   localeAlternates?: string[];
+  siteName?: string;
+  /** Articles only. */
+  publishedTime?: Date;
 }
 
 const site = Astro.site?.href.replace(/\/$/, '') ?? 'https://athomelabs.eu';
@@ -28,6 +31,8 @@ const {
   type = 'website',
   locale,
   localeAlternates = [],
+  siteName = 'Breakup Reset',
+  publishedTime,
 } = Astro.props;
 
 const imageUrl = image
@@ -38,10 +43,11 @@ const imageUrl = image
 ---
 
 <meta property="og:type" content={type} />
-<meta property="og:site_name" content="Breakup Reset" />
+<meta property="og:site_name" content={siteName} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={url} />
+{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
 {locale && <meta property="og:locale" content={locale} />}
 {
   localeAlternates.map((alt) => (

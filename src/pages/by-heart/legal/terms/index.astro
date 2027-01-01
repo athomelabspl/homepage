@@ -1,5 +1,6 @@
 ---
 import ByHeartLayout from '../../../../layouts/ByHeartLayout.astro';
+import ByHeartOpenGraph from '../../../../components/seo/ByHeartOpenGraph.astro';
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderMarkdown } from '../../../../utils/markdown';
@@ -20,6 +21,7 @@ const title = 'Terms of Service';
   description={`${title} for By Heart.`}
   disableAnalytics
 >
+  <ByHeartOpenGraph title={`${title} | By Heart`} description={`${title} for By Heart.`} slot="head" />
   <div class="byh-legal-head" slot="header">
     <h1>{title}</h1>
     <p>Last updated September 1, 2026</p>

@@ -9,9 +9,11 @@ import Figure from '../../../components/by-heart/Figure.astro';
 import Takeaways from '../../../components/by-heart/Takeaways.astro';
 import Faq from '../../../components/by-heart/Faq.astro';
 import Related from '../../../components/by-heart/Related.astro';
+import Share from '../../../components/by-heart/Share.astro';
 import Signup from '../../../components/by-heart/Signup.astro';
 import { readingTimeMinutes, postSlug } from '../../../utils/blog';
 import { formatByHeartBlogDate, relatedPosts } from '../../../utils/byHeartBlog';
+import { blogShareImage } from '../../../config/blog-photos';
 import { facetField } from '../../../utils/byHeartFacets.mjs';
 import '../../../styles/by-heart/topics.css';
 import '../../../styles/by-heart/article.css';
@@ -45,9 +47,9 @@ const signupOpen = Boolean(import.meta.env.PUBLIC_BYHEART_WAITLIST_URL);
     title={title}
     description={description}
     url={pageUrl}
-    image={cover?.src}
-    imageAlt={cover?.alt}
+    {...(cover && { ...blogShareImage('by-heart', cover.src), imageAlt: cover.alt })}
     type="article"
+    publishedTime={pubDate}
     slot="head"
   />
   <ByHeartBlogPostingSchema title={title} description={description} url={pageUrl} datePublished={pubDate} image={cover?.src} slot="head" />
@@ -67,6 +69,7 @@ const signupOpen = Boolean(import.meta.env.PUBLIC_BYHEART_WAITLIST_URL);
         <time datetime={pubDate.toISOString()}>{formatByHeartBlogDate(pubDate)}</time>
         <span>{minutes} min read</span>
       </p>
+      <Share url={pageUrl} title={title} class="byh-share-head" />
     </div>
     {cover && <Photo src={cover.src} alt={cover.alt} ratio={4 / 3} sizes="(max-width: 900px) 100vw, 600px" eager />}
   </div>
@@ -85,6 +88,8 @@ const signupOpen = Boolean(import.meta.env.PUBLIC_BYHEART_WAITLIST_URL);
         </div>
 
         {faq.length > 0 && <Faq items={faq} />}
+
+        <Share url={pageUrl} title={title} class="byh-share-end" />
 
         <aside class="byh-article-sign byh-petrol">
           <Fragment set:html={facetField('byh-sign-field')} />

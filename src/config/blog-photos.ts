@@ -22,3 +22,14 @@ export function blogPhotoSrcset(brand: PhotoBrand, src: string): string {
   const base = `/${brand}/blog/img/${dir ? `${dir}/` : ''}${match[2]}`;
   return widths.map((w) => `${base}-${w}.webp${slash} ${w}w`).join(', ');
 }
+
+/** Size of every link preview image. */
+export const SHARE_IMAGE = { width: 1200, height: 630 };
+
+/** The link preview image of an article cover, as props for the OpenGraph components. Made by pages/<brand>/blog/share/. */
+export function blogShareImage(brand: PhotoBrand, src: string) {
+  const name = src.match(new RegExp(`^/${brand}/blog/covers/([^/]+)\\.(?:jpe?g|png|webp)$`, 'i'))?.[1];
+  // A cover kept anywhere else is shared as it is.
+  if (!name) return { image: src };
+  return { image: `/${brand}/blog/share/${name}.jpg`, imageWidth: SHARE_IMAGE.width, imageHeight: SHARE_IMAGE.height };
+}

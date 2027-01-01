@@ -1,6 +1,9 @@
 ---
 // Blog pages 2+ (/breakup-reset/blog/<lang>/page/<n>/), only for languages with more posts than fit on page 1.
 import BreakupLayout from '../../../../../layouts/BreakupLayout.astro';
+import OpenGraph from '../../../../../components/seo/OpenGraph.astro';
+import { getBreakupChrome } from '../../../../../config/breakup-chrome';
+import { breakupShareImage } from '../../../../../config/breakup-share';
 import { blogDescription } from '../../../../../utils/blog';
 import BlogListing from '../../../../../components/breakup/BlogListing.astro';
 import { LOCALES, type Locale } from '../../../../../config/locales';
@@ -20,6 +23,7 @@ const { locale } = Astro.params as { locale: Locale; page: string };
 const page = Number(Astro.params.page);
 const { posts, listed, totalPages } = await getBlogListing(locale);
 const englishPosts = locale === 'en' ? posts : await getLocalePosts('en');
+const chrome = getBreakupChrome(locale);
 const start = (page - 1) * BLOG_PAGE_SIZE;
 ---
 
@@ -29,6 +33,13 @@ const start = (page - 1) * BLOG_PAGE_SIZE;
   lang={locale}
   page={{ kind: 'blog' }}
 >
+  <OpenGraph
+    title={`${t(locale, 'blog.index.title').replace(/\.$/, '')} (${page}/${totalPages}) | Breakup Reset`}
+    description={blogDescription(locale)}
+    {...breakupShareImage(locale)}
+    locale={chrome.ogLocale}
+    slot="head"
+  />
   <link rel="prev" href={blogPageHref(locale, page - 1)} slot="head" />
   {page < totalPages && <link rel="next" href={blogPageHref(locale, page + 1)} slot="head" />}
 

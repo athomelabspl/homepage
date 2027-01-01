@@ -27,7 +27,7 @@ export interface NoContactQuizCopy {
   pagePath: string;
   pageUrl: string;
   downloadUrl: string;
-  ogImage: { src: string; width: number; height: number; alt: string };
+  ogImage: { src: string; alt: string };
   faqItems: QuizFaqItem[];
   heading: string;
   progress: {
@@ -138,7 +138,7 @@ export function getNoContactQuizCopy(locale: QuizLocale): NoContactQuizCopy {
       pagePath,
       pageUrl,
       downloadUrl,
-      ogImage: { src: '/breakup-reset/blog/covers/should-you-do-no-contact.jpg', width: 1200, height: 800, alt: ogImageAlt },
+      ogImage: { src: '/breakup-reset/blog/covers/should-you-do-no-contact.jpg', alt: ogImageAlt },
       related: { ...related, footerHref: downloadUrl },
     };
   }
@@ -159,8 +159,6 @@ export function getNoContactQuizCopy(locale: QuizLocale): NoContactQuizCopy {
       downloadUrl,
       ogImage: {
         src: '/breakup-reset/blog/covers/should-you-do-no-contact.jpg',
-        width: 1200,
-        height: 800,
         alt: 'Vista aérea de una persona parada en una bifurcación de un camino en el bosque',
       },
       faqItems: [
@@ -353,8 +351,6 @@ export function getNoContactQuizCopy(locale: QuizLocale): NoContactQuizCopy {
       downloadUrl,
       ogImage: {
         src: '/breakup-reset/blog/covers/should-you-do-no-contact.jpg',
-        width: 1200,
-        height: 800,
         alt: "Vue aérienne d'une personne debout à la bifurcation d'un chemin en forêt",
       },
       faqItems: [
@@ -547,8 +543,6 @@ export function getNoContactQuizCopy(locale: QuizLocale): NoContactQuizCopy {
       downloadUrl,
       ogImage: {
         src: '/breakup-reset/blog/covers/should-you-do-no-contact.jpg',
-        width: 1200,
-        height: 800,
         alt: 'Luftaufnahme einer Person, die an einer Weggabelung im Wald steht',
       },
       faqItems: [
@@ -738,8 +732,6 @@ export function getNoContactQuizCopy(locale: QuizLocale): NoContactQuizCopy {
       downloadUrl,
       ogImage: {
         src: '/breakup-reset/blog/covers/should-you-do-no-contact.jpg',
-        width: 1200,
-        height: 800,
         alt: 'Widok z lotu ptaka na osobę stojącą na rozwidleniu leśnej ścieżki',
       },
       faqItems: [
@@ -929,8 +921,6 @@ export function getNoContactQuizCopy(locale: QuizLocale): NoContactQuizCopy {
       downloadUrl,
       ogImage: {
         src: '/breakup-reset/blog/covers/should-you-do-no-contact.jpg',
-        width: 1200,
-        height: 800,
         alt: 'Vista aérea de uma pessoa parada numa bifurcação de trilha na floresta',
       },
       faqItems: [
@@ -1118,8 +1108,6 @@ export function getNoContactQuizCopy(locale: QuizLocale): NoContactQuizCopy {
     downloadUrl,
     ogImage: {
       src: '/breakup-reset/blog/covers/should-you-do-no-contact.jpg',
-      width: 1200,
-      height: 800,
       alt: 'Aerial view of a person standing at a fork in a forest path',
     },
     faqItems: [

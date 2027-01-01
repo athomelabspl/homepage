@@ -11,11 +11,13 @@ import Canonical from '../../components/seo/Canonical.astro';
 import OpenGraph from '../../components/seo/OpenGraph.astro';
 import Hreflang from '../../components/seo/Hreflang.astro';
 import FAQPageSchema from '../../components/seo/FAQPageSchema.astro';
+import BreakupShare from '../breakup/BreakupShare.astro';
 import BreakupFaq from '../breakup/BreakupFaq.astro';
 import PhosphorIcon from '../../components/icons/PhosphorIcon.astro';
 import { brands } from '../../config/brands';
 import { getBreakupPlayStoreUrl, storePlacements } from '../../utils/storeLinks';
 import { getNoContactQuizCopy, noContactImages } from '../../config/quizzes/no-contact';
+import { blogShareImage } from '../../config/blog-photos';
 import { OG_LOCALE_MAP, ogLocaleAlternate, type QuizLocale } from '../../config/quizzes/shared';
 import {
   getBreakupChrome,
@@ -88,9 +90,7 @@ const announceQuestionsB = copy.questionsPathB.map((_, index) =>
     title={copy.ogTitle}
     description={copy.description}
     url={copy.pageUrl}
-    image={copy.ogImage.src}
-    imageWidth={copy.ogImage.width}
-    imageHeight={copy.ogImage.height}
+    {...blogShareImage('breakup-reset', copy.ogImage.src)}
     imageAlt={copy.ogImage.alt}
     locale={OG_LOCALE_MAP[locale]}
     localeAlternates={ogLocaleAlternate(locale)}
@@ -340,6 +340,8 @@ const announceQuestionsB = copy.questionsPathB.map((_, index) =>
           {copy.cta.button}
         </a>
       </section>
+
+    <BreakupShare locale={locale} url={copy.pageUrl} title={copy.title} quiz class="share-quiz" />
 
     <nav class="fc-related" aria-labelledby="ncq-related-heading">
       <h2 id="ncq-related-heading" class="fc-related-heading">{copy.related.heading}</h2>

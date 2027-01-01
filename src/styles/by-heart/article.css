@@ -10,6 +10,8 @@
 .byh-article-head .byh-article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; max-width: none; margin-top: 28px; color: #fff; font-size: 15px; }
 .byh-topic { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; line-height: 1.5; }
 .byh-article-head .byh-topic { background: var(--t-bright); color: var(--t-deep); }
+.byh-share-head { margin-top: 20px; color: #fff; }
+.byh-share-end { margin-top: 40px; color: var(--t-mid); }
 .byh-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: 15px; text-decoration: none; }
 .byh-back:hover { text-decoration: underline; text-underline-offset: 5px; }
 .byh-article-head .byh-photo { justify-self: end; max-width: 600px; border-radius: 28px; box-shadow: 0 40px 70px -30px rgb(0 0 0 / .7); }

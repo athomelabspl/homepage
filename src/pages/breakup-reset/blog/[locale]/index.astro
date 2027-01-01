@@ -1,5 +1,9 @@
 ---
 import BreakupLayout from '../../../../layouts/BreakupLayout.astro';
+import OpenGraph from '../../../../components/seo/OpenGraph.astro';
+import { getBreakupChrome } from '../../../../config/breakup-chrome';
+import { breakupShareImage } from '../../../../config/breakup-share';
+import { t } from '../../../../utils/breakupStrings';
 import { blogDescription } from '../../../../utils/blog';
 import BlogListing from '../../../../components/breakup/BlogListing.astro';
 import { LOCALES, type Locale } from '../../../../config/locales';
@@ -12,6 +16,7 @@ export function getStaticPaths() {
 const { locale } = Astro.params as { locale: Locale };
 const { posts, featured, listed, totalPages } = await getBlogListing(locale);
 const englishPosts = locale === 'en' ? posts : await getLocalePosts('en');
+const chrome = getBreakupChrome(locale);
 ---
 
 <BreakupLayout
@@ -20,6 +25,14 @@ const englishPosts = locale === 'en' ? posts : await getLocalePosts('en');
   lang={locale}
   page={{ kind: 'blog' }}
 >
+  <OpenGraph
+    title={`${t(locale, 'blog.index.title').replace(/\.$/, '')} | Breakup Reset`}
+    description={blogDescription(locale)}
+    {...breakupShareImage(locale)}
+    locale={chrome.ogLocale}
+    localeAlternates={chrome.ogLocaleAlternates}
+    slot="head"
+  />
   {
     posts.length === 0 && (
       <meta name="robots" content="noindex, follow" slot="head" />
