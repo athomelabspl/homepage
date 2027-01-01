@@ -10,7 +10,8 @@
 .byh-article-head .byh-article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; max-width: none; margin-top: 28px; color: #fff; font-size: 15px; }
 .byh-topic { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; line-height: 1.5; }
 .byh-article-head .byh-topic { background: var(--t-bright); color: var(--t-deep); }
-.byh-share-head { margin-top: 20px; color: #fff; }
+/* Back to the blog, and share. Side by side on a computer, at the two edges on a phone. */
+.byh-article-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; }
 .byh-share-end { margin-top: 40px; color: var(--t-mid); }
 .byh-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: 15px; text-decoration: none; }
 .byh-back:hover { text-decoration: underline; text-underline-offset: 5px; }
@@ -81,6 +82,7 @@
   .byh-toc { display: none; }
   .byh-header:has(.byh-article-head)::before { background: linear-gradient(transparent 20%, color-mix(in srgb, var(--t-deep) 88%, transparent) 42%); }
   .byh-article-head { min-height: 0; gap: 24px; padding-block: 8px 48px; }
+  .byh-article-bar { justify-content: space-between; }
   .byh-article-head .byh-photo { order: -1; justify-self: center; max-width: none; border-radius: 20px; }
   .byh-article-head h1 { font-size: clamp(34px, 9vw, 52px); }
   .byh-article-head .byh-article-meta { gap: 8px 14px; margin-top: 22px; font-size: 14px; }

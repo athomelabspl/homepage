@@ -43,7 +43,7 @@ const topic = locale === 'en' ? { title: CLUSTER_META[cluster].title, href: topi
       {t(locale, 'article.readTime', { n: readingTimeMinutes(body) })}
     </p>
     {topic && <a class="topic-tag" href={topic.href}>{topic.title}</a>}
-    <BreakupShare locale={locale} url={url} title={title} />
+    <BreakupShare locale={locale} url={url} title={title} quiet />
   </div>
 </header>
 {cover && (

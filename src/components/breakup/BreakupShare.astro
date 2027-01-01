@@ -9,17 +9,19 @@ interface Props {
   title: string;
   /** Says "Share this quiz", so nobody thinks their answers are shared. */
   quiz?: boolean;
+  quiet?: boolean;
   class?: string;
 }
 
-const { locale, url, title, quiz = false, class: className } = Astro.props;
+const { locale, url, title, quiz = false, quiet = false, class: className } = Astro.props;
 ---
 
 <ShareButton
   url={url}
   title={title}
   shareLabel={t(locale, quiz ? 'share.quiz' : 'share.button')}
-  copyLabel={t(locale, 'share.copy')}
+  copyLabel={t(locale, quiz ? 'share.quizCopy' : 'share.copy')}
   copiedLabel={t(locale, 'share.copied')}
+  quiet={quiet}
   class={className}
 />

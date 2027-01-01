@@ -58,10 +58,13 @@ const signupOpen = Boolean(import.meta.env.PUBLIC_BYHEART_WAITLIST_URL);
   <div class:list={['byh-article-head', { 'byh-article-head-plain': !cover }]} data-topic={category} slot="header">
     <Fragment set:html={facetField('byh-field')} />
     <div>
-      <a class="byh-back" href="/by-heart/blog/">
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 3 4.5 8l5 5M5 8h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Blog
-      </a>
+      <div class="byh-article-bar">
+        <a class="byh-back" href="/by-heart/blog/">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 3 4.5 8l5 5M5 8h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Blog
+        </a>
+        <Share url={pageUrl} title={title} quiet />
+      </div>
       <h1>{title}</h1>
       <p class="byh-lead">{description}</p>
       <p class="byh-article-meta">
@@ -69,7 +72,6 @@ const signupOpen = Boolean(import.meta.env.PUBLIC_BYHEART_WAITLIST_URL);
         <time datetime={pubDate.toISOString()}>{formatByHeartBlogDate(pubDate)}</time>
         <span>{minutes} min read</span>
       </p>
-      <Share url={pageUrl} title={title} class="byh-share-head" />
     </div>
     {cover && <Photo src={cover.src} alt={cover.alt} ratio={4 / 3} sizes="(max-width: 900px) 100vw, 600px" eager />}
   </div>

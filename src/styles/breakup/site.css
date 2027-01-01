@@ -491,7 +491,10 @@ html{scrollbar-color:var(--br-color-border-strong) transparent}
 .topic-tag{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:var(--br-radius-pill);background:var(--br-color-tint);font:500 var(--br-text-xs)/1 var(--br-font-ui);color:var(--br-color-primary)}
 .share{color:var(--br-color-primary);font-family:var(--br-font-ui)}
 .share-end{margin-top:40px}
-.share-quiz{width:100%;justify-content:center;margin-top:24px}
+.share-quiz{margin-top:20px}
+/* The negative margins keep the 44px tap area without making the date line taller. */
+.article-meta .share{margin:-10px 0 -10px 6px}
+@container page (max-width:640px){.article-meta .meta{flex:1 1 0;min-width:0}.article-meta .topic-tag{order:1}.article-meta:has(.topic-tag)::after{content:"";order:1;flex:1 0 0}}
 .topic-tag:hover{background:#DDE6CF;color:var(--br-color-ink)}
 .cover-fig .cover{border-radius:var(--br-radius-card)}
 .credit{font:400 var(--br-text-xs)/16px var(--br-font-ui);color:var(--br-color-muted-2);margin-top:10px;text-align:right}

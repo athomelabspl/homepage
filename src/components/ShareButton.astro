@@ -7,31 +7,44 @@ interface Props {
   shareLabel: string;
   copyLabel: string;
   copiedLabel: string;
+  /** Without the outline, for article headers. */
+  quiet?: boolean;
   class?: string;
 }
 
-const { url, title, shareLabel, copyLabel, copiedLabel, class: className } = Astro.props;
+const { url, title, shareLabel, copyLabel, copiedLabel, quiet = false, class: className } = Astro.props;
+const line = { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } as const;
 ---
 
-<span class:list={['share', className]} data-share data-url={url} data-title={title} data-share-label={shareLabel} data-copied-label={copiedLabel} hidden>
+<span class:list={['share', { 'share-quiet': quiet }, className]} data-share data-url={url} data-title={title}>
   <button type="button" class="share-btn">
-    <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 11V2.5M5.5 5.5 9 2l3.5 3.5M4 9v5.5A1.5 1.5 0 0 0 5.5 16h7a1.5 1.5 0 0 0 1.5-1.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-    <span class="share-label">{copyLabel}</span>
+    <span class="share-face share-copy">
+      <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7.6 10.4a3 3 0 0 0 4.3 0l2.5-2.5a3 3 0 0 0-4.3-4.3l-.9.9M10.4 7.6a3 3 0 0 0-4.3 0l-2.5 2.5a3 3 0 0 0 4.3 4.3l.9-.9" {...line}></path></svg>
+      {copyLabel}
+    </span>
+    <span class="share-face share-done" aria-hidden="true">
+      <svg viewBox="0 0 18 18" width="18" height="18" focusable="false"><path d="m3.8 9.6 3.4 3.4 7-7.6" {...line}></path></svg>
+      {copiedLabel}
+    </span>
+    <span class="share-face share-menu">
+      <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 11V2.5M5.8 5.3 9 2.1l3.2 3.2M5.5 8H4.8A1.3 1.3 0 0 0 3.5 9.3v5.2a1.3 1.3 0 0 0 1.3 1.3h8.4a1.3 1.3 0 0 0 1.3-1.3V9.3A1.3 1.3 0 0 0 13.2 8h-.7" {...line}></path></svg>
+      {shareLabel}
+    </span>
   </button>
-  <span class="share-status" role="status"></span>
+  <span class="share-status" role="status" data-copied={copiedLabel}></span>
 </span>
 
 <style>
-  .share { display: inline-flex; position: relative; }
-  .share[hidden] { display: none; }
+  .share { --share-ease: cubic-bezier(.23, 1, .32, 1); display: inline-flex; position: relative; }
+  /* Until the script has picked copy or share, the button keeps its place but is not shown. */
+  .share:not([data-mode]) { visibility: hidden; }
   .share-btn {
-    display: inline-flex;
+    display: inline-grid;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
+    justify-items: center;
     min-height: 44px;
-    padding: 0 18px 0 14px;
-    border: 1px solid currentColor;
+    padding: 0 18px 0 15px;
+    border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
     border-radius: 999px;
     background: transparent;
     color: inherit;
@@ -39,11 +52,32 @@ const { url, title, shareLabel, copyLabel, copiedLabel, class: className } = Ast
     font-size: 15px;
     font-weight: 600;
     line-height: 1.2;
+    white-space: nowrap;
     cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 160ms var(--share-ease), border-color 180ms ease;
   }
+  /* The states lie on top of each other, so the button never changes width. */
+  .share-face { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; transition: opacity 160ms ease, filter 160ms ease; }
+  .share-face svg { flex: none; }
+  .share-done { opacity: 0; filter: blur(2px); }
+  [data-copied-now] .share-copy { opacity: 0; filter: blur(2px); }
+  [data-copied-now] .share-done { opacity: 1; filter: none; }
+  .share:not([data-mode='share']) .share-menu,
+  .share[data-mode='share'] :is(.share-copy, .share-done) { display: none; }
+
+  .share-quiet .share-btn { justify-items: start; padding: 0; border-color: transparent; border-radius: 8px; }
+  .share-quiet .share-face { gap: 7px; }
+
   .share-btn:active { transform: scale(.97); }
-  @media (hover: hover) {
-    .share-btn:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  @media (hover: hover) and (pointer: fine) {
+    .share-btn:hover { border-color: currentColor; }
+    .share-quiet .share-btn:hover { border-color: transparent; text-decoration: underline; text-underline-offset: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .share-btn:active { transform: none; }
+    .share-done, [data-copied-now] .share-copy { filter: none; }
   }
   .share-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
@@ -54,13 +88,10 @@ const { url, title, shareLabel, copyLabel, copiedLabel, class: className } = Ast
 
   document.querySelectorAll<HTMLElement>('[data-share]').forEach((root) => {
     const button = root.querySelector('button')!;
-    const label = root.querySelector('.share-label')!;
-    const status = root.querySelector('.share-status')!;
-    const { url = '', title = '', shareLabel = '', copiedLabel = '' } = root.dataset;
-    if (canShare) label.textContent = shareLabel;
-    const idle = label.textContent;
+    const status = root.querySelector<HTMLElement>('.share-status')!;
+    const { url = '', title = '' } = root.dataset;
     let timer: number | undefined;
-    root.hidden = false;
+    root.dataset.mode = canShare ? 'share' : 'copy';
 
     button.addEventListener('click', async () => {
       if (canShare) {
@@ -72,16 +103,16 @@ const { url, title, shareLabel, copyLabel, copiedLabel, class: className } = Ast
         await navigator.clipboard.writeText(url);
       } catch {
         // The browser blocked copying: show the link so it can be copied by hand.
-        window.prompt(idle ?? '', url);
+        window.prompt(root.querySelector('.share-copy')?.textContent?.trim() ?? '', url);
         return;
       }
-      label.textContent = copiedLabel;
-      status.textContent = copiedLabel;
+      root.toggleAttribute('data-copied-now', true);
+      status.textContent = status.dataset.copied ?? '';
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
-        label.textContent = idle;
+        root.toggleAttribute('data-copied-now', false);
         status.textContent = '';
-      }, 2500);
+      }, 2000);
     });
   });
 </script>

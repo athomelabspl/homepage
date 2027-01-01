@@ -89,8 +89,8 @@ await sharp(path.join(pub, 'breakup-reset/quiz/friends-with-ex-quiz-result-ready
 const dots = fs.readFileSync(path.join(pub, 'breakup-reset/logos/logo-mark.svg'), 'utf8').match(/<circle.*\/>/s)[0];
 const icon = (radius, scale) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="${radius}" fill="#F4F1E8"/><g transform="translate(32 32) scale(${scale}) translate(-31 -33)">${dots}</g></svg>\n`;
-fs.writeFileSync(path.join(pub, 'breakup-reset/favicon.svg'), icon(14, 1));
-await sharp(Buffer.from(icon(14, 1)), { density: 288 }).resize(32).png().toFile(path.join(pub, 'breakup-reset/favicon-32.png'));
+fs.writeFileSync(path.join(pub, 'breakup-reset/favicon.svg'), icon(14, 1.12));
+await sharp(Buffer.from(icon(14, 1.12)), { density: 288 }).resize(32).png().toFile(path.join(pub, 'breakup-reset/favicon-32.png'));
 await sharp(Buffer.from(icon(0, 0.85)), { density: 288 }).resize(180).png().toFile(path.join(pub, 'breakup-reset/apple-touch-icon.png'));
 
 // favicon.ico: browsers and some link previews ask for it without being told to. One 32 px PNG inside an ICO header.
